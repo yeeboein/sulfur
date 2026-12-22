@@ -20,6 +20,42 @@ jobs:
       - run: cargo test --locked -p sulfur-core
       - run: shellcheck -e SC1091 install.sh packaging/*.sh tests/*.sh
 
+  system:
+    name: System settings
+    # The runner is a real booted machine with systemd, GRUB and polkit, thrown away afterwards.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install things to configure
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends sddm plymouth plymouth-themes bluez cups modemmanager avahi-daemon \
+            network-manager systemd-zram-generator systemd-coredump systemd-resolved polkitd pkexec
+      - name: Install the command line and helper
+        run: |
+          cargo build --release --locked -p sulfur-core
+          sudo install -Dm755 target/release/sulfur-cli /usr/bin/sulfur-cli
+          sudo install -Dm755 target/release/sulfur-helper /usr/lib/sulfur/sulfur-helper
+          sudo install -Dm644 packaging/io.github.yeeboein.sulfur.policy /usr/share/polkit-1/actions/io.github.yeeboein.sulfur.policy
+          sudo systemctl restart polkit
+      - name: Without permission, nothing changes
+        run: |
+          before=$(hostname)
+          if sulfur-cli set hostname name intruder; then echo "it was allowed"; exit 1; fi
+          test "$(hostname)" = "$before"
+      - name: Try every system setting through polkit
+        run: |
+          echo 'polkit.addRule(function(a, s) { if (a.id == "io.github.yeeboein.sulfur.change-system" && s.user == "runner") return polkit.Result.YES; });' \
+            | sudo tee /etc/polkit-1/rules.d/00-sulfur-test.rules >/dev/null
+          sudo systemctl restart polkit
+          mkdir -p results/system
+          python3 tests/live.py system results/system/results.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: results-Ubuntu
+          path: results
+
   distro:
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
@@ -47,7 +83,7 @@ jobs:
                   xorg-xwayland imagemagick zsh fish ttf-dejavu ttf-hack mesa glib2 papirus-icon-theme gsettings-desktop-schemas adwaita-cursors plasma-integration ;;
           Fedora) dnf -y install --setopt=install_weak_deps=False git rpm-build python3 plasma-workspace plasma-desktop kwin plasma-breeze spectacle konsole dolphin \
                   xorg-x11-server-Xwayland ImageMagick zsh fish dejavu-sans-fonts dejavu-sans-mono-fonts mesa-dri-drivers glib2 papirus-icon-theme \
-                  gsettings-desktop-schemas adwaita-cursor-theme plasma-integration kf6-kconfig util-linux ;;
+                  gsettings-desktop-schemas adwaita-cursor-theme plasma-integration kf6-kconfig util-linux dbus-daemon procps-ng ;;
           Debian) apt-get update; DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates build-essential debhelper devscripts python3 plasma-workspace \
                   plasma-desktop kwin-wayland kwin-x11 kwin-style-breeze breeze kde-spectacle konsole dolphin xvfb xwayland imagemagick zsh fish fonts-dejavu fonts-hack \
                   libgl1-mesa-dri libglib2.0-bin papirus-icon-theme gsettings-desktop-schemas adwaita-icon-theme plasma-integration libkf6config-bin dbus-x11 dbus-daemon ;;
@@ -92,9 +128,6 @@ jobs:
         run: |
           mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix
           runuser -u tester -- env HOME=/home/tester bash tests/session.sh x11 results/x11
-      - name: System settings
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: mkdir -p results/system && python3 tests/live.py system results/system/results.json
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

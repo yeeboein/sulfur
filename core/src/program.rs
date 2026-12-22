@@ -45,6 +45,7 @@ const SETTERS: &[Setter] = &[
 pub const SIDE_EFFECT_FILES: &[&str] =
     &["kdeglobals", "kwinrc", "plasmarc", "kcminputrc", "ksplashrc", "breezerc", "kscreenlockerrc", "klaunchrc", "kxkbrc", "mimeapps.list"];
 
+const BOOT_TIMEOUT: &str = "/sys/firmware/efi/efivars/LoaderConfigTimeout-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f";
 const CHARGE_RULE: &str = "/etc/tmpfiles.d/sulfur-battery.conf";
 
 fn find(name: &str) -> Option<&'static Setter> {
@@ -142,11 +143,11 @@ pub fn read(ctx: &Context, name: &str) -> Result<Option<String>> {
             Ok(text.split_whitespace().last().map(str::to_owned))
         }
         "systemd-boot-timeout" => {
-            let text = ctx.run("bootctl", &["status"])?;
-            let _ = text;
-            Ok(fs::read_to_string(ctx.system("/boot/loader/loader.conf"))
-                .ok()
-                .and_then(|t| t.lines().find_map(|l| l.strip_prefix("timeout ").map(|v| v.trim().to_owned()))))
+            // `bootctl set-timeout` stores this in the firmware: 4 bytes of flags, then UTF-16.
+            Ok(fs::read(ctx.system(BOOT_TIMEOUT)).ok().map(|bytes| {
+                let units: Vec<u16> = bytes.get(4..).unwrap_or_default().chunks_exact(2).map(|b| u16::from_le_bytes([b[0], b[1]])).collect();
+                String::from_utf16_lossy(&units).trim_end_matches('\0').to_owned()
+            }))
         }
         _ => bail!("unknown setting {name}"),
     }
@@ -242,7 +243,8 @@ pub fn write(ctx: &Context, name: &str, value: Option<&str>, fallback: &str) -> 
             ctx.run(&tool, &["-R", v])?
         }
         "charge-limit" => return write_charge_limit(ctx, value),
-        "systemd-boot-timeout" => ctx.run("bootctl", &["set-timeout", if v.is_empty() { "" } else { v }])?,
+        // Empty clears it, so the time in loader.conf counts again.
+        "systemd-boot-timeout" => ctx.run("bootctl", &["set-timeout", value.unwrap_or("")])?,
         _ => bail!("unknown setting {name}"),
     };
     Ok(())
@@ -334,7 +336,12 @@ pub fn run_system_hook(ctx: &Context, hook: &str) -> Result<()> {
             }
             Ok(fs::rename(&temp, out)?)
         }
-        "sysctl" => ctx.run("sysctl", &["--system"]).map(drop),
+        "sysctl" => {
+            // Another file may hold a value this kernel refuses, so only ours has to work.
+            let _ = ctx.run("sysctl", &["--system"]);
+            let own = "/etc/sysctl.d/99-sulfur.conf";
+            if ctx.system(own).exists() { ctx.run("sysctl", &["-p", own]).map(drop) } else { Ok(()) }
+        }
         "journald" => ctx.run("systemctl", &["restart", "systemd-journald"]).map(drop),
         // Restarting logind would end the session; reloading is safe.
         "logind" => ctx.run("systemctl", &["reload", "systemd-logind"]).map(drop),

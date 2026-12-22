@@ -47,7 +47,7 @@ pub fn run(ctx: &Context, name: &str) -> Result<String> {
         "clear-thumbnails" => format!("Freed {}", human(clear(&cache.join("thumbnails"))?)),
         "clear-plasma-cache" => {
             let mut freed = 0;
-            for entry in fs::read_dir(&cache)?.flatten() {
+            for entry in fs::read_dir(&cache).into_iter().flatten().flatten() {
                 let name = entry.file_name().to_string_lossy().into_owned();
                 if name.starts_with("plasma_theme_") || name.starts_with("plasma-svgelements") || name == "icon-cache.kcache" {
                     freed += entry.metadata()?.len();

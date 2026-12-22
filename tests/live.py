@@ -133,8 +133,30 @@ def observe(opt, scope):
         return "live", "\n".join(texts)
     if kind == "sys":
         style, path = parts[0].split(":", 1)
+        if style == "sysctl":
+            return "live", run("sysctl", "-n", parts[1])[1]
+        if path.startswith("/etc/default/grub"):
+            return ("live" if parts[1] in ("GRUB_TIMEOUT", "GRUB_CMDLINE_LINUX_DEFAULT", "GRUB_TIMEOUT_STYLE") else "read"), run("sudo", "cat", "/boot/grub/grub.cfg", path)[1]
+        if "/systemd/" in path:
+            name = re.sub(r"/etc/(.*)\.d/.*", r"\1", path)
+            return "live", run("systemd-analyze", "cat-config", name)[1]
         return "read", open(path).read() if os.path.exists(path) else "<no file>"
+    if kind == "unit":
+        return "live", run("systemctl", "is-enabled", rest)[1]
+    if opt["target"] == "program:hostname":
+        return "live", run("hostnamectl", "hostname")[1]
+    if opt["target"] == "program:ntp":
+        return "live", run("timedatectl", "show", "-p", "NTP")[1]
+    if opt["target"] == "program:plymouth-theme":
+        return "live", run("plymouth-set-default-theme")[1]
+    if opt["target"] == "program:power-profile":
+        return "live", run("powerprofilesctl", "get")[1]
     return "self", None
+
+
+def needs_root(opt):
+    kind, _, rest = opt["target"].partition(":")
+    return kind in ("sys", "unit") or rest in ("hostname", "ntp", "plymouth-theme", "charge-limit", "systemd-boot-timeout", "vacuum-journal", "trim-now")
 
 
 def try_option(tool, opt, scope):
@@ -176,20 +198,20 @@ def try_option(tool, opt, scope):
 
 
 def main():
-    subprocess.run(["sh", "-c", "command -v convert >/dev/null && convert -size 64x64 xc:orange /tmp/sulfur-test.png || cp /usr/share/icons/hicolor/scalable/apps/io.github.yeeboein.sulfur.svg /tmp/sulfur-test.png"])
+    subprocess.run(["sh", "-c", "command -v magick >/dev/null && magick -size 64x64 xc:orange /tmp/sulfur-test.png || convert -size 64x64 xc:orange /tmp/sulfur-test.png || cp /usr/share/icons/hicolor/scalable/apps/io.github.yeeboein.sulfur.svg /tmp/sulfur-test.png"])
     catalog = json.loads(cli("catalog"))
     results = {}
     for tool in catalog["tools"]:
-        if tool["root"] != (KIND == "system"):
-            continue
         problem = next((l[2:] for l in cli("show", tool["id"]).splitlines() if l.startswith("! ")), None)
         scope = {"panel": "0", "power": "AC", None: None}[tool["scope"]]
         for opt in tool["options"]:
+            if needs_root(opt) != (KIND == "system"):
+                continue
             name = f"{tool['id']}/{opt['id']}"
             if opt["kind"] == "action":
                 level, note = "self", ""
-                if opt["id"] == "now" and KIND == "system" or name in ("lock-screen/test",):
-                    level, note = "skipped", "would lock or trim the test machine"
+                if name == "lock-screen/test":
+                    level, note = "skipped", "would lock the test session"
                 else:
                     try:
                         cli("run", tool["id"], opt["id"])
@@ -202,7 +224,7 @@ def main():
                     level, note = try_option(tool, opt, scope)
                 except RuntimeError as e:
                     note = str(e)
-                    unavailable = any(s in note for s in ("isn't available", "needs Plasma", "Needs", "don't have", "isn't on", "added in", "removed in"))
+                    unavailable = any(s in note for s in ("isn't available", "needs Plasma", "Needs", "don't have", "isn't on", "added in", "removed in", "isn't installed"))
                     level = "skipped" if unavailable else "failed"
             results[name] = {"level": level, "note": note[:400]}
             if level == "failed":
