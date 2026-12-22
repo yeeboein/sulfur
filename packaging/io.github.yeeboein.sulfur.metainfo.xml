@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.yeeboein.sulfur</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Sulfur</name>
+  <summary>Customise your whole Plasma desktop</summary>
+  <description>
+    <p>Sulfur brings the settings of your KDE Plasma desktop together in one place: themes, panels, window behaviour, effects, wallpaper, shortcuts, terminal, power, privacy and more.</p>
+    <p>You see what will change before it does, your settings are backed up first, and every change can be undone.</p>
+  </description>
+  <developer id="io.github.yeeboein"><name>yeeboein</name></developer>
+  <launchable type="desktop-id">io.github.yeeboein.sulfur.desktop</launchable>
+  <url type="homepage">https://github.com/yeeboein/sulfur</url>
+  <url type="bugtracker">https://github.com/yeeboein/sulfur/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="0.1.0" date="2026-12-22"/></releases>
+</component>

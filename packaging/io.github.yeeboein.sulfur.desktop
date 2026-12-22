@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Sulfur
+GenericName=Desktop Customiser
+Comment=Customise your whole Plasma desktop, with preview and undo
+Exec=sulfur
+Icon=io.github.yeeboein.sulfur
+Categories=Qt;KDE;Settings;DesktopSettings;
+Keywords=theme;colors;panel;wallpaper;icons;fonts;effects;shortcuts;tweaks;
+StartupWMClass=sulfur
+StartupNotify=true

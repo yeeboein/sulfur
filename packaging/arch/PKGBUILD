@@ -1,0 +1,32 @@
+# Maintainer: yeeboein
+pkgname=sulfur-git
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Customise your whole KDE Plasma desktop, with preview and undo"
+arch=(x86_64 aarch64)
+url="https://github.com/yeeboein/sulfur"
+license=(GPL-3.0-only)
+depends=(plasma-workspace qt6-base qt6-declarative kcolorscheme kconfig kirigami kdeclarative qqc2-desktop-style polkit)
+makedepends=(git rust kguiaddons)
+provides=(sulfur)
+conflicts=(sulfur)
+options=(!lto)
+source=("git+$url.git")
+sha256sums=(SKIP)
+
+pkgver() {
+    cd sulfur
+    printf '0.1.0.r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+build() {
+    cd sulfur
+    CARGO_TARGET_DIR=target cargo build --release --locked --workspace
+}
+check() {
+    cd sulfur
+    CARGO_TARGET_DIR=target cargo test --release --locked -p sulfur-core
+}
+package() {
+    cd sulfur
+    CARGO_TARGET_DIR=target sh packaging/install-files.sh "$pkgdir"
+}
