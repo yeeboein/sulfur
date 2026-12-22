@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 KIND, OUT = sys.argv[1], sys.argv[2]
 PART, PARTS = map(int, (sys.argv[3] if len(sys.argv) > 3 else "0/1").split("/"))
@@ -86,6 +87,33 @@ def sample(opt, now):
     return named.get(opt["pattern"], "demo")
 
 
+def kread(file, group, key):
+    cmd = ["kreadconfig6", "--file", file]
+    for g in group.split("/"):
+        cmd += ["--group", g]
+    return run(*cmd, "--key", key, "--default", "<unset>")[1]
+
+
+# Where the settings that go through a program end up.
+STORED = {
+    "global-theme": [("kdeglobals", "KDE", "LookAndFeelPackage")],
+    "color-scheme": [("kdeglobals", "General", "ColorScheme")],
+    "accent-color": [("kdeglobals", "General", "AccentColor")],
+    "plasma-style": [("plasmarc", "Theme", "name")],
+    "cursor-theme": [("kcminputrc", "Mouse", "cursorTheme")],
+    "cursor-size": [("kcminputrc", "Mouse", "cursorSize")],
+    "window-decoration": [("kwinrc", "org.kde.kdecoration2", "library"), ("kwinrc", "org.kde.kdecoration2", "theme")],
+    "xkb-caps": [("kxkbrc", "Layout", "Options")],
+    "xkb-compose": [("kxkbrc", "Layout", "Options")],
+    "xkb-switch": [("kxkbrc", "Layout", "Options")],
+    "default-browser": [("mimeapps.list", "Default Applications", "x-scheme-handler/https")],
+}
+
+
+def shell_pid():
+    return run("gdbus", "call", "--session", "-d", "org.freedesktop.DBus", "-o", "/", "-m", "org.freedesktop.DBus.GetConnectionUnixProcessID", "org.kde.plasmashell")[1]
+
+
 def support():
     """KWin's own report of the options it is using, lower-cased."""
     text = gdbus("org.kde.KWin", "/KWin", "org.kde.KWin.supportInformation")
@@ -121,6 +149,24 @@ def observe(opt, scope):
         return "live", script(f"var d=desktops()[0]; d.currentConfigGroup={json.dumps(group)}; print(d.readConfig({json.dumps(parts[-1])},'<unset>'))")
     if kind == "shortcut":
         return "live", gdbus("org.kde.kglobalaccel", "/kglobalaccel", "org.kde.KGlobalAccel.shortcutKeys", json.dumps([parts[0], parts[1], "", ""]))
+    if rest in STORED:
+        return "read", "\n".join(kread(*where) for where in STORED[rest])
+    if kind == "konsole":
+        profile = kread("konsolerc", "Desktop Entry", "DefaultProfile")
+        name = "Sulfur.profile" if profile == "<unset>" else profile
+        return "read", kread(os.path.expanduser(f"~/.local/share/konsole/{name}"), parts[0], parts[1])
+    if kind == "env":
+        # systemd's own reader, which is what sets these when you log in.
+        for folder in ("/usr/lib", "/lib"):
+            reader = f"{folder}/systemd/user-environment-generators/30-systemd-environment-d-generator"
+            if os.path.exists(reader):
+                return "live", run(reader)[1]
+        return "self", None
+    if rest == "wallpaper-image":
+        return "live", script("var d=desktops()[0]; d.currentConfigGroup=['Wallpaper','org.kde.image','General']; print(d.wallpaperPlugin+' '+d.readConfig('Image','<unset>'))")
+    if rest.endswith("-effect"):
+        return "live", " ".join(e for e in ("scale", "fade", "glide", "squash", "magiclamp", "slide", "fadedesktop")
+                                if "true" in gdbus("org.kde.KWin", "/Effects", "org.kde.kwin.Effects.isEffectLoaded", e))
     if kind == "fontconfig":
         return "live", run("fc-match", "-v")[1]
     if kind == "gsettings":
@@ -185,7 +231,7 @@ def try_option(tool, opt, scope):
         kind = opt["target"].split(":")[0]
         if kind == "kconfig" and seen != raw(opt, value):
             return "failed", f"KDE reads {seen!r}, expected {raw(opt, value)!r}"
-        if level == "live" and seen == seen_before:
+        if level != "self" and seen == seen_before:
             return "failed", f"no visible difference: {seen[:200]!r}"
         if kwin_before is not None:
             key = opt["target"].split("#")[-1].lower()
@@ -202,6 +248,8 @@ def try_option(tool, opt, scope):
     again = cli("get", *where, *tail)
     if again != before:
         return "failed", f"undo left {again!r} instead of {before!r}"
+    if level == "read" and observe(opt, scope)[1] != seen_before:
+        return "failed", f"after undo, KDE reads {observe(opt, scope)[1]!r} instead of {seen_before!r}"
     return level, ""
 
 
@@ -221,8 +269,18 @@ def main():
                 if name == "lock-screen/test":
                     level, note = "skipped", "would lock the test session"
                 else:
+                    old_pid = shell_pid() if name == "repair/plasma" else None
                     try:
                         cli("run", tool["id"], opt["id"])
+                        if old_pid is not None:
+                            for _ in range(60):
+                                time.sleep(0.5)
+                                if shell_pid() not in ("", old_pid):
+                                    level = "live"
+                                    break
+                            else:
+                                level, note = "failed", "Plasma didn't come back"
+                            time.sleep(3)
                     except RuntimeError as e:
                         level, note = "failed", str(e)
             elif problem:

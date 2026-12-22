@@ -65,12 +65,12 @@ def main():
         "# Every tool, and how it was tested\n",
         f"{count} tools with {sum(totals.values())} options. Made by `scripts/tools_doc.py` from the last full test run on: {', '.join(sorted(runs))}.\n",
         "| | Meaning | Options |", "| --- | --- | --- |",
-        f"| {NAMES['live']} | Changed in a running Plasma session. Plasma, KWin or the program itself reported the new value, and undo put the old one back | {totals['live']} |",
-        f"| {NAMES['read']} | The change was saved, read back correctly by KDE's own config reader (or from the system file), and undone. Nobody has watched the effect happen | {totals['read']} |",
+        f"| {NAMES['live']} | Changed on a running system. Plasma, KWin or the program concerned reported the new value, and undo put the old one back | {totals['live']} |",
+        f"| {NAMES['read']} | The change was saved, read back correctly by KDE's own config reader (or from the file), and undone. Nobody has watched the effect happen | {totals['read']} |",
         f"| {NAMES['self']} | It ran and undid without errors, but nothing independent checked the result | {totals['self']} |",
         f"| {NAMES['skipped']} | The test machines lack the hardware or software for it | {totals['skipped']} |",
         f"| {NAMES['failed']} | Known problem | {totals['failed']} |",
-        "\nThe test machines are containers with no real screen, battery, touchpad, bootloader or login screen. **Nothing here has been tried on real hardware yet.** ⚠️ explains a risk first, 🛑 could stop your computer starting.",
+        "\nThe desktop tests run in containers with no real screen, battery or touchpad. System settings run on a virtual machine, which rebuilds its boot files but is never restarted. **Nothing here has been tried on real hardware yet.** ⚠️ explains a risk first, 🛑 could stop your computer starting.",
     ]
     (ROOT / "docs/TOOLS.md").write_text("\n".join(head + body) + "\n", encoding="utf-8", newline="\n")
     print(count, "tools", totals)
