@@ -138,6 +138,22 @@ Kirigami.AbstractApplicationWindow {
             say(error, true);
         });
     }
+    function runAction(tool, option) {
+        busy = true;
+        ask("runAction", { tool: tool, option: option }, message => {
+            busy = false;
+            say(message || "Done");
+        }, error => {
+            busy = false;
+            say(error, true);
+        });
+    }
+    /// For actions that delete something undo can't bring back.
+    function confirmAction(tool, option) {
+        confirmation.tool = tool;
+        confirmation.option = option;
+        confirmation.open();
+    }
     function toggleFavourite(tool) {
         prefs = askNow("favourite", { tool: tool }) ?? prefs;
     }
@@ -336,6 +352,30 @@ Kirigami.AbstractApplicationWindow {
 
     ReviewDialog {
         id: review
+    }
+
+    Kirigami.PromptDialog {
+        id: confirmation
+        property string tool
+        property var option: null
+        title: option?.label ?? ""
+        subtitle: "This can't be undone."
+        standardButtons: Kirigami.Dialog.NoButton
+        customFooterActions: [
+            Kirigami.Action {
+                text: "Cancel"
+                icon.name: "dialog-cancel"
+                onTriggered: confirmation.close()
+            },
+            Kirigami.Action {
+                text: "Delete"
+                icon.name: "edit-delete"
+                onTriggered: {
+                    confirmation.close();
+                    app.runAction(confirmation.tool, confirmation.option.id);
+                }
+            }
+        ]
     }
 
     onClosing: close => {

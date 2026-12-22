@@ -85,3 +85,13 @@ fn free_text_that_runs_is_marked() {
         }
     }
 }
+
+#[test]
+fn actions_that_delete_for_good_ask_first() {
+    // Thumbnails and Plasma's cache are made again when needed, so clearing them is harmless.
+    let harmless = ["action:clear-thumbnails", "action:clear-plasma-cache"];
+    for opt in Catalog::get().tools.iter().flat_map(|t| &t.options) {
+        let deletes = (opt.target.starts_with("action:clear-") || opt.target.contains("vacuum")) && !harmless.contains(&opt.target.as_str());
+        assert_eq!(opt.permanent, deletes, "{}", opt.target);
+    }
+}

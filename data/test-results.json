@@ -1,0 +1,8448 @@
+{
+ "Arch wayland": {
+  "accent-color/color": {
+   "level": "read",
+   "note": ""
+  },
+  "accent-color/from-wallpaper": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/desktops": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/group": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/highlight": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/layout": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/minimized": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/order": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/screens": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/show": {
+   "level": "read",
+   "note": ""
+  },
+  "animation-speed/factor": {
+   "level": "read",
+   "note": ""
+  },
+  "app-compatibility/electron": {
+   "level": "live",
+   "note": ""
+  },
+  "app-compatibility/firefox": {
+   "level": "live",
+   "note": ""
+  },
+  "app-compatibility/portal": {
+   "level": "live",
+   "note": ""
+  },
+  "app-style/animations": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/drag": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/menu-opacity": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/mnemonics": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/scroll-down": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/scroll-up": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/tab-center": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/tree-lines": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/dark": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/idle-time": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/light": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/when-idle": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-power-profile/profile": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/login": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/plug": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/unknown": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/action": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/critical": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/devices": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/low": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/pause": {
+   "level": "read",
+   "note": ""
+  },
+  "blur/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "blur/noise": {
+   "level": "read",
+   "note": ""
+  },
+  "blur/saturation": {
+   "level": "read",
+   "note": ""
+  },
+  "blur/strength": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/align": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/button-size": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/close-circle": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/gradient": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/outline": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/rounded": {
+   "level": "read",
+   "note": ""
+  },
+  "clean-up/plasma": {
+   "level": "self",
+   "note": ""
+  },
+  "clean-up/thumbnails": {
+   "level": "self",
+   "note": ""
+  },
+  "click-rings/count": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "click-rings/left": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/right": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/size": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/text": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/blink": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/drop": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/interval": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/scrollbar": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/single": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/smooth": {
+   "level": "read",
+   "note": ""
+  },
+  "clipboard/clear": {
+   "level": "self",
+   "note": ""
+  },
+  "clipboard/keep": {
+   "level": "read",
+   "note": ""
+  },
+  "clipboard/size": {
+   "level": "read",
+   "note": ""
+  },
+  "clipboard/sync": {
+   "level": "read",
+   "note": ""
+  },
+  "clock/auto-font": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/bold": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date-custom": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date-format": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date-place": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/font": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/hours": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/seconds": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/size": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/weeks": {
+   "level": "live",
+   "note": ""
+  },
+  "color-correction/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "color-correction/intensity": {
+   "level": "read",
+   "note": ""
+  },
+  "color-correction/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "color-scheme/scheme": {
+   "level": "read",
+   "note": ""
+  },
+  "cursor-theme/size": {
+   "level": "read",
+   "note": ""
+  },
+  "cursor-theme/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/browser": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/files": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/mail": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/terminal": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/text": {
+   "level": "read",
+   "note": ""
+  },
+  "desktop-icons/align": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/arrange": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/folders-first": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/lines": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/locked": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/previews": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/size": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/sort": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/tooltips": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/grid": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/left": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/move-left": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/move-right": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/next-screen": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/overview": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/right": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/show-desktop": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-switch-animation/background": {
+   "level": "read",
+   "note": ""
+  },
+  "desktop-switch-animation/effect": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-switch-animation/gap-x": {
+   "level": "read",
+   "note": ""
+  },
+  "desktop-switch-animation/gap-y": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/above": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/desktop": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "dim-inactive/group": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/panels": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/strength": {
+   "level": "read",
+   "note": ""
+  },
+  "disk-warning/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "disk-warning/percent": {
+   "level": "read",
+   "note": ""
+  },
+  "disk-warning/space": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/critical": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/fullscreen": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/mirrored": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/sharing": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/sounds": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/archives": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/filter": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/global": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/rename": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/selection": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/tooltips": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/many": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/tabs": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/terminal": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/type": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/dates": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/expand": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/folder-size": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/perms": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/row": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/sort": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/icon": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/lines": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/preview": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/width": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/copy-move": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/duplicate": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/location": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/places": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/sort": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/tab": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/terminal": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/window": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/edit": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/full-path": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/split": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/status": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/tabs": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/title-path": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/zoom": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-barrier/corners": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-barrier/strength": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-tiling/corner": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-tiling/maximize": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-tiling/tile": {
+   "level": "read",
+   "note": ""
+  },
+  "fall-apart/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "fall-apart/size": {
+   "level": "read",
+   "note": ""
+  },
+  "file-indexing/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "file-indexing/hidden": {
+   "level": "read",
+   "note": ""
+  },
+  "file-indexing/names": {
+   "level": "read",
+   "note": ""
+  },
+  "font-rendering/antialias": {
+   "level": "live",
+   "note": ""
+  },
+  "font-rendering/hinting": {
+   "level": "live",
+   "note": ""
+  },
+  "font-rendering/lcd": {
+   "level": "live",
+   "note": ""
+  },
+  "font-rendering/subpixel": {
+   "level": "live",
+   "note": ""
+  },
+  "fonts/fixed": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/general": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/menu": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/small": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/title": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/toolbar": {
+   "level": "read",
+   "note": ""
+  },
+  "frozen-apps/fade": {
+   "level": "live",
+   "note": ""
+  },
+  "frozen-apps/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "global-theme/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "hide-cursor/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "hide-cursor/idle": {
+   "level": "read",
+   "note": ""
+  },
+  "hide-cursor/typing": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/bottom-left": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/bottom-right": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/cooldown": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/fullscreen": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/top-left": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/top-right": {
+   "level": "read",
+   "note": ""
+  },
+  "icon-theme/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/hold": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/numlock": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/rate": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/blink": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/color": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/custom": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/shape": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/bold": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/dim": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/font": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/scheme": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/spacing": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/bar": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/highlight": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/size": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/auto-copy": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/click-links": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/html": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/links": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/trim": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/zoom": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/after": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/expand": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/new-button": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/position": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/show": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/center": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/columns": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/frameless": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/margin": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/remember": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/rows": {
+   "level": "read",
+   "note": ""
+  },
+  "krunner/center": {
+   "level": "read",
+   "note": ""
+  },
+  "krunner/history": {
+   "level": "read",
+   "note": ""
+  },
+  "krunner/retain": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/bounce": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/cursor": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/taskbar": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "launcher/alpha": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/apps": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/buttons": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/captions": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/compact": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/favorites": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/hover": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/icon": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/label": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/new-apps": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/swap": {
+   "level": "live",
+   "note": ""
+  },
+  "lock-screen/auto": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-screen/grace": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-screen/resume": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-screen/test": {
+   "level": "skipped",
+   "note": "would lock the test session"
+  },
+  "lock-screen/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-wallpaper/clock": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-wallpaper/image": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-wallpaper/media": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/border": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/borderless": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/left": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/right": {
+   "level": "read",
+   "note": ""
+  },
+  "middle-click-paste/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "minimize-animation/effect": {
+   "level": "live",
+   "note": ""
+  },
+  "minimize-animation/lamp-time": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse-keys/accel": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse-keys/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse-keys/speed": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/left": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/natural": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/profile": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/scroll": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/speed": {
+   "level": "read",
+   "note": ""
+  },
+  "night-light/day": {
+   "level": "read",
+   "note": ""
+  },
+  "night-light/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "night-light/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "night-light/night": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/badges": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/jobs": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/jobs-stay": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/low": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/low-history": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/position": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/effect": {
+   "level": "live",
+   "note": ""
+  },
+  "open-close-animation/glide-in": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/glide-out": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/scale-in": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/scale-out": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/corner": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/filter": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/minimized": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/organized": {
+   "level": "read",
+   "note": ""
+  },
+  "pager/click": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/icons": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/outlines": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/text": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/wrap": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/align": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/edge": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/floating": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/length-mode": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/thickness": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-visibility/hiding": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-visibility/opacity": {
+   "level": "live",
+   "note": ""
+  },
+  "picture-in-picture/corner": {
+   "level": "read",
+   "note": ""
+  },
+  "picture-in-picture/margin": {
+   "level": "read",
+   "note": ""
+  },
+  "plasma-style/style": {
+   "level": "read",
+   "note": ""
+  },
+  "power-buttons/button": {
+   "level": "read",
+   "note": ""
+  },
+  "power-buttons/external": {
+   "level": "read",
+   "note": ""
+  },
+  "power-buttons/lid": {
+   "level": "read",
+   "note": ""
+  },
+  "power-profile/profile": {
+   "level": "skipped",
+   "note": "powerprofilesctl failed: Failed to communicate with power-profiles-daemon: g-io-error-quark: Could not connect: No such file or directory (1)"
+  },
+  "prompt/color": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/git": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/style": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/symbol": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/time": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/user": {
+   "level": "live",
+   "note": ""
+  },
+  "recent-files/clear": {
+   "level": "self",
+   "note": ""
+  },
+  "recent-files/keep": {
+   "level": "read",
+   "note": ""
+  },
+  "recent-files/remember": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/money": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/numbers": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/paper": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/time": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/units": {
+   "level": "read",
+   "note": ""
+  },
+  "repair/fonts": {
+   "level": "self",
+   "note": ""
+  },
+  "repair/kwin": {
+   "level": "self",
+   "note": ""
+  },
+  "repair/menu": {
+   "level": "self",
+   "note": ""
+  },
+  "repair/plasma": {
+   "level": "live",
+   "note": ""
+  },
+  "screen-drawing/color": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-drawing/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "screen-drawing/width": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/dim": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/dim-time": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/lock": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/off": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/off-locked": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/off-time": {
+   "level": "read",
+   "note": ""
+  },
+  "session-shortcuts/lock": {
+   "level": "live",
+   "note": ""
+  },
+  "session-shortcuts/logout": {
+   "level": "live",
+   "note": ""
+  },
+  "session/confirm": {
+   "level": "read",
+   "note": ""
+  },
+  "session/exclude": {
+   "level": "read",
+   "note": ""
+  },
+  "session/restore": {
+   "level": "read",
+   "note": ""
+  },
+  "shake-cursor/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "shake-cursor/sensitivity": {
+   "level": "read",
+   "note": ""
+  },
+  "shake-cursor/size": {
+   "level": "read",
+   "note": ""
+  },
+  "sheet/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "sheet/time": {
+   "level": "read",
+   "note": ""
+  },
+  "shell-aliases/color": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-aliases/git": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-aliases/ls": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-aliases/safe": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/dupes": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/share": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/size": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/time": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/autocd": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/case": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/glob": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/spell": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/up": {
+   "level": "live",
+   "note": ""
+  },
+  "sleep/action": {
+   "level": "read",
+   "note": ""
+  },
+  "sleep/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "sleep/time": {
+   "level": "read",
+   "note": ""
+  },
+  "sounds/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "sounds/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "special-keys/caps": {
+   "level": "read",
+   "note": ""
+  },
+  "special-keys/compose": {
+   "level": "read",
+   "note": ""
+  },
+  "special-keys/switch": {
+   "level": "read",
+   "note": ""
+  },
+  "splash-screen/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "splash-screen/test": {
+   "level": "self",
+   "note": ""
+  },
+  "splash-screen/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/beep": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/latch": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/off": {
+   "level": "read",
+   "note": ""
+  },
+  "sunset-times/auto": {
+   "level": "read",
+   "note": ""
+  },
+  "sunset-times/lat": {
+   "level": "read",
+   "note": ""
+  },
+  "sunset-times/lon": {
+   "level": "read",
+   "note": ""
+  },
+  "sunset-times/source": {
+   "level": "read",
+   "note": ""
+  },
+  "sunset-times/transition": {
+   "level": "read",
+   "note": ""
+  },
+  "system-tray/all": {
+   "level": "live",
+   "note": ""
+  },
+  "system-tray/scale": {
+   "level": "live",
+   "note": ""
+  },
+  "system-tray/spacing": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/desktop": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/group": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/group-click": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/middle": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/minimize": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/minimized": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/screen": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/sort": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/wheel": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/audio": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/fill": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/highlight": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/rows": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/spacing": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/tooltips": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/width": {
+   "level": "skipped",
+   "note": "You don't have this on your desktop or panels"
+  },
+  "telemetry/level": {
+   "level": "read",
+   "note": ""
+  },
+  "terminal-editor/editor": {
+   "level": "live",
+   "note": ""
+  },
+  "terminal-editor/pager": {
+   "level": "live",
+   "note": ""
+  },
+  "terminal-editor/visual": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/bottom": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/bottom-left": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/bottom-right": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/left": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/right": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/top": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/top-left": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/top-right": {
+   "level": "live",
+   "note": ""
+  },
+  "titlebar-actions/double": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/left": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/right": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/wheel": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/left": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/menu-close": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/right": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/tooltips": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/buttons": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/menus": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/toolbar": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/toolbar-other": {
+   "level": "read",
+   "note": ""
+  },
+  "tooltips-osd/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "tooltips-osd/layout": {
+   "level": "read",
+   "note": ""
+  },
+  "tooltips-osd/osd": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/click": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/drag-lock": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/external": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/natural": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/speed": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/tap": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/tap-drag": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/typing": {
+   "level": "read",
+   "note": ""
+  },
+  "track-mouse/alt": {
+   "level": "read",
+   "note": ""
+  },
+  "track-mouse/ctrl": {
+   "level": "read",
+   "note": ""
+  },
+  "track-mouse/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "track-mouse/meta": {
+   "level": "read",
+   "note": ""
+  },
+  "track-mouse/shift": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/bounce": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/bounce-time": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/slow": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/slow-time": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/osd": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/osd-text": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/osd-time": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/per-screen": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/wrap": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/color": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/flash": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/invert": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/sound": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/time": {
+   "level": "read",
+   "note": ""
+  },
+  "wallpaper-slideshow/folder": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper-slideshow/interval": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper-slideshow/order": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper-slideshow/type": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/blur": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/color": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/fill": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/image": {
+   "level": "live",
+   "note": ""
+  },
+  "window-decoration/border": {
+   "level": "read",
+   "note": ""
+  },
+  "window-decoration/border-auto": {
+   "level": "read",
+   "note": ""
+  },
+  "window-decoration/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/key": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/left": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/right": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/wheel": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/auto-raise": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/click-raise": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/per-screen": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/policy": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/raise-delay": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/stealing": {
+   "level": "read",
+   "note": ""
+  },
+  "window-placement/activation": {
+   "level": "read",
+   "note": ""
+  },
+  "window-placement/placement": {
+   "level": "read",
+   "note": ""
+  },
+  "window-placement/remember": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shadows/color": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shadows/size": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shadows/strength": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shortcuts/above": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/border": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/center": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/close": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/fullscreen": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/kill": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/maximize": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/minimize": {
+   "level": "live",
+   "note": ""
+  },
+  "window-snapping/center": {
+   "level": "read",
+   "note": ""
+  },
+  "window-snapping/edge": {
+   "level": "read",
+   "note": ""
+  },
+  "window-snapping/overlap": {
+   "level": "read",
+   "note": ""
+  },
+  "window-snapping/window": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/dialogs": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "window-transparency/inactive": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/menus": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/moving": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/advanced": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/drag": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "wobbly-windows/level": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/move": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/resize": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/stiffness": {
+   "level": "read",
+   "note": ""
+  },
+  "x11-snooping/control": {
+   "level": "read",
+   "note": ""
+  },
+  "x11-snooping/keys": {
+   "level": "read",
+   "note": ""
+  },
+  "x11-snooping/mouse": {
+   "level": "read",
+   "note": ""
+  },
+  "zoom/caret": {
+   "level": "read",
+   "note": ""
+  },
+  "zoom/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "zoom/step": {
+   "level": "read",
+   "note": ""
+  },
+  "zoom/tracking": {
+   "level": "read",
+   "note": ""
+  }
+ },
+ "Debian wayland": {
+  "accent-color/color": {
+   "level": "read",
+   "note": ""
+  },
+  "accent-color/from-wallpaper": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/desktops": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/group": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/highlight": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/layout": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/minimized": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/order": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/screens": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/show": {
+   "level": "read",
+   "note": ""
+  },
+  "animation-speed/factor": {
+   "level": "read",
+   "note": ""
+  },
+  "app-compatibility/electron": {
+   "level": "live",
+   "note": ""
+  },
+  "app-compatibility/firefox": {
+   "level": "live",
+   "note": ""
+  },
+  "app-compatibility/portal": {
+   "level": "live",
+   "note": ""
+  },
+  "app-style/animations": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/drag": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/menu-opacity": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/mnemonics": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/scroll-down": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/scroll-up": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/tab-center": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/tree-lines": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/dark": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/enabled": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "auto-dark-mode/idle-time": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "auto-dark-mode/light": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/when-idle": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "auto-power-profile/profile": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/login": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/plug": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/unknown": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/action": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/critical": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/devices": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/low": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/pause": {
+   "level": "read",
+   "note": ""
+  },
+  "blur/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "blur/noise": {
+   "level": "read",
+   "note": ""
+  },
+  "blur/saturation": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.6 or newer"
+  },
+  "blur/strength": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/align": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/button-size": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/close-circle": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/gradient": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/outline": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.6 or newer"
+  },
+  "breeze-titlebar/rounded": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "clean-up/plasma": {
+   "level": "self",
+   "note": ""
+  },
+  "clean-up/thumbnails": {
+   "level": "self",
+   "note": ""
+  },
+  "click-rings/count": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "click-rings/left": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/right": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/size": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/text": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/blink": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/drop": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.4 or newer"
+  },
+  "clicking/interval": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/scrollbar": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/single": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/smooth": {
+   "level": "read",
+   "note": ""
+  },
+  "clipboard/clear": {
+   "level": "self",
+   "note": ""
+  },
+  "clipboard/keep": {
+   "level": "read",
+   "note": ""
+  },
+  "clipboard/size": {
+   "level": "read",
+   "note": ""
+  },
+  "clipboard/sync": {
+   "level": "read",
+   "note": ""
+  },
+  "clock/auto-font": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/bold": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date-custom": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date-format": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date-place": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/font": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/hours": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/seconds": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/size": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/weeks": {
+   "level": "live",
+   "note": ""
+  },
+  "color-correction/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "color-correction/intensity": {
+   "level": "read",
+   "note": ""
+  },
+  "color-correction/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "color-scheme/scheme": {
+   "level": "read",
+   "note": ""
+  },
+  "cursor-theme/size": {
+   "level": "read",
+   "note": ""
+  },
+  "cursor-theme/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/browser": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/files": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/mail": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/terminal": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/text": {
+   "level": "read",
+   "note": ""
+  },
+  "desktop-icons/align": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/arrange": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/folders-first": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/lines": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/locked": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/previews": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/size": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/sort": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/tooltips": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/grid": {
+   "level": "skipped",
+   "note": "Desktop and overview shortcuts couldn't be changed, so nothing was: The part of Plasma this shortcut belongs to isn't running"
+  },
+  "desktop-shortcuts/left": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/move-left": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/move-right": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/next-screen": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/overview": {
+   "level": "skipped",
+   "note": "Desktop and overview shortcuts couldn't be changed, so nothing was: The part of Plasma this shortcut belongs to isn't running"
+  },
+  "desktop-shortcuts/right": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/show-desktop": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-switch-animation/background": {
+   "level": "read",
+   "note": ""
+  },
+  "desktop-switch-animation/effect": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-switch-animation/gap-x": {
+   "level": "read",
+   "note": ""
+  },
+  "desktop-switch-animation/gap-y": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/above": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/desktop": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "dim-inactive/group": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/panels": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/strength": {
+   "level": "read",
+   "note": ""
+  },
+  "disk-warning/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "disk-warning/percent": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.4 or newer"
+  },
+  "disk-warning/space": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/critical": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/fullscreen": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.4 or newer"
+  },
+  "do-not-disturb/mirrored": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/sharing": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/sounds": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/archives": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/filter": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/global": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/rename": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/selection": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/tooltips": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/many": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/tabs": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/terminal": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/type": {
+   "level": "skipped",
+   "note": "Needs Dolphin 25.12 or newer"
+  },
+  "dolphin-details/dates": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/expand": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/folder-size": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/perms": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/row": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/sort": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/icon": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/lines": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/preview": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/width": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/copy-move": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/duplicate": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/location": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/places": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/sort": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/tab": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/terminal": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/window": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/edit": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/full-path": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/split": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/status": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/tabs": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/title-path": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/zoom": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-barrier/corners": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-barrier/strength": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-tiling/corner": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-tiling/maximize": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-tiling/tile": {
+   "level": "read",
+   "note": ""
+  },
+  "fall-apart/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "fall-apart/size": {
+   "level": "read",
+   "note": ""
+  },
+  "file-indexing/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "file-indexing/hidden": {
+   "level": "read",
+   "note": ""
+  },
+  "file-indexing/names": {
+   "level": "read",
+   "note": ""
+  },
+  "font-rendering/antialias": {
+   "level": "live",
+   "note": ""
+  },
+  "font-rendering/hinting": {
+   "level": "live",
+   "note": ""
+  },
+  "font-rendering/lcd": {
+   "level": "live",
+   "note": ""
+  },
+  "font-rendering/subpixel": {
+   "level": "live",
+   "note": ""
+  },
+  "fonts/fixed": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/general": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/menu": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/small": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/title": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/toolbar": {
+   "level": "read",
+   "note": ""
+  },
+  "frozen-apps/fade": {
+   "level": "live",
+   "note": ""
+  },
+  "frozen-apps/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "global-theme/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "hide-cursor/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "hide-cursor/idle": {
+   "level": "read",
+   "note": ""
+  },
+  "hide-cursor/typing": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/bottom-left": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/bottom-right": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/cooldown": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/fullscreen": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/top-left": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/top-right": {
+   "level": "read",
+   "note": ""
+  },
+  "icon-theme/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/hold": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/numlock": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/rate": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/blink": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/color": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/custom": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/shape": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/bold": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/dim": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/font": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/scheme": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/spacing": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/bar": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/highlight": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/size": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/auto-copy": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/click-links": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/html": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/links": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/trim": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/zoom": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/after": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/expand": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/new-button": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/position": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/show": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/center": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/columns": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/frameless": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/margin": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/remember": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/rows": {
+   "level": "read",
+   "note": ""
+  },
+  "krunner/center": {
+   "level": "read",
+   "note": ""
+  },
+  "krunner/history": {
+   "level": "read",
+   "note": ""
+  },
+  "krunner/retain": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/bounce": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/cursor": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/taskbar": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "launcher/alpha": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/apps": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/buttons": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/captions": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/compact": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/favorites": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/hover": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/icon": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/label": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/new-apps": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.4 or newer"
+  },
+  "launcher/swap": {
+   "level": "live",
+   "note": ""
+  },
+  "lock-screen/auto": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-screen/grace": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-screen/resume": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-screen/test": {
+   "level": "skipped",
+   "note": "would lock the test session"
+  },
+  "lock-screen/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-wallpaper/clock": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-wallpaper/image": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-wallpaper/media": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/border": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/borderless": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/left": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/right": {
+   "level": "read",
+   "note": ""
+  },
+  "middle-click-paste/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "minimize-animation/effect": {
+   "level": "live",
+   "note": ""
+  },
+  "minimize-animation/lamp-time": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse-keys/accel": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse-keys/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse-keys/speed": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/left": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/natural": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/profile": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/scroll": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/speed": {
+   "level": "read",
+   "note": ""
+  },
+  "night-light/day": {
+   "level": "read",
+   "note": ""
+  },
+  "night-light/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "night-light/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "night-light/night": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/badges": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/jobs": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/jobs-stay": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/low": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/low-history": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/position": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/effect": {
+   "level": "live",
+   "note": ""
+  },
+  "open-close-animation/glide-in": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/glide-out": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/scale-in": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/scale-out": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/corner": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/filter": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/minimized": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/organized": {
+   "level": "read",
+   "note": ""
+  },
+  "pager/click": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/icons": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/outlines": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/text": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/wrap": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/align": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/edge": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/floating": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/length-mode": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/thickness": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-visibility/hiding": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-visibility/opacity": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.8 or newer"
+  },
+  "picture-in-picture/corner": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "picture-in-picture/margin": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "plasma-style/style": {
+   "level": "read",
+   "note": ""
+  },
+  "power-buttons/button": {
+   "level": "read",
+   "note": ""
+  },
+  "power-buttons/external": {
+   "level": "read",
+   "note": ""
+  },
+  "power-buttons/lid": {
+   "level": "read",
+   "note": ""
+  },
+  "power-profile/profile": {
+   "level": "skipped",
+   "note": "powerprofilesctl failed: Failed to communicate with power-profiles-daemon: g-io-error-quark: Could not connect: No such file or directory (1)"
+  },
+  "prompt/color": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/git": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/style": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/symbol": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/time": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/user": {
+   "level": "live",
+   "note": ""
+  },
+  "recent-files/clear": {
+   "level": "self",
+   "note": ""
+  },
+  "recent-files/keep": {
+   "level": "read",
+   "note": ""
+  },
+  "recent-files/remember": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/money": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/numbers": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/paper": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/time": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/units": {
+   "level": "read",
+   "note": ""
+  },
+  "repair/fonts": {
+   "level": "self",
+   "note": ""
+  },
+  "repair/kwin": {
+   "level": "self",
+   "note": ""
+  },
+  "repair/menu": {
+   "level": "self",
+   "note": ""
+  },
+  "repair/plasma": {
+   "level": "live",
+   "note": ""
+  },
+  "screen-drawing/color": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-drawing/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "screen-drawing/width": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/dim": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/dim-time": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/lock": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/off": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/off-locked": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/off-time": {
+   "level": "read",
+   "note": ""
+  },
+  "session-shortcuts/lock": {
+   "level": "live",
+   "note": ""
+  },
+  "session-shortcuts/logout": {
+   "level": "live",
+   "note": ""
+  },
+  "session/confirm": {
+   "level": "read",
+   "note": ""
+  },
+  "session/exclude": {
+   "level": "read",
+   "note": ""
+  },
+  "session/restore": {
+   "level": "read",
+   "note": ""
+  },
+  "shake-cursor/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "shake-cursor/sensitivity": {
+   "level": "read",
+   "note": ""
+  },
+  "shake-cursor/size": {
+   "level": "read",
+   "note": ""
+  },
+  "sheet/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "sheet/time": {
+   "level": "read",
+   "note": ""
+  },
+  "shell-aliases/color": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-aliases/git": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-aliases/ls": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-aliases/safe": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/dupes": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/share": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/size": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/time": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/autocd": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/case": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/glob": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/spell": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/up": {
+   "level": "live",
+   "note": ""
+  },
+  "sleep/action": {
+   "level": "read",
+   "note": ""
+  },
+  "sleep/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "sleep/time": {
+   "level": "read",
+   "note": ""
+  },
+  "sounds/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "sounds/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "special-keys/caps": {
+   "level": "read",
+   "note": ""
+  },
+  "special-keys/compose": {
+   "level": "read",
+   "note": ""
+  },
+  "special-keys/switch": {
+   "level": "read",
+   "note": ""
+  },
+  "splash-screen/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "splash-screen/test": {
+   "level": "self",
+   "note": ""
+  },
+  "splash-screen/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/beep": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/latch": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/off": {
+   "level": "read",
+   "note": ""
+  },
+  "sunset-times/auto": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "sunset-times/lat": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "sunset-times/lon": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "sunset-times/source": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "sunset-times/transition": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "system-tray/all": {
+   "level": "live",
+   "note": ""
+  },
+  "system-tray/scale": {
+   "level": "live",
+   "note": ""
+  },
+  "system-tray/spacing": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/desktop": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/group": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/group-click": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/middle": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/minimize": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/minimized": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/screen": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/sort": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/wheel": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/audio": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/fill": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/highlight": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/rows": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/spacing": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/tooltips": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/width": {
+   "level": "skipped",
+   "note": "You don't have this on your desktop or panels"
+  },
+  "telemetry/level": {
+   "level": "read",
+   "note": ""
+  },
+  "terminal-editor/editor": {
+   "level": "live",
+   "note": ""
+  },
+  "terminal-editor/pager": {
+   "level": "live",
+   "note": ""
+  },
+  "terminal-editor/visual": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/bottom": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/bottom-left": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/bottom-right": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/left": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/right": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/top": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/top-left": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/top-right": {
+   "level": "live",
+   "note": ""
+  },
+  "titlebar-actions/double": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/left": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/right": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/wheel": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/left": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/menu-close": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/right": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/tooltips": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/buttons": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/menus": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/toolbar": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/toolbar-other": {
+   "level": "read",
+   "note": ""
+  },
+  "tooltips-osd/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "tooltips-osd/layout": {
+   "level": "read",
+   "note": ""
+  },
+  "tooltips-osd/osd": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/click": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/drag-lock": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/external": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/natural": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/speed": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/tap": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/tap-drag": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/typing": {
+   "level": "read",
+   "note": ""
+  },
+  "track-mouse/alt": {
+   "level": "read",
+   "note": ""
+  },
+  "track-mouse/ctrl": {
+   "level": "read",
+   "note": ""
+  },
+  "track-mouse/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "track-mouse/meta": {
+   "level": "read",
+   "note": ""
+  },
+  "track-mouse/shift": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/bounce": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/bounce-time": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/slow": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/slow-time": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/osd": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/osd-text": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/osd-time": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/per-screen": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.7 or newer"
+  },
+  "virtual-desktops/wrap": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/color": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/flash": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/invert": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/sound": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/time": {
+   "level": "read",
+   "note": ""
+  },
+  "wallpaper-slideshow/folder": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper-slideshow/interval": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper-slideshow/order": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper-slideshow/type": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/blur": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/color": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/fill": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/image": {
+   "level": "live",
+   "note": ""
+  },
+  "window-decoration/border": {
+   "level": "read",
+   "note": ""
+  },
+  "window-decoration/border-auto": {
+   "level": "read",
+   "note": ""
+  },
+  "window-decoration/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/key": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/left": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/right": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/wheel": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/auto-raise": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/click-raise": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/per-screen": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/policy": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/raise-delay": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/stealing": {
+   "level": "read",
+   "note": ""
+  },
+  "window-placement/activation": {
+   "level": "read",
+   "note": ""
+  },
+  "window-placement/placement": {
+   "level": "read",
+   "note": ""
+  },
+  "window-placement/remember": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shadows/color": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shadows/size": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shadows/strength": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shortcuts/above": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/border": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/center": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/close": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/fullscreen": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/kill": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/maximize": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/minimize": {
+   "level": "live",
+   "note": ""
+  },
+  "window-snapping/center": {
+   "level": "read",
+   "note": ""
+  },
+  "window-snapping/edge": {
+   "level": "read",
+   "note": ""
+  },
+  "window-snapping/overlap": {
+   "level": "read",
+   "note": ""
+  },
+  "window-snapping/window": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/dialogs": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "window-transparency/inactive": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/menus": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/moving": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/advanced": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/drag": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/level": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/move": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/resize": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/stiffness": {
+   "level": "read",
+   "note": ""
+  },
+  "x11-snooping/control": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.4 or newer"
+  },
+  "x11-snooping/keys": {
+   "level": "read",
+   "note": ""
+  },
+  "x11-snooping/mouse": {
+   "level": "read",
+   "note": ""
+  },
+  "zoom/caret": {
+   "level": "read",
+   "note": ""
+  },
+  "zoom/enabled": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "zoom/step": {
+   "level": "read",
+   "note": ""
+  },
+  "zoom/tracking": {
+   "level": "read",
+   "note": ""
+  }
+ },
+ "Debian x11": {
+  "accent-color/color": {
+   "level": "read",
+   "note": ""
+  },
+  "accent-color/from-wallpaper": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/desktops": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/group": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/highlight": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/layout": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/minimized": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/order": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/screens": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/show": {
+   "level": "read",
+   "note": ""
+  },
+  "animation-speed/factor": {
+   "level": "read",
+   "note": ""
+  },
+  "app-compatibility/electron": {
+   "level": "live",
+   "note": ""
+  },
+  "app-compatibility/firefox": {
+   "level": "live",
+   "note": ""
+  },
+  "app-compatibility/portal": {
+   "level": "live",
+   "note": ""
+  },
+  "app-style/animations": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/drag": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/menu-opacity": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/mnemonics": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/scroll-down": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/scroll-up": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/tab-center": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/tree-lines": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/dark": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/enabled": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "auto-dark-mode/idle-time": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "auto-dark-mode/light": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/when-idle": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "auto-power-profile/profile": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/login": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/plug": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/unknown": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/action": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/critical": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/devices": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/low": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/pause": {
+   "level": "read",
+   "note": ""
+  },
+  "blur/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "blur/noise": {
+   "level": "read",
+   "note": ""
+  },
+  "blur/saturation": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.6 or newer"
+  },
+  "blur/strength": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/align": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/button-size": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/close-circle": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/gradient": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/outline": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.6 or newer"
+  },
+  "breeze-titlebar/rounded": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "clean-up/plasma": {
+   "level": "self",
+   "note": ""
+  },
+  "clean-up/thumbnails": {
+   "level": "self",
+   "note": ""
+  },
+  "click-rings/count": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "click-rings/left": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/right": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/size": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/text": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/blink": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/drop": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.4 or newer"
+  },
+  "clicking/interval": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/scrollbar": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/single": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/smooth": {
+   "level": "read",
+   "note": ""
+  },
+  "clipboard/clear": {
+   "level": "self",
+   "note": ""
+  },
+  "clipboard/keep": {
+   "level": "read",
+   "note": ""
+  },
+  "clipboard/size": {
+   "level": "read",
+   "note": ""
+  },
+  "clipboard/sync": {
+   "level": "read",
+   "note": ""
+  },
+  "clock/auto-font": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/bold": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date-custom": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date-format": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date-place": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/font": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/hours": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/seconds": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/size": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/weeks": {
+   "level": "live",
+   "note": ""
+  },
+  "color-correction/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "color-correction/intensity": {
+   "level": "read",
+   "note": ""
+  },
+  "color-correction/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "color-scheme/scheme": {
+   "level": "read",
+   "note": ""
+  },
+  "cursor-theme/size": {
+   "level": "read",
+   "note": ""
+  },
+  "cursor-theme/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/browser": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/files": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/mail": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/terminal": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/text": {
+   "level": "read",
+   "note": ""
+  },
+  "desktop-icons/align": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/arrange": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/folders-first": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/lines": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/locked": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/previews": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/size": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/sort": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/tooltips": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/grid": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/left": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/move-left": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/move-right": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/next-screen": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/overview": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/right": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/show-desktop": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-switch-animation/background": {
+   "level": "read",
+   "note": ""
+  },
+  "desktop-switch-animation/effect": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-switch-animation/gap-x": {
+   "level": "read",
+   "note": ""
+  },
+  "desktop-switch-animation/gap-y": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/above": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/desktop": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "dim-inactive/group": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/panels": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/strength": {
+   "level": "read",
+   "note": ""
+  },
+  "disk-warning/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "disk-warning/percent": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.4 or newer"
+  },
+  "disk-warning/space": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/critical": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/fullscreen": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.4 or newer"
+  },
+  "do-not-disturb/mirrored": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/sharing": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/sounds": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/archives": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/filter": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/global": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/rename": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/selection": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/tooltips": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/many": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/tabs": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/terminal": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/type": {
+   "level": "skipped",
+   "note": "Needs Dolphin 25.12 or newer"
+  },
+  "dolphin-details/dates": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/expand": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/folder-size": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/perms": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/row": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/sort": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/icon": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/lines": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/preview": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/width": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/copy-move": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/duplicate": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/location": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/places": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/sort": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/tab": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/terminal": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/window": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/edit": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/full-path": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/split": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/status": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/tabs": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/title-path": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/zoom": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-barrier/corners": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "edge-barrier/strength": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "edge-tiling/corner": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-tiling/maximize": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-tiling/tile": {
+   "level": "read",
+   "note": ""
+  },
+  "fall-apart/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "fall-apart/size": {
+   "level": "read",
+   "note": ""
+  },
+  "file-indexing/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "file-indexing/hidden": {
+   "level": "read",
+   "note": ""
+  },
+  "file-indexing/names": {
+   "level": "read",
+   "note": ""
+  },
+  "font-rendering/antialias": {
+   "level": "live",
+   "note": ""
+  },
+  "font-rendering/hinting": {
+   "level": "live",
+   "note": ""
+  },
+  "font-rendering/lcd": {
+   "level": "live",
+   "note": ""
+  },
+  "font-rendering/subpixel": {
+   "level": "live",
+   "note": ""
+  },
+  "fonts/fixed": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/general": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/menu": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/small": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/title": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/toolbar": {
+   "level": "read",
+   "note": ""
+  },
+  "frozen-apps/fade": {
+   "level": "live",
+   "note": ""
+  },
+  "frozen-apps/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "global-theme/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "hide-cursor/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "hide-cursor/idle": {
+   "level": "read",
+   "note": ""
+  },
+  "hide-cursor/typing": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/bottom-left": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/bottom-right": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/cooldown": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/fullscreen": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/top-left": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/top-right": {
+   "level": "read",
+   "note": ""
+  },
+  "icon-theme/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/hold": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/numlock": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/rate": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/blink": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/color": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/custom": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/shape": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/bold": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/dim": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/font": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/scheme": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/spacing": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/bar": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/highlight": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/size": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/auto-copy": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/click-links": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/html": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/links": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/trim": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/zoom": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/after": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/expand": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/new-button": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/position": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/show": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/center": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/columns": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/frameless": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/margin": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/remember": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/rows": {
+   "level": "read",
+   "note": ""
+  },
+  "krunner/center": {
+   "level": "read",
+   "note": ""
+  },
+  "krunner/history": {
+   "level": "read",
+   "note": ""
+  },
+  "krunner/retain": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/bounce": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/cursor": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/taskbar": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "launcher/alpha": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/apps": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/buttons": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/captions": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/compact": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/favorites": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/hover": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/icon": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/label": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/new-apps": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.4 or newer"
+  },
+  "launcher/swap": {
+   "level": "live",
+   "note": ""
+  },
+  "lock-screen/auto": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-screen/grace": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-screen/resume": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-screen/test": {
+   "level": "skipped",
+   "note": "would lock the test session"
+  },
+  "lock-screen/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-wallpaper/clock": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-wallpaper/image": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-wallpaper/media": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/border": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/borderless": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/left": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/right": {
+   "level": "read",
+   "note": ""
+  },
+  "middle-click-paste/enabled": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "minimize-animation/effect": {
+   "level": "live",
+   "note": ""
+  },
+  "minimize-animation/lamp-time": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse-keys/accel": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse-keys/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse-keys/speed": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/left": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "mouse/middle": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "mouse/natural": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "mouse/profile": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "mouse/scroll": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "mouse/speed": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "night-light/day": {
+   "level": "read",
+   "note": ""
+  },
+  "night-light/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "night-light/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "night-light/night": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/badges": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/jobs": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/jobs-stay": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/low": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/low-history": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/position": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/effect": {
+   "level": "live",
+   "note": ""
+  },
+  "open-close-animation/glide-in": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/glide-out": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/scale-in": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/scale-out": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/corner": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/filter": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/minimized": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/organized": {
+   "level": "read",
+   "note": ""
+  },
+  "pager/click": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/icons": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/outlines": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/text": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/wrap": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/align": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/edge": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/floating": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/length-mode": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/thickness": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-visibility/hiding": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-visibility/opacity": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.8 or newer"
+  },
+  "picture-in-picture/corner": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "picture-in-picture/margin": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "plasma-style/style": {
+   "level": "read",
+   "note": ""
+  },
+  "power-buttons/button": {
+   "level": "read",
+   "note": ""
+  },
+  "power-buttons/external": {
+   "level": "read",
+   "note": ""
+  },
+  "power-buttons/lid": {
+   "level": "read",
+   "note": ""
+  },
+  "power-profile/profile": {
+   "level": "skipped",
+   "note": "powerprofilesctl failed: Failed to communicate with power-profiles-daemon: g-io-error-quark: Could not connect: No such file or directory (1)"
+  },
+  "prompt/color": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/git": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/style": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/symbol": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/time": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/user": {
+   "level": "live",
+   "note": ""
+  },
+  "recent-files/clear": {
+   "level": "self",
+   "note": ""
+  },
+  "recent-files/keep": {
+   "level": "read",
+   "note": ""
+  },
+  "recent-files/remember": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/money": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/numbers": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/paper": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/time": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/units": {
+   "level": "read",
+   "note": ""
+  },
+  "repair/fonts": {
+   "level": "self",
+   "note": ""
+  },
+  "repair/kwin": {
+   "level": "self",
+   "note": ""
+  },
+  "repair/menu": {
+   "level": "self",
+   "note": ""
+  },
+  "repair/plasma": {
+   "level": "live",
+   "note": ""
+  },
+  "screen-drawing/color": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-drawing/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "screen-drawing/width": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/dim": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/dim-time": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/lock": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/off": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/off-locked": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/off-time": {
+   "level": "read",
+   "note": ""
+  },
+  "session-shortcuts/lock": {
+   "level": "skipped",
+   "note": "Lock and log out shortcuts couldn't be changed, so nothing was: The part of Plasma this shortcut belongs to isn't running"
+  },
+  "session-shortcuts/logout": {
+   "level": "live",
+   "note": ""
+  },
+  "session/confirm": {
+   "level": "read",
+   "note": ""
+  },
+  "session/exclude": {
+   "level": "read",
+   "note": ""
+  },
+  "session/restore": {
+   "level": "read",
+   "note": ""
+  },
+  "shake-cursor/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "shake-cursor/sensitivity": {
+   "level": "read",
+   "note": ""
+  },
+  "shake-cursor/size": {
+   "level": "read",
+   "note": ""
+  },
+  "sheet/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "sheet/time": {
+   "level": "read",
+   "note": ""
+  },
+  "shell-aliases/color": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-aliases/git": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-aliases/ls": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-aliases/safe": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/dupes": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/share": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/size": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/time": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/autocd": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/case": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/glob": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/spell": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/up": {
+   "level": "live",
+   "note": ""
+  },
+  "sleep/action": {
+   "level": "read",
+   "note": ""
+  },
+  "sleep/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "sleep/time": {
+   "level": "read",
+   "note": ""
+  },
+  "sounds/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "sounds/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "special-keys/caps": {
+   "level": "read",
+   "note": ""
+  },
+  "special-keys/compose": {
+   "level": "read",
+   "note": ""
+  },
+  "special-keys/switch": {
+   "level": "read",
+   "note": ""
+  },
+  "splash-screen/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "splash-screen/test": {
+   "level": "self",
+   "note": ""
+  },
+  "splash-screen/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/beep": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/latch": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/off": {
+   "level": "read",
+   "note": ""
+  },
+  "sunset-times/auto": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "sunset-times/lat": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "sunset-times/lon": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "sunset-times/source": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "sunset-times/transition": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "system-tray/all": {
+   "level": "live",
+   "note": ""
+  },
+  "system-tray/scale": {
+   "level": "live",
+   "note": ""
+  },
+  "system-tray/spacing": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/desktop": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/group": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/group-click": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/middle": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/minimize": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/minimized": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/screen": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/sort": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/wheel": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/audio": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/fill": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/highlight": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/rows": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/spacing": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/tooltips": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/width": {
+   "level": "skipped",
+   "note": "You don't have this on your desktop or panels"
+  },
+  "telemetry/level": {
+   "level": "read",
+   "note": ""
+  },
+  "terminal-editor/editor": {
+   "level": "live",
+   "note": ""
+  },
+  "terminal-editor/pager": {
+   "level": "live",
+   "note": ""
+  },
+  "terminal-editor/visual": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/bottom": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/bottom-left": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/bottom-right": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/left": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/right": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/top": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/top-left": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/top-right": {
+   "level": "live",
+   "note": ""
+  },
+  "titlebar-actions/double": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/left": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/right": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/wheel": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/left": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/menu-close": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/right": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/tooltips": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/buttons": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/menus": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/toolbar": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/toolbar-other": {
+   "level": "read",
+   "note": ""
+  },
+  "tooltips-osd/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "tooltips-osd/layout": {
+   "level": "read",
+   "note": ""
+  },
+  "tooltips-osd/osd": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/click": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "touchpad/drag-lock": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "touchpad/external": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "touchpad/natural": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "touchpad/speed": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "touchpad/tap": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "touchpad/tap-drag": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "touchpad/typing": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "track-mouse/alt": {
+   "level": "read",
+   "note": ""
+  },
+  "track-mouse/ctrl": {
+   "level": "read",
+   "note": ""
+  },
+  "track-mouse/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "track-mouse/meta": {
+   "level": "read",
+   "note": ""
+  },
+  "track-mouse/shift": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/bounce": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/bounce-time": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/slow": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/slow-time": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/osd": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/osd-text": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/osd-time": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/per-screen": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.7 or newer"
+  },
+  "virtual-desktops/wrap": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/color": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/flash": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/invert": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/sound": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/time": {
+   "level": "read",
+   "note": ""
+  },
+  "wallpaper-slideshow/folder": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper-slideshow/interval": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper-slideshow/order": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper-slideshow/type": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/blur": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/color": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/fill": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/image": {
+   "level": "live",
+   "note": ""
+  },
+  "window-decoration/border": {
+   "level": "read",
+   "note": ""
+  },
+  "window-decoration/border-auto": {
+   "level": "read",
+   "note": ""
+  },
+  "window-decoration/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/key": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/left": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/right": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/wheel": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/auto-raise": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/click-raise": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/per-screen": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/policy": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/raise-delay": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/stealing": {
+   "level": "read",
+   "note": ""
+  },
+  "window-placement/activation": {
+   "level": "read",
+   "note": ""
+  },
+  "window-placement/placement": {
+   "level": "read",
+   "note": ""
+  },
+  "window-placement/remember": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shadows/color": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shadows/size": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shadows/strength": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shortcuts/above": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/border": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/center": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/close": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/fullscreen": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/kill": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/maximize": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/minimize": {
+   "level": "live",
+   "note": ""
+  },
+  "window-snapping/center": {
+   "level": "read",
+   "note": ""
+  },
+  "window-snapping/edge": {
+   "level": "read",
+   "note": ""
+  },
+  "window-snapping/overlap": {
+   "level": "read",
+   "note": ""
+  },
+  "window-snapping/window": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/dialogs": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "window-transparency/inactive": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/menus": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/moving": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/advanced": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/drag": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "wobbly-windows/level": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/move": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/resize": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/stiffness": {
+   "level": "read",
+   "note": ""
+  },
+  "x11-snooping/control": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "x11-snooping/keys": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "x11-snooping/mouse": {
+   "level": "skipped",
+   "note": "Only works in Wayland sessions"
+  },
+  "zoom/caret": {
+   "level": "read",
+   "note": ""
+  },
+  "zoom/enabled": {
+   "level": "skipped",
+   "note": "Needs Plasma 6.5 or newer"
+  },
+  "zoom/step": {
+   "level": "read",
+   "note": ""
+  },
+  "zoom/tracking": {
+   "level": "read",
+   "note": ""
+  }
+ },
+ "Fedora wayland": {
+  "accent-color/color": {
+   "level": "read",
+   "note": ""
+  },
+  "accent-color/from-wallpaper": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/desktops": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/group": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/highlight": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/layout": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/minimized": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/order": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/screens": {
+   "level": "read",
+   "note": ""
+  },
+  "alt-tab/show": {
+   "level": "read",
+   "note": ""
+  },
+  "animation-speed/factor": {
+   "level": "read",
+   "note": ""
+  },
+  "app-compatibility/electron": {
+   "level": "live",
+   "note": ""
+  },
+  "app-compatibility/firefox": {
+   "level": "live",
+   "note": ""
+  },
+  "app-compatibility/portal": {
+   "level": "live",
+   "note": ""
+  },
+  "app-style/animations": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/drag": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/menu-opacity": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/mnemonics": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/scroll-down": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/scroll-up": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/tab-center": {
+   "level": "read",
+   "note": ""
+  },
+  "app-style/tree-lines": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/dark": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/idle-time": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/light": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-dark-mode/when-idle": {
+   "level": "read",
+   "note": ""
+  },
+  "auto-power-profile/profile": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/login": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/plug": {
+   "level": "read",
+   "note": ""
+  },
+  "automount/unknown": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/action": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/critical": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/devices": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/low": {
+   "level": "read",
+   "note": ""
+  },
+  "battery-levels/pause": {
+   "level": "read",
+   "note": ""
+  },
+  "blur/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "blur/noise": {
+   "level": "read",
+   "note": ""
+  },
+  "blur/saturation": {
+   "level": "read",
+   "note": ""
+  },
+  "blur/strength": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/align": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/button-size": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/close-circle": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/gradient": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/outline": {
+   "level": "read",
+   "note": ""
+  },
+  "breeze-titlebar/rounded": {
+   "level": "read",
+   "note": ""
+  },
+  "clean-up/plasma": {
+   "level": "self",
+   "note": ""
+  },
+  "clean-up/thumbnails": {
+   "level": "self",
+   "note": ""
+  },
+  "click-rings/count": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "click-rings/left": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/right": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/size": {
+   "level": "read",
+   "note": ""
+  },
+  "click-rings/text": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/blink": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/drop": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/interval": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/scrollbar": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/single": {
+   "level": "read",
+   "note": ""
+  },
+  "clicking/smooth": {
+   "level": "read",
+   "note": ""
+  },
+  "clipboard/clear": {
+   "level": "self",
+   "note": ""
+  },
+  "clipboard/keep": {
+   "level": "read",
+   "note": ""
+  },
+  "clipboard/size": {
+   "level": "read",
+   "note": ""
+  },
+  "clipboard/sync": {
+   "level": "read",
+   "note": ""
+  },
+  "clock/auto-font": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/bold": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date-custom": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date-format": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/date-place": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/font": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/hours": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/seconds": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/size": {
+   "level": "live",
+   "note": ""
+  },
+  "clock/weeks": {
+   "level": "live",
+   "note": ""
+  },
+  "color-correction/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "color-correction/intensity": {
+   "level": "read",
+   "note": ""
+  },
+  "color-correction/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "color-scheme/scheme": {
+   "level": "read",
+   "note": ""
+  },
+  "cursor-theme/size": {
+   "level": "read",
+   "note": ""
+  },
+  "cursor-theme/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/browser": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/files": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/mail": {
+   "level": "skipped",
+   "note": "nothing else installed to switch to"
+  },
+  "default-apps/terminal": {
+   "level": "read",
+   "note": ""
+  },
+  "default-apps/text": {
+   "level": "read",
+   "note": ""
+  },
+  "desktop-icons/align": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/arrange": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/folders-first": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/lines": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/locked": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/previews": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/size": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/sort": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-icons/tooltips": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/grid": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/left": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/move-left": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/move-right": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/next-screen": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/overview": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/right": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-shortcuts/show-desktop": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-switch-animation/background": {
+   "level": "read",
+   "note": ""
+  },
+  "desktop-switch-animation/effect": {
+   "level": "live",
+   "note": ""
+  },
+  "desktop-switch-animation/gap-x": {
+   "level": "read",
+   "note": ""
+  },
+  "desktop-switch-animation/gap-y": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/above": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/desktop": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "dim-inactive/group": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/panels": {
+   "level": "read",
+   "note": ""
+  },
+  "dim-inactive/strength": {
+   "level": "read",
+   "note": ""
+  },
+  "disk-warning/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "disk-warning/percent": {
+   "level": "read",
+   "note": ""
+  },
+  "disk-warning/space": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/critical": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/fullscreen": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/mirrored": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/sharing": {
+   "level": "read",
+   "note": ""
+  },
+  "do-not-disturb/sounds": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/archives": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/filter": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/global": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/rename": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/selection": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-behavior/tooltips": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/many": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/tabs": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/terminal": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-confirm/type": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/dates": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/expand": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/folder-size": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/perms": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/row": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-details/sort": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/icon": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/lines": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/preview": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-icons/width": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/copy-move": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/duplicate": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/location": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/places": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/sort": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/tab": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/terminal": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-menu/window": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/edit": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/full-path": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/split": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/status": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/tabs": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/title-path": {
+   "level": "read",
+   "note": ""
+  },
+  "dolphin-window/zoom": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-barrier/corners": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-barrier/strength": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-tiling/corner": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-tiling/maximize": {
+   "level": "read",
+   "note": ""
+  },
+  "edge-tiling/tile": {
+   "level": "read",
+   "note": ""
+  },
+  "fall-apart/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "fall-apart/size": {
+   "level": "read",
+   "note": ""
+  },
+  "file-indexing/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "file-indexing/hidden": {
+   "level": "read",
+   "note": ""
+  },
+  "file-indexing/names": {
+   "level": "read",
+   "note": ""
+  },
+  "font-rendering/antialias": {
+   "level": "live",
+   "note": ""
+  },
+  "font-rendering/hinting": {
+   "level": "live",
+   "note": ""
+  },
+  "font-rendering/lcd": {
+   "level": "live",
+   "note": ""
+  },
+  "font-rendering/subpixel": {
+   "level": "live",
+   "note": ""
+  },
+  "fonts/fixed": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/general": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/menu": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/small": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/title": {
+   "level": "read",
+   "note": ""
+  },
+  "fonts/toolbar": {
+   "level": "read",
+   "note": ""
+  },
+  "frozen-apps/fade": {
+   "level": "live",
+   "note": ""
+  },
+  "frozen-apps/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "global-theme/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "hide-cursor/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "hide-cursor/idle": {
+   "level": "read",
+   "note": ""
+  },
+  "hide-cursor/typing": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/bottom-left": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/bottom-right": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/cooldown": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/fullscreen": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/top-left": {
+   "level": "read",
+   "note": ""
+  },
+  "hot-corners/top-right": {
+   "level": "read",
+   "note": ""
+  },
+  "icon-theme/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/hold": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/numlock": {
+   "level": "read",
+   "note": ""
+  },
+  "key-repeat/rate": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/blink": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/color": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/custom": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-cursor/shape": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/bold": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/dim": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/font": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/scheme": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-look/spacing": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/bar": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/highlight": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-scrolling/size": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/auto-copy": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/click-links": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/html": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/links": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/trim": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-selection/zoom": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/after": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/expand": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/new-button": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/position": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-tabs/show": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/center": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/columns": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/frameless": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/margin": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/remember": {
+   "level": "read",
+   "note": ""
+  },
+  "konsole-window/rows": {
+   "level": "read",
+   "note": ""
+  },
+  "krunner/center": {
+   "level": "read",
+   "note": ""
+  },
+  "krunner/history": {
+   "level": "read",
+   "note": ""
+  },
+  "krunner/retain": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/bounce": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/cursor": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/taskbar": {
+   "level": "read",
+   "note": ""
+  },
+  "launch-feedback/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "launcher/alpha": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/apps": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/buttons": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/captions": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/compact": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/favorites": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/hover": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/icon": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/label": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/new-apps": {
+   "level": "live",
+   "note": ""
+  },
+  "launcher/swap": {
+   "level": "live",
+   "note": ""
+  },
+  "lock-screen/auto": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-screen/grace": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-screen/resume": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-screen/test": {
+   "level": "skipped",
+   "note": "would lock the test session"
+  },
+  "lock-screen/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-wallpaper/clock": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-wallpaper/image": {
+   "level": "read",
+   "note": ""
+  },
+  "lock-wallpaper/media": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/border": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/borderless": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/left": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "maximized-windows/right": {
+   "level": "read",
+   "note": ""
+  },
+  "middle-click-paste/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "minimize-animation/effect": {
+   "level": "live",
+   "note": ""
+  },
+  "minimize-animation/lamp-time": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse-keys/accel": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse-keys/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse-keys/speed": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/left": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/natural": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/profile": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/scroll": {
+   "level": "read",
+   "note": ""
+  },
+  "mouse/speed": {
+   "level": "read",
+   "note": ""
+  },
+  "night-light/day": {
+   "level": "read",
+   "note": ""
+  },
+  "night-light/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "night-light/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "night-light/night": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/badges": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/jobs": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/jobs-stay": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/low": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/low-history": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/position": {
+   "level": "read",
+   "note": ""
+  },
+  "notifications/timeout": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/effect": {
+   "level": "live",
+   "note": ""
+  },
+  "open-close-animation/glide-in": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/glide-out": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/scale-in": {
+   "level": "read",
+   "note": ""
+  },
+  "open-close-animation/scale-out": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/corner": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/filter": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/minimized": {
+   "level": "read",
+   "note": ""
+  },
+  "overview/organized": {
+   "level": "read",
+   "note": ""
+  },
+  "pager/click": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/icons": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/outlines": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/text": {
+   "level": "live",
+   "note": ""
+  },
+  "pager/wrap": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/align": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/edge": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/floating": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/length-mode": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-shape/thickness": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-visibility/hiding": {
+   "level": "live",
+   "note": ""
+  },
+  "panel-visibility/opacity": {
+   "level": "live",
+   "note": ""
+  },
+  "picture-in-picture/corner": {
+   "level": "read",
+   "note": ""
+  },
+  "picture-in-picture/margin": {
+   "level": "read",
+   "note": ""
+  },
+  "plasma-style/style": {
+   "level": "read",
+   "note": ""
+  },
+  "power-buttons/button": {
+   "level": "read",
+   "note": ""
+  },
+  "power-buttons/external": {
+   "level": "read",
+   "note": ""
+  },
+  "power-buttons/lid": {
+   "level": "read",
+   "note": ""
+  },
+  "power-profile/profile": {
+   "level": "skipped",
+   "note": "powerprofilesctl failed: Failed to communicate with power-profiles-daemon: g-io-error-quark: Could not connect: No such file or directory (1)"
+  },
+  "prompt/color": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/git": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/style": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/symbol": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/time": {
+   "level": "live",
+   "note": ""
+  },
+  "prompt/user": {
+   "level": "live",
+   "note": ""
+  },
+  "recent-files/clear": {
+   "level": "self",
+   "note": ""
+  },
+  "recent-files/keep": {
+   "level": "read",
+   "note": ""
+  },
+  "recent-files/remember": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/money": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/numbers": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/paper": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/time": {
+   "level": "read",
+   "note": ""
+  },
+  "regional-formats/units": {
+   "level": "read",
+   "note": ""
+  },
+  "repair/fonts": {
+   "level": "self",
+   "note": ""
+  },
+  "repair/kwin": {
+   "level": "self",
+   "note": ""
+  },
+  "repair/menu": {
+   "level": "self",
+   "note": ""
+  },
+  "repair/plasma": {
+   "level": "live",
+   "note": ""
+  },
+  "screen-drawing/color": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-drawing/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "screen-drawing/width": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/dim": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/dim-time": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/lock": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/off": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/off-locked": {
+   "level": "read",
+   "note": ""
+  },
+  "screen-power/off-time": {
+   "level": "read",
+   "note": ""
+  },
+  "session-shortcuts/lock": {
+   "level": "live",
+   "note": ""
+  },
+  "session-shortcuts/logout": {
+   "level": "live",
+   "note": ""
+  },
+  "session/confirm": {
+   "level": "read",
+   "note": ""
+  },
+  "session/exclude": {
+   "level": "read",
+   "note": ""
+  },
+  "session/restore": {
+   "level": "read",
+   "note": ""
+  },
+  "shake-cursor/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "shake-cursor/sensitivity": {
+   "level": "read",
+   "note": ""
+  },
+  "shake-cursor/size": {
+   "level": "read",
+   "note": ""
+  },
+  "sheet/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "sheet/time": {
+   "level": "read",
+   "note": ""
+  },
+  "shell-aliases/color": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-aliases/git": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-aliases/ls": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-aliases/safe": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/dupes": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/share": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/size": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-history/time": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/autocd": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/case": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/glob": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/spell": {
+   "level": "live",
+   "note": ""
+  },
+  "shell-navigation/up": {
+   "level": "live",
+   "note": ""
+  },
+  "sleep/action": {
+   "level": "read",
+   "note": ""
+  },
+  "sleep/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "sleep/time": {
+   "level": "read",
+   "note": ""
+  },
+  "sounds/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "sounds/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "special-keys/caps": {
+   "level": "read",
+   "note": ""
+  },
+  "special-keys/compose": {
+   "level": "read",
+   "note": ""
+  },
+  "special-keys/switch": {
+   "level": "read",
+   "note": ""
+  },
+  "splash-screen/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "splash-screen/test": {
+   "level": "self",
+   "note": ""
+  },
+  "splash-screen/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/beep": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/enabled": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/latch": {
+   "level": "read",
+   "note": ""
+  },
+  "sticky-keys/off": {
+   "level": "read",
+   "note": ""
+  },
+  "sunset-times/auto": {
+   "level": "read",
+   "note": ""
+  },
+  "sunset-times/lat": {
+   "level": "read",
+   "note": ""
+  },
+  "sunset-times/lon": {
+   "level": "read",
+   "note": ""
+  },
+  "sunset-times/source": {
+   "level": "read",
+   "note": ""
+  },
+  "sunset-times/transition": {
+   "level": "read",
+   "note": ""
+  },
+  "system-tray/all": {
+   "level": "live",
+   "note": ""
+  },
+  "system-tray/scale": {
+   "level": "live",
+   "note": ""
+  },
+  "system-tray/spacing": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/desktop": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/group": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/group-click": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/middle": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/minimize": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/minimized": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/screen": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/sort": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-behavior/wheel": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/audio": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/fill": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/highlight": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/rows": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/spacing": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/tooltips": {
+   "level": "live",
+   "note": ""
+  },
+  "taskbar-look/width": {
+   "level": "skipped",
+   "note": "You don't have this on your desktop or panels"
+  },
+  "telemetry/level": {
+   "level": "read",
+   "note": ""
+  },
+  "terminal-editor/editor": {
+   "level": "live",
+   "note": ""
+  },
+  "terminal-editor/pager": {
+   "level": "live",
+   "note": ""
+  },
+  "terminal-editor/visual": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/bottom": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/bottom-left": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/bottom-right": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/left": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/right": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/top": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/top-left": {
+   "level": "live",
+   "note": ""
+  },
+  "tiling-shortcuts/top-right": {
+   "level": "live",
+   "note": ""
+  },
+  "titlebar-actions/double": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/left": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/right": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-actions/wheel": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/left": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/menu-close": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/right": {
+   "level": "read",
+   "note": ""
+  },
+  "titlebar-buttons/tooltips": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/buttons": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/menus": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/toolbar": {
+   "level": "read",
+   "note": ""
+  },
+  "toolbars-and-icons/toolbar-other": {
+   "level": "read",
+   "note": ""
+  },
+  "tooltips-osd/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "tooltips-osd/layout": {
+   "level": "read",
+   "note": ""
+  },
+  "tooltips-osd/osd": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/click": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/drag-lock": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/external": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/natural": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/speed": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/tap": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/tap-drag": {
+   "level": "read",
+   "note": ""
+  },
+  "touchpad/typing": {
+   "level": "read",
+   "note": ""
+  },
+  "track-mouse/alt": {
+   "level": "read",
+   "note": ""
+  },
+  "track-mouse/ctrl": {
+   "level": "read",
+   "note": ""
+  },
+  "track-mouse/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "track-mouse/meta": {
+   "level": "read",
+   "note": ""
+  },
+  "track-mouse/shift": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/bounce": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/bounce-time": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/slow": {
+   "level": "read",
+   "note": ""
+  },
+  "typing-filters/slow-time": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/osd": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/osd-text": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/osd-time": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/per-screen": {
+   "level": "read",
+   "note": ""
+  },
+  "virtual-desktops/wrap": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/color": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/flash": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/invert": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/sound": {
+   "level": "read",
+   "note": ""
+  },
+  "visual-bell/time": {
+   "level": "read",
+   "note": ""
+  },
+  "wallpaper-slideshow/folder": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper-slideshow/interval": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper-slideshow/order": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper-slideshow/type": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/blur": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/color": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/fill": {
+   "level": "live",
+   "note": ""
+  },
+  "wallpaper/image": {
+   "level": "live",
+   "note": ""
+  },
+  "window-decoration/border": {
+   "level": "read",
+   "note": ""
+  },
+  "window-decoration/border-auto": {
+   "level": "read",
+   "note": ""
+  },
+  "window-decoration/theme": {
+   "level": "skipped",
+   "note": "nothing else installed to switch to"
+  },
+  "window-drag-key/key": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/left": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/middle": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/right": {
+   "level": "read",
+   "note": ""
+  },
+  "window-drag-key/wheel": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/auto-raise": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/click-raise": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/delay": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/per-screen": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/policy": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/raise-delay": {
+   "level": "read",
+   "note": ""
+  },
+  "window-focus/stealing": {
+   "level": "read",
+   "note": ""
+  },
+  "window-placement/activation": {
+   "level": "read",
+   "note": ""
+  },
+  "window-placement/placement": {
+   "level": "read",
+   "note": ""
+  },
+  "window-placement/remember": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shadows/color": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shadows/size": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shadows/strength": {
+   "level": "read",
+   "note": ""
+  },
+  "window-shortcuts/above": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/border": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/center": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/close": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/fullscreen": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/kill": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/maximize": {
+   "level": "live",
+   "note": ""
+  },
+  "window-shortcuts/minimize": {
+   "level": "live",
+   "note": ""
+  },
+  "window-snapping/center": {
+   "level": "read",
+   "note": ""
+  },
+  "window-snapping/edge": {
+   "level": "read",
+   "note": ""
+  },
+  "window-snapping/overlap": {
+   "level": "read",
+   "note": ""
+  },
+  "window-snapping/window": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/dialogs": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "window-transparency/inactive": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/menus": {
+   "level": "read",
+   "note": ""
+  },
+  "window-transparency/moving": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/advanced": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/drag": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "wobbly-windows/level": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/move": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/resize": {
+   "level": "read",
+   "note": ""
+  },
+  "wobbly-windows/stiffness": {
+   "level": "read",
+   "note": ""
+  },
+  "x11-snooping/control": {
+   "level": "read",
+   "note": ""
+  },
+  "x11-snooping/keys": {
+   "level": "read",
+   "note": ""
+  },
+  "x11-snooping/mouse": {
+   "level": "read",
+   "note": ""
+  },
+  "zoom/caret": {
+   "level": "read",
+   "note": ""
+  },
+  "zoom/enabled": {
+   "level": "live",
+   "note": ""
+  },
+  "zoom/step": {
+   "level": "read",
+   "note": ""
+  },
+  "zoom/tracking": {
+   "level": "read",
+   "note": ""
+  }
+ },
+ "Ubuntu system": {
+  "autologin/relogin": {
+   "level": "read",
+   "note": ""
+  },
+  "autologin/session": {
+   "level": "skipped",
+   "note": "nothing else installed to switch to"
+  },
+  "autologin/user": {
+   "level": "read",
+   "note": ""
+  },
+  "boot-splash/theme": {
+   "level": "live",
+   "note": ""
+  },
+  "charge-limit/limit": {
+   "level": "skipped",
+   "note": "This computer doesn't have /sys/class/power_supply/BAT0/charge_control_end_threshold"
+  },
+  "clean-up/journal": {
+   "level": "self",
+   "note": ""
+  },
+  "crash-dumps/max": {
+   "level": "live",
+   "note": ""
+  },
+  "crash-dumps/storage": {
+   "level": "live",
+   "note": ""
+  },
+  "grub-look/background": {
+   "level": "read",
+   "note": ""
+  },
+  "grub-look/mode": {
+   "level": "read",
+   "note": ""
+  },
+  "grub-menu/default": {
+   "level": "read",
+   "note": ""
+  },
+  "grub-menu/prober": {
+   "level": "read",
+   "note": ""
+  },
+  "grub-menu/save": {
+   "level": "read",
+   "note": ""
+  },
+  "grub-menu/style": {
+   "level": "live",
+   "note": ""
+  },
+  "grub-menu/submenu": {
+   "level": "read",
+   "note": ""
+  },
+  "grub-menu/timeout": {
+   "level": "live",
+   "note": ""
+  },
+  "hostname/name": {
+   "level": "live",
+   "note": ""
+  },
+  "kernel-hardening/dmesg": {
+   "level": "live",
+   "note": ""
+  },
+  "kernel-hardening/kptr": {
+   "level": "live",
+   "note": ""
+  },
+  "kernel-hardening/ptrace": {
+   "level": "live",
+   "note": ""
+  },
+  "kernel-options/cmdline": {
+   "level": "live",
+   "note": ""
+  },
+  "login-users/session": {
+   "level": "read",
+   "note": ""
+  },
+  "login-users/user": {
+   "level": "read",
+   "note": ""
+  },
+  "memory/cache": {
+   "level": "live",
+   "note": ""
+  },
+  "memory/dirty": {
+   "level": "live",
+   "note": ""
+  },
+  "memory/swappiness": {
+   "level": "live",
+   "note": ""
+  },
+  "network-speed/control": {
+   "level": "live",
+   "note": ""
+  },
+  "network-speed/queue": {
+   "level": "live",
+   "note": ""
+  },
+  "sddm-theme/cursor": {
+   "level": "read",
+   "note": ""
+  },
+  "sddm-theme/numlock": {
+   "level": "read",
+   "note": ""
+  },
+  "sddm-theme/theme": {
+   "level": "read",
+   "note": ""
+  },
+  "secure-dns/servers": {
+   "level": "live",
+   "note": ""
+  },
+  "secure-dns/tls": {
+   "level": "live",
+   "note": ""
+  },
+  "services/bluetooth": {
+   "level": "live",
+   "note": ""
+  },
+  "services/discovery": {
+   "level": "live",
+   "note": ""
+  },
+  "services/modem": {
+   "level": "live",
+   "note": ""
+  },
+  "services/printing": {
+   "level": "live",
+   "note": ""
+  },
+  "shutdown-time/start": {
+   "level": "live",
+   "note": ""
+  },
+  "shutdown-time/stop": {
+   "level": "live",
+   "note": ""
+  },
+  "ssd-trim/now": {
+   "level": "self",
+   "note": ""
+  },
+  "ssd-trim/weekly": {
+   "level": "live",
+   "note": ""
+  },
+  "sysrq/level": {
+   "level": "live",
+   "note": ""
+  },
+  "system-logs/age": {
+   "level": "live",
+   "note": ""
+  },
+  "system-logs/size": {
+   "level": "live",
+   "note": ""
+  },
+  "system-logs/where": {
+   "level": "live",
+   "note": ""
+  },
+  "systemd-boot/timeout": {
+   "level": "skipped",
+   "note": "Needs bootctl, which isn't installed"
+  },
+  "time-sync/ntp": {
+   "level": "live",
+   "note": ""
+  },
+  "watch-limits/maps": {
+   "level": "live",
+   "note": ""
+  },
+  "watch-limits/watches": {
+   "level": "live",
+   "note": ""
+  },
+  "wifi-privacy/mac": {
+   "level": "read",
+   "note": ""
+  },
+  "wifi-privacy/powersave": {
+   "level": "read",
+   "note": ""
+  },
+  "zram/method": {
+   "level": "live",
+   "note": ""
+  },
+  "zram/size": {
+   "level": "live",
+   "note": ""
+  }
+ }
+}

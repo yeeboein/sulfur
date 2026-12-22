@@ -122,5 +122,5 @@ keywords = ["disk space", "cache", "thumbnails", "logs", "free up"]
 options = [
   { id = "thumbnails", label = "Clear file thumbnails", kind = "action", target = "action:clear-thumbnails", help = "They're made again when you next open each folder" },
   { id = "plasma", label = "Clear Plasma's theme cache", kind = "action", target = "action:clear-plasma-cache", help = "Fixes themes that look half-applied" },
-  { id = "journal", label = "Delete system logs older than two weeks", kind = "action", target = "action:vacuum-journal" },
+  { id = "journal", label = "Delete system logs older than two weeks", kind = "action", target = "action:vacuum-journal", permanent = true },
 ]

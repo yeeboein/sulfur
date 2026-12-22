@@ -13,7 +13,7 @@ note = "Log in again to finish applying this"
 options = [
   { id = "remember", label = "Remember opened files", kind = "enum", choices = ["0|For all apps", "1|Only for chosen apps", "2|Never"], target = "kconfig:kactivitymanagerd-pluginsrc#Plugin-org.kde.ActivityManager.Resources.Scoring#what-to-remember", default = "0" },
   { id = "keep", label = "Keep for", kind = "int", min = 0, max = 60, unit = "months", target = "kconfig:kactivitymanagerd-pluginsrc#Plugin-org.kde.ActivityManager.Resources.Scoring#keep-history-for", default = "4", help = "0 keeps it forever" },
-  { id = "clear", label = "Clear the list now", kind = "action", target = "action:clear-recent" },
+  { id = "clear", label = "Clear the list now", kind = "action", target = "action:clear-recent", permanent = true },
 ]
 
 [[tool]]
@@ -26,7 +26,7 @@ options = [
   { id = "keep", label = "Keep the history after logging out", kind = "bool", target = "kconfig:klipperrc#General#KeepClipboardContents", default = "true" },
   { id = "size", label = "Items to remember", kind = "int", min = 1, max = 2048, target = "kconfig:klipperrc#General#MaxClipItems", default = "20" },
   { id = "sync", label = "Selecting text also copies it", kind = "bool", target = "kconfig:klipperrc#General#SyncClipboards", default = "false" },
-  { id = "clear", label = "Clear the history now", kind = "action", target = "action:clear-clipboard" },
+  { id = "clear", label = "Clear the history now", kind = "action", target = "action:clear-clipboard", permanent = true },
 ]
 note = "Restart Plasma to finish applying this"
 

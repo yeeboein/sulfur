@@ -112,6 +112,16 @@ if [ "$part" = 0 ] && [ "$kind" = x11 ]; then
     xdotool key ctrl+z && sleep 3 && shot window-4-undone
     check undo "$before" "$(sulfur-cli get animation-speed factor)"
     kill $app
+    wait $app 2>/dev/null
+    # Deleting for good has to ask first, so pressing Run once mustn't delete anything.
+    recent=~/.local/share/RecentDocuments/keep.desktop
+    mkdir -p "$(dirname "$recent")" && touch "$recent"
+    timeout 60 sulfur recent-files >>"$out/app.log" 2>&1 &
+    app=$!
+    sleep 5
+    xdotool mousemove 1240 339 click 1 && sleep 2 && shot window-5-asks-first
+    check "asking before deleting" yes "$([ -e "$recent" ] && echo yes)"
+    kill $app
 fi
 [ -e "$out/app.log" ] && sort "$out/app.log" | uniq -c | sort -rn | head -40
 

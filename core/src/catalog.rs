@@ -95,6 +95,9 @@ pub struct Opt {
     /// Runs as a command, so imported profiles must not set it silently.
     #[serde(default)]
     pub runs_code: bool,
+    /// An action that deletes something for good, so Sulfur asks first.
+    #[serde(default)]
+    pub permanent: bool,
     /// Shell code per shell, for `shell:` targets. `{value}` is replaced.
     #[serde(default)]
     pub snippet: BTreeMap<String, String>,

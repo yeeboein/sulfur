@@ -33,6 +33,7 @@ It's named after the element that takes more forms than any other.
 
 - You see exactly what will change, and where, before anything happens.
 - Your old settings are backed up first. Undo any single change, restore one tool's defaults, or put everything back.
+- The few buttons that delete something for good, such as clearing clipboard history, ask first.
 - If one part of a change fails, all of it is rolled back.
 - Risky tools explain the risk first, and anything that could stop your computer starting tells you how to recover without Sulfur.
 - Sulfur never runs as root. Only changes to system files ask for your password, through a small helper that accepts nothing but its own list of settings.
@@ -65,7 +66,7 @@ sulfur-cli undo
 
 ## Known limits
 
-- Everything has been tested in virtual Plasma sessions, but **not yet on a real computer**. The [tool list](docs/TOOLS.md) says how far each option was checked. Boot, login screen, touchpad, battery and sleep tools need real hardware to test properly, so be careful with those first.
+- All but 6 options have been tested in virtual Plasma sessions, but **none on a real computer yet**. The [tool list](docs/TOOLS.md) says how far each option was checked. Boot, login screen, touchpad, battery and sleep tools need real hardware to test properly, so be careful with those first.
 - Plasma 6.8 has no X11 session. X11 is supported on older Plasma 6 releases.
 - The app is in English only.
 - Mouse and touchpad settings apply to devices you haven't set up separately in System Settings.

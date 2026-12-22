@@ -240,16 +240,7 @@ QQC2.Control {
             icon.name: "system-run"
             enabled: !app.busy
             Accessible.name: row.option.label
-            onClicked: {
-                app.busy = true;
-                app.ask("runAction", { tool: app.toolId, option: row.option.id }, message => {
-                    app.busy = false;
-                    app.say(message || "Done");
-                }, error => {
-                    app.busy = false;
-                    app.say(error, true);
-                });
-            }
+            onClicked: row.option.permanent ? app.confirmAction(app.toolId, row.option) : app.runAction(app.toolId, row.option.id)
         }
     }
 }
