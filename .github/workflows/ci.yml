@@ -82,6 +82,7 @@ jobs:
             sudo apt-get install -y "linux-modules-$(uname -r)" || sudo apt-get install -y "linux-modules-extra-$(uname -r)"
             sudo modprobe vgem
           }
+          sudo udevadm settle # or it resets the permissions afterwards
           sudo chmod 666 /dev/dri/*
           ls -l /dev/dri
       - uses: actions/cache@v4

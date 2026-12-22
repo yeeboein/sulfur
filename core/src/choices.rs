@@ -100,6 +100,16 @@ pub fn list(ctx: &Context, source: &str) -> Vec<Choice> {
         }
         "decorations" => {
             add("org.kde.breeze|Breeze".into(), Some("Breeze".into()));
+            for dir in ["/usr/lib/qt6/plugins", "/usr/lib64/qt6/plugins", "/usr/lib/x86_64-linux-gnu/qt6/plugins", "/usr/lib/aarch64-linux-gnu/qt6/plugins"] {
+                for p in fs::read_dir(ctx.system(dir).join("org.kde.kdecoration3")).into_iter().flatten().flatten().map(|e| e.path()) {
+                    let id = stem(&p).trim_end_matches(".so").to_owned();
+                    if !id.contains("breeze") && !id.contains("aurorae") {
+                        let name = id.rsplit('.').next().unwrap_or(&id).trim_end_matches("decoration");
+                        let label = name[..1].to_uppercase() + &name[1..];
+                        add(format!("{id}|{label}"), Some(label));
+                    }
+                }
+            }
             for p in entries(ctx, "aurorae/themes") {
                 let name = stem(&p);
                 let label = package_name(&p);
@@ -115,10 +125,18 @@ pub fn list(ctx: &Context, source: &str) -> Vec<Choice> {
                 }
             }
         }
-        "konsole-schemes" => entries(ctx, "konsole")
-            .iter()
-            .filter(|p| p.extension().is_some_and(|e| e == "colorscheme"))
-            .for_each(|p| add(stem(p).trim_end_matches(".colorscheme").to_owned(), Ini::load(p).ok().and_then(|i| i.get("General", "Description")))),
+        "konsole-schemes" => {
+            for p in entries(ctx, "konsole").iter().filter(|p| p.extension().is_some_and(|e| e == "colorscheme")) {
+                add(stem(p).trim_end_matches(".colorscheme").to_owned(), Ini::load(p).ok().and_then(|i| i.get("General", "Description")));
+            }
+            // These are built into Konsole, so there are no files to find.
+            for (id, name) in [("BlackOnLightYellow", "Black on light yellow"), ("BlackOnWhite", "Black on white"), ("BlueOnBlack", "Blue on black"),
+                ("Breeze", "Breeze"), ("Campbell", "Campbell"), ("DarkPastels", "Dark pastels"), ("GreenOnBlack", "Green on black"), ("Linux", "Linux"),
+                ("RedOnBlack", "Red on black"), ("Solarized", "Solarized"), ("SolarizedLight", "Solarized light"), ("WhiteOnBlack", "White on black")]
+            {
+                add(id.into(), Some(name.into()));
+            }
+        }
         "sddm-themes" => {
             for p in fs::read_dir(ctx.system("/usr/share/sddm/themes")).into_iter().flatten().flatten().map(|e| e.path()) {
                 add(stem(&p), Ini::load(&p.join("metadata.desktop")).ok().and_then(|i| i.get("SddmGreeterTheme", "Name")));

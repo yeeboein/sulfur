@@ -72,6 +72,9 @@ fn run() -> Result<()> {
         }
         ["get", tool, option] | ["get", tool, option, _] => println!("{}", engine.current(tool, option, args.get(3).copied())?.0),
         ["set", tool, option, value] | ["set", tool, option, value, _] => {
+            if let Some(problem) = ctx.option_problem(engine.catalog.option(tool, option)?.1) {
+                bail!(problem);
+            }
             let change = Change { tool: tool.into(), option: option.into(), scope: args.get(4).map(|s| s.to_string()), value: Some(value.into()) };
             done(engine.apply(&[change], &engine.catalog.tool(tool)?.name)?);
         }

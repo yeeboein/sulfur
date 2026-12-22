@@ -53,6 +53,7 @@ On other distros, install Rust, a C++ compiler, LLD, Qt 6 (Base and Declarative)
 
 ```sh
 sulfur blur                      # open the app at a tool
+sulfur blur/strength=8           # and fill in a change, ready to review
 sulfur-cli search transparency
 sulfur-cli set blur strength 8
 sulfur-cli undo

@@ -226,10 +226,22 @@ pub fn write(ctx: &Context, name: &str, value: Option<&str>, fallback: &str) -> 
         "global-theme" => ctx.run("plasma-apply-lookandfeel", &["--apply", v])?,
         "color-scheme" => ctx.run("plasma-apply-colorscheme", &[v])?,
         "accent-color" => return write_accent(ctx, value),
-        "cursor-theme" => ctx.run("plasma-apply-cursortheme", &[v])?,
+        // A new theme would otherwise bring its own default size.
+        "cursor-theme" => match read(ctx, "cursor-size")? {
+            Some(size) => ctx.run("plasma-apply-cursortheme", &["--size", &size, v])?,
+            None => ctx.run("plasma-apply-cursortheme", &[v])?,
+        },
         "cursor-size" => {
             let theme = read(ctx, "cursor-theme")?.unwrap_or_else(|| "breeze_cursors".into());
-            ctx.run("plasma-apply-cursortheme", &["--size", v, &theme])?
+            // The program does nothing if the theme is already in use, size or no size.
+            let path = ctx.config.join("kcminputrc");
+            let mut ini = Ini::load(&path)?;
+            ini.set("Mouse", "cursorTheme", "changing-size");
+            ini.set("Mouse", "cursorSize", v);
+            ini.save(&path)?;
+            let said = ctx.run("plasma-apply-cursortheme", &["--size", v, &theme])?;
+            ensure!(read(ctx, "cursor-size")?.as_deref() == Some(v), "This theme doesn't come in that size: {said}");
+            String::new()
         }
         "plasma-style" => ctx.run("plasma-apply-desktoptheme", &[v])?,
         "wallpaper-image" => {

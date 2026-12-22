@@ -10,7 +10,7 @@ setup)
     arch)
         pacman -Syu --noconfirm --needed git base-devel python plasma-workspace plasma-desktop kwin breeze spectacle konsole dolphin xorg-xwayland \
             imagemagick zsh fish ttf-dejavu ttf-hack mesa glib2 papirus-icon-theme gsettings-desktop-schemas adwaita-cursors plasma-integration \
-            kdeplasma-addons power-profiles-daemon firefox kate alacritty oxygen ;;
+            kdeplasma-addons power-profiles-daemon python-gobject firefox kate alacritty oxygen kmail thunderbird ;;
     fedora)
         dnf -y install --setopt=install_weak_deps=False git rpm-build python3 plasma-workspace plasma-desktop kwin plasma-breeze spectacle konsole dolphin \
             xorg-x11-server-Xwayland ImageMagick zsh fish dejavu-sans-fonts dejavu-sans-mono-fonts mesa-dri-drivers mesa-libgbm mesa-libEGL glib2 papirus-icon-theme \
@@ -21,7 +21,7 @@ setup)
         DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates build-essential debhelper devscripts python3 \
             plasma-workspace plasma-desktop kwin-wayland kwin-x11 kwin-style-breeze breeze kde-spectacle konsole dolphin xvfb xwayland imagemagick zsh fish \
             fonts-dejavu fonts-hack libgl1-mesa-dri libegl1 libglib2.0-bin papirus-icon-theme gsettings-desktop-schemas adwaita-icon-theme plasma-integration \
-            libkf6config-bin dbus-x11 dbus-daemon locales kwin-addons plasma-widgets-addons power-profiles-daemon firefox-esr kate ;;
+            libkf6config-bin dbus-x11 dbus-daemon locales kwin-addons plasma-widgets-addons power-profiles-daemon firefox-esr kate arc-kde xdotool foot thunderbird ;;
     esac
     deps=$(sh packaging/deps.sh)
     # shellcheck disable=SC2086 # a list of package names

@@ -13,15 +13,19 @@ QQC2.Control {
     property string value
     property bool waiting: false
     property bool first: false
+    /// Already explained at the top of the page.
+    property bool explained: false
     readonly property bool usable: !info.problem
     signal chosen(string value)
 
-    padding: Kirigami.Units.largeSpacing * 1.5
+    padding: Kirigami.Units.largeSpacing
+    leftPadding: Kirigami.Units.largeSpacing * 2
+    rightPadding: leftPadding
 
     background: Item {
         Kirigami.Separator {
             visible: !row.first
-            anchors { left: parent.left; right: parent.right; top: parent.top; leftMargin: row.padding; rightMargin: row.padding }
+            anchors { left: parent.left; right: parent.right; top: parent.top; leftMargin: row.leftPadding; rightMargin: row.rightPadding }
             opacity: 0.6
         }
         Rectangle {
@@ -45,7 +49,7 @@ QQC2.Control {
                 opacity: row.usable ? 1 : 0.6
             }
             QQC2.Label {
-                text: row.info.problem || row.option.help
+                text: (row.explained ? "" : row.info.problem) || row.option.help
                 visible: text !== ""
                 font: Kirigami.Theme.smallFont
                 opacity: 0.65
@@ -90,12 +94,11 @@ QQC2.Control {
                 visible: numberRow.sliding
                 from: row.option.min
                 to: row.option.max
-                stepSize: numberRow.step
+                // No stepSize: the desktop style would draw a tick for each one.
                 value: Number(row.value)
-                snapMode: QQC2.Slider.SnapAlways
                 Layout.preferredWidth: Kirigami.Units.gridUnit * 9
                 Accessible.name: row.option.label
-                onMoved: row.chosen(numberRow.tidy(value))
+                onMoved: row.chosen(numberRow.tidy(Math.min(to, from + Math.round((value - from) / numberRow.step) * numberRow.step)))
             }
             QQC2.TextField {
                 id: field

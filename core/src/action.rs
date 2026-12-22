@@ -35,7 +35,9 @@ pub fn run(ctx: &Context, name: &str) -> Result<String> {
     Ok(match name {
         "restart-plasma" => {
             if ctx.run("systemctl", &["--user", "restart", "plasma-plasmashell.service"]).is_err() {
-                ctx.run("kstart", &["--", "plasmashell", "--replace"])?;
+                // Not `ctx.run`: the new Plasma would keep our output pipe open for ever.
+                let null = std::process::Stdio::null;
+                std::process::Command::new("kstart").args(["--", "plasmashell", "--replace"]).stdin(null()).stdout(null()).stderr(null()).spawn()?;
             }
             "Panels and desktop restarted".into()
         }

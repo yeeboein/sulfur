@@ -157,8 +157,12 @@ Kirigami.AbstractApplicationWindow {
     Component.onCompleted: {
         backend.setTheme(["light", "dark"].indexOf(prefs.theme) + 1);
         ask("system", {}, s => app.system = s);
-        // `sulfur <tool>` opens straight at that tool.
-        const wanted = Qt.application.arguments[1];
+        // `sulfur <tool>` opens straight at that tool. `sulfur <tool>/<option>=<value>` also fills in a
+        // change, but only the person using it can apply it.
+        const [, wanted, option, value] = (Qt.application.arguments[1] ?? "").match(/^([^/]*)(?:\/([^=]*)=(.*))?$/) ?? [];
+        if (toolsById[wanted]?.options.some(o => o.id === option) && !toolsById[wanted].scope) {
+            choose(wanted, option, null, value, null);
+        }
         if (wanted && toolsById[wanted]) {
             go("tool", wanted);
         } else if (wanted && catalog.categories.some(c => c.id === wanted)) {
@@ -176,6 +180,20 @@ Kirigami.AbstractApplicationWindow {
         sequences: [StandardKey.Back, "Escape"]
         enabled: app.view === "tool" && !review.visible
         onActivated: app.back()
+    }
+
+    Shortcut {
+        sequences: ["Ctrl+Return", "Ctrl+Enter"]
+        enabled: app.pendingList.length > 0 && !app.busy && !review.visible
+        onActivated: review.start()
+    }
+    Shortcut {
+        sequences: [StandardKey.Undo]
+        enabled: toast.open && toast.undoId !== null && !app.busy
+        onActivated: {
+            toast.open = false;
+            app.undo(toast.undoId);
+        }
     }
 
     // ---- Layout ----

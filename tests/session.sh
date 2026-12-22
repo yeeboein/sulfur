@@ -73,18 +73,44 @@ shot() {
     else import -window root "$out/$1.png"; fi
 }
 # Screenshots first, while everything is still as it starts out.
-pages=()
-[ "$part" = 0 ] && pages=( home effects breeze-titlebar panel-shape color-scheme prompt grub-menu profiles history)
-for page in "${pages[@]}"; do
-    arg=$page; [ "$page" = home ] && arg=
-    timeout 60 sulfur ${arg:+"$arg"} >>"$out/app.log" 2>&1 &
+look() { # name [argument]: opens the app, takes a picture, closes it
+    timeout 60 sulfur ${2:+"$2"} >>"$out/app.log" 2>&1 &
     app=$!
     sleep 5
-    if kill -0 $app 2>/dev/null; then echo "$page: opened"; else echo "$page: CRASHED"; touch "$out/app-failed"; fi
-    shot "$page"
+    if kill -0 $app 2>/dev/null; then echo "$1: opened"; else echo "$1: CRASHED"; touch "$out/app-failed"; fi
+    shot "$1"
     kill $app 2>/dev/null
     wait $app 2>/dev/null
-done
+}
+check() { # what, expected, actual
+    if [ "$2" = "$3" ]; then echo "window: $1 works"; else echo "window: $1 FAILED, expected '$2' but got '$3'"; touch "$out/app-failed"; fi
+}
+if [ "$part" = 0 ]; then
+    look home
+    for page in effects breeze-titlebar panel-shape color-scheme prompt grub-menu profiles history settings; do look "$page" "$page"; done
+    plasma-apply-colorscheme BreezeDark >/dev/null
+    for page in home looks panel-shape breeze-titlebar; do
+        arg=$page
+        [ "$page" = home ] && arg=
+        look "dark-$page" "$arg"
+    done
+    plasma-apply-colorscheme BreezeLight >/dev/null
+fi
+# Use the window itself, by keyboard: review a change, apply it, undo it.
+if [ "$part" = 0 ] && [ "$kind" = x11 ]; then
+    before=$(sulfur-cli get animation-speed factor)
+    timeout 90 sulfur animation-speed/factor=0.5 >>"$out/app.log" 2>&1 &
+    app=$!
+    sleep 5
+    shot window-1-waiting
+    xdotool key ctrl+Return && sleep 2 && shot window-2-review
+    check "reviewing without applying" "$before" "$(sulfur-cli get animation-speed factor)"
+    xdotool key ctrl+Return && sleep 3 && shot window-3-applied
+    check applying 0.5 "$(sulfur-cli get animation-speed factor)"
+    xdotool key ctrl+z && sleep 3 && shot window-4-undone
+    check undo "$before" "$(sulfur-cli get animation-speed factor)"
+    kill $app
+fi
 [ -e "$out/app.log" ] && sort "$out/app.log" | uniq -c | sort -rn | head -40
 
 python3 "$here/live.py" "$kind" "$out/results.json" "$3"

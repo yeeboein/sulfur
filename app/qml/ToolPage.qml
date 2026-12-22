@@ -106,13 +106,13 @@ Page {
     }
     Kirigami.InlineMessage {
         Layout.fillWidth: true
-        visible: page.tool.risk !== "safe"
+        visible: page.tool.risk !== "safe" && !page.current?.problem
         type: page.tool.risk === "danger" ? Kirigami.MessageType.Error : Kirigami.MessageType.Warning
         text: page.tool.warning
     }
     Kirigami.InlineMessage {
         Layout.fillWidth: true
-        visible: page.tool.recovery !== ""
+        visible: page.tool.recovery !== "" && !page.current?.problem
         type: Kirigami.MessageType.Information
         icon.source: "help-contents"
         text: "If something goes wrong: " + page.tool.recovery
@@ -173,6 +173,7 @@ Page {
                     required property int index
                     option: modelData
                     first: index === 0
+                    explained: page.current.problem !== "" && info.problem === page.current.problem
                     info: page.current.options[modelData.id]
                     value: page.valueOf(modelData.id)
                     waiting: app.key(app.toolId, modelData.id, page.scope) in app.pending

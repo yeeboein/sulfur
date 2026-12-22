@@ -106,7 +106,12 @@ impl Context {
             }
         }
         let missing: Vec<_> = tool.requires.iter().filter(|r| !self.has(r)).map(String::as_str).collect();
-        (!missing.is_empty()).then(|| format!("Needs {}, which isn't installed", missing.join(" and ")))
+        // Each may list alternatives. Naming the first is clearer than naming them all.
+        let first = missing.iter().filter_map(|m| m.split('|').next()).find(|m| !m.starts_with('/'));
+        if first.is_none() && !missing.is_empty() {
+            return Some(format!("This computer doesn't have {}", missing[0].split('|').next().unwrap_or_default()));
+        }
+        first.map(|name| format!("Needs {name}, which isn't installed"))
     }
 
     /// `name` is a program, or an absolute path (alternatives separated by `|`).

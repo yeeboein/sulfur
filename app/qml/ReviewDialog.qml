@@ -32,6 +32,7 @@ Kirigami.Dialog {
             onTriggered: dialog.close()
         },
         Kirigami.Action {
+            id: apply
             text: "Apply"
             icon.name: "dialog-ok-apply"
             enabled: !dialog.dangerous || understood.checked
@@ -44,6 +45,12 @@ Kirigami.Dialog {
 
     ColumnLayout {
         spacing: Kirigami.Units.largeSpacing
+
+        Shortcut {
+            sequences: ["Ctrl+Return", "Ctrl+Enter"]
+            enabled: dialog.visible && apply.enabled
+            onActivated: apply.trigger()
+        }
 
         Repeater {
             model: dialog.risky

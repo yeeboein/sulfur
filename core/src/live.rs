@@ -69,7 +69,9 @@ mod bus {
     pub fn set_shortcut(component: &str, action: &str, keys: &[i32]) -> Result<()> {
         let id = vec![component, action, "", ""];
         let keys: Vec<(Vec<i32>,)> = keys.iter().map(|k| (vec![*k, 0, 0, 0],)).collect();
-        session()?.call_method(Some(ACCEL.0), ACCEL.1, Some(ACCEL.2), "setForeignShortcutKeys", &(id, keys))?;
+        session()?.call_method(Some(ACCEL.0), ACCEL.1, Some(ACCEL.2), "setForeignShortcutKeys", &(id, keys.clone()))?;
+        // Actions of programs that never ran are ignored without an error.
+        anyhow::ensure!(keys.is_empty() || !shortcut(component, action)?.is_empty(), "The part of Plasma this shortcut belongs to isn't running");
         Ok(())
     }
 

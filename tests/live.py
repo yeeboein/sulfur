@@ -109,10 +109,10 @@ def observe(opt, scope):
         plugins, group, key = parts
         js = f"""var r='<none>'; panels().forEach(function(p){{ p.widgets().forEach(function(w){{
             if ({json.dumps(plugins.split(','))}.indexOf(w.type)>=0) {{ w.currentConfigGroup=[{json.dumps(group)}]; r=w.readConfig({json.dumps(key)},'<unset>'); }} }}) }}); print(r)"""
-        if "systemtray" in plugins[0]:
-            # Not reachable as a widget, so look in the file Plasma saves.
-            path = os.path.expanduser("~/.config/plasma-org.kde.plasma.desktop-appletsrc")
-            return "read", "\n".join(l for l in open(path) if l.startswith(key + "="))
+        if "systemtray" in plugins:
+            js = f"""var r='<none>'; panels().forEach(function(p){{ p.widgets('org.kde.plasma.systemtray').forEach(function(w){{
+                w.currentConfigGroup=[]; var t=desktopById(w.readConfig('SystrayContainmentId')); t.currentConfigGroup=[{json.dumps(group)}];
+                r=t.readConfig({json.dumps(key)},'<unset>'); }}) }}); print(r)"""
         return "live", script(js)
     if kind in ("desktop", "wallpaper"):
         if parts[0] == "@":
@@ -232,7 +232,7 @@ def main():
                     level, note = try_option(tool, opt, scope)
                 except RuntimeError as e:
                     note = str(e)
-                    unavailable = any(s in note for s in ("isn't available", "needs Plasma", "Needs", "You don't have this", "don't have", "isn't on", "added in", "removed in", "isn't installed"))
+                    unavailable = any(s in note for s in ("isn't available", "needs Plasma", "Needs", "You don't have this", "don't have", "isn't on", "added in", "removed in", "isn't installed", "isn't running", "Removed after", "power-profiles-daemon"))
                     level = "skipped" if unavailable else "failed"
             results[name] = {"level": level, "note": note[:400]}
             if level == "failed":
