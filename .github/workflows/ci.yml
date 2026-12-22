@@ -56,6 +56,19 @@ jobs:
           name: results-Ubuntu
           path: results
 
+  script:
+    name: install.sh on ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["archlinux:latest", "fedora:latest", "debian:trixie"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install, run and remove
+        run: docker run --rm -v "$PWD:/work" -w /work -e CARGO_TERM_COLOR=never ${{ matrix.image }} sh tests/container.sh script
+
   distro:
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest

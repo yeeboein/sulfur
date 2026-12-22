@@ -1,5 +1,5 @@
 #!/bin/sh
-# What CI runs inside each distro's container: setup, package, or session wayland|x11.
+# What CI runs inside each distro's container: setup, package, session wayland|x11, or script.
 set -eu
 . /etc/os-release
 as_tester() { runuser -u tester -- env HOME=/home/tester CARGO_HOME=/home/tester/.cargo "$@"; }
@@ -48,6 +48,25 @@ package)
     debian) apt-get install -y ./dist/*.deb ;;
     esac
     sulfur-cli --version ;;
+script)
+    # A bare image, as a new user would have. `yes` answers the package manager.
+    case "$ID" in
+    arch) pacman -Sy --noconfirm archlinux-keyring && pacman -Su --noconfirm ;;
+    debian) apt-get update ;;
+    esac
+    export SULFUR_ALLOW_ROOT=1 DEBIAN_FRONTEND=noninteractive
+    yes | ./install.sh
+    sulfur-cli --version
+    if ldd /usr/bin/sulfur | grep 'not found'; then exit 1; fi
+    # Opens without a display; a missing QML module or library would stop it.
+    code=0
+    QT_QPA_PLATFORM=offscreen timeout 15 sulfur >/tmp/sulfur.log 2>&1 || code=$?
+    cat /tmp/sulfur.log
+    [ "$code" = 124 ] || { echo "sulfur stopped by itself with code $code"; exit 1; }
+    if grep 'is not installed' /tmp/sulfur.log; then exit 1; fi
+    ./install.sh --uninstall
+    left=$(find / -xdev -path /work -prune -o -path /proc -prune -o -path /root -prune -o -path /tmp -prune -o -iname '*sulfur*' -print)
+    [ -z "$left" ] || { echo "left behind: $left"; exit 1; } ;;
 session)
     as_tester bash tests/session.sh "$2" "results/$2" ;;
 esac
