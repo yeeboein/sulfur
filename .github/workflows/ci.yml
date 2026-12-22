@@ -76,9 +76,12 @@ jobs:
           fetch-depth: 0
       - name: Create a virtual graphics card # KWin refuses to run without one
         run: |
-          sudo apt-get update
-          sudo apt-get install -y "linux-modules-extra-$(uname -r)"
-          sudo modprobe vgem
+          mkdir -p ~/box-cargo
+          sudo modprobe vgem || {
+            sudo apt-get update
+            sudo apt-get install -y "linux-modules-$(uname -r)" || sudo apt-get install -y "linux-modules-extra-$(uname -r)"
+            sudo modprobe vgem
+          }
           sudo chmod 666 /dev/dri/*
           ls -l /dev/dri
       - uses: actions/cache@v4
@@ -87,7 +90,6 @@ jobs:
           key: cargo-${{ matrix.name }}-${{ hashFiles('Cargo.lock') }}
       - name: Install Plasma and build tools
         run: |
-          mkdir -p ~/box-cargo
           docker run -d --name box --security-opt seccomp=unconfined --cap-add SYS_NICE --device /dev/dri --shm-size 1g \
             -v "$PWD:/work" -v ~/box-cargo:/home/tester/.cargo -w /work -e CARGO_TERM_COLOR=never ${{ matrix.image }} sleep infinity
           docker exec box sh tests/container.sh setup

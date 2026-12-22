@@ -77,7 +77,7 @@ pages=()
 [ "$part" = 0 ] && pages=( home effects breeze-titlebar panel-shape color-scheme prompt grub-menu profiles history)
 for page in "${pages[@]}"; do
     arg=$page; [ "$page" = home ] && arg=
-    timeout 60 sulfur $arg >>"$out/app.log" 2>&1 &
+    timeout 60 sulfur ${arg:+"$arg"} >>"$out/app.log" 2>&1 &
     app=$!
     sleep 5
     if kill -0 $app 2>/dev/null; then echo "$page: opened"; else echo "$page: CRASHED"; touch "$out/app-failed"; fi
