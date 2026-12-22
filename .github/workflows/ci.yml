@@ -84,23 +84,23 @@ jobs:
           esac
           sulfur-cli --version
       - name: Plasma on Wayland
-        if: always()
+        if: ${{ !cancelled() }}
         run: runuser -u tester -- env HOME=/home/tester bash tests/session.sh wayland results/wayland
       - name: Plasma on X11 # Plasma 6.8 dropped its X11 session, so only older releases have one
-        if: always() && matrix.name == 'Debian'
+        if: ${{ !cancelled() && matrix.name == 'Debian' }}
         run: |
           mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix
           runuser -u tester -- env HOME=/home/tester bash tests/session.sh x11 results/x11
       - name: System settings
-        if: always()
+        if: ${{ !cancelled() }}
         run: mkdir -p results/system && python3 tests/live.py system results/system/results.json
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ !cancelled() }}
         with:
           name: results-${{ matrix.name }}
           path: results
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ !cancelled() }}
         with:
           name: package-${{ matrix.name }}
           path: dist

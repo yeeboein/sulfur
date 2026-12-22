@@ -2,7 +2,7 @@
 <h1 align="center">Sulfur</h1>
 <p align="center">Customise your whole KDE Plasma desktop from one app, with preview and undo.</p>
 
-Sulfur has 142 tools with more than 600 options, covering things Plasma spreads over dozens of settings pages, and many it only keeps in config files.
+Sulfur has 142 tools with 567 options, covering things Plasma spreads over dozens of settings pages, and many it only keeps in config files.
 
 It's named after the element that takes more forms than any other.
 
@@ -14,7 +14,7 @@ It's named after the element that takes more forms than any other.
 | --- | --- |
 | **Look** | Global themes, colours, accent, icons, cursors, fonts, font rendering, Plasma style, wallpaper and slideshows |
 | **Windows** | Title bars, buttons, shadows, snapping, focus, placement, tiling, Alt+Tab, virtual desktops |
-| **Effects** | Blur, wobbly windows, open, close and minimise animations, desktop switching, cube, dimming and more |
+| **Effects** | Blur, wobbly windows, open, close and minimise animations, desktop switching, dimming, zoom and more |
 | **Panels** | Size, position, floating, hiding, transparency, task bar, launcher, clock, tray |
 | **Input** | Mouse, touchpad, key repeat, Caps Lock remapping, shortcuts, accessibility |
 | **Terminal** | Konsole, plus prompt, history, aliases and navigation for bash, zsh and fish |
