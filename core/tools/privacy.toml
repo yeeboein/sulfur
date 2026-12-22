@@ -1,0 +1,111 @@
+[category]
+name = "Privacy"
+icon = "preferences-security"
+summary = "History, clipboard, tracking and network privacy"
+
+[[tool]]
+id = "recent-files"
+name = "Recent files"
+summary = "Choose whether Plasma remembers what you open"
+icon = "document-open-recent"
+keywords = ["history", "activity", "tracking", "forget"]
+note = "Log in again to finish applying this"
+options = [
+  { id = "remember", label = "Remember opened files", kind = "enum", choices = ["0|For all apps", "1|Only for chosen apps", "2|Never"], target = "kconfig:kactivitymanagerd-pluginsrc#Plugin-org.kde.ActivityManager.Resources.Scoring#what-to-remember", default = "0" },
+  { id = "keep", label = "Keep for", kind = "int", min = 0, max = 60, unit = "months", target = "kconfig:kactivitymanagerd-pluginsrc#Plugin-org.kde.ActivityManager.Resources.Scoring#keep-history-for", default = "4", help = "0 keeps it forever" },
+  { id = "clear", label = "Clear the list now", kind = "action", target = "action:clear-recent" },
+]
+
+[[tool]]
+id = "clipboard"
+name = "Clipboard history"
+summary = "How much the clipboard remembers, and for how long"
+icon = "klipper"
+keywords = ["klipper", "copy paste", "forget", "passwords"]
+options = [
+  { id = "keep", label = "Keep the history after logging out", kind = "bool", target = "kconfig:klipperrc#General#KeepClipboardContents", default = "true" },
+  { id = "size", label = "Items to remember", kind = "int", min = 1, max = 2048, target = "kconfig:klipperrc#General#MaxClipItems", default = "20" },
+  { id = "sync", label = "Selecting text also copies it", kind = "bool", target = "kconfig:klipperrc#General#SyncClipboards", default = "false" },
+  { id = "clear", label = "Clear the history now", kind = "action", target = "action:clear-clipboard" },
+]
+note = "Restart Plasma to finish applying this"
+
+[[tool]]
+id = "telemetry"
+name = "Usage reports to KDE"
+summary = "Whether Plasma sends anonymous statistics to KDE"
+icon = "preferences-desktop-feedback"
+keywords = ["feedback", "tracking", "statistics"]
+options = [
+  { id = "level", label = "Send", kind = "enum", choices = ["0|Nothing", "16|Basic system details", "32|Basic details and usage", "48|Detailed system details", "64|Everything KDE asks for"], target = "kconfig:PlasmaUserFeedback#Global#FeedbackLevel", default = "0" },
+]
+
+[[tool]]
+id = "x11-snooping"
+name = "Older apps and your keyboard"
+summary = "How much X11 apps can see of what you type in other windows"
+icon = "input-keyboard"
+keywords = ["xwayland", "keylogger", "global shortcuts", "discord", "push to talk"]
+session = "wayland"
+options = [
+  { id = "keys", label = "X11 apps can read", kind = "enum", choices = ["None|Nothing", "Modifiers|Only Ctrl, Alt, Shift and Meta", "Combinations|Shortcuts, but not plain typing", "All|Every key: least private"], target = "kconfig:kwinrc#Xwayland#XwaylandEavesdrops", default = "Combinations" },
+  { id = "mouse", label = "And mouse buttons", kind = "bool", target = "kconfig:kwinrc#Xwayland#XwaylandEavesdropsMouse", default = "false" },
+  { id = "control", label = "Let X11 apps control the mouse and keyboard without asking", kind = "bool", target = "kconfig:kwinrc#Xwayland#XwaylandEisNoPrompt", default = "false" },
+]
+
+[[tool]]
+id = "secure-dns"
+name = "Encrypted DNS"
+summary = "Hide which sites you look up from your network"
+icon = "network-vpn"
+keywords = ["dns over tls", "dot", "resolver", "isp", "dnssec"]
+requires = ["/usr/lib/systemd/systemd-resolved"]
+risk = "caution"
+warning = "If your DNS server can't encrypt, \"Always\" stops websites loading until you undo it. Only applies if your system uses systemd-resolved."
+recovery = "Run: sudo rm /etc/systemd/resolved.conf.d/90-sulfur.conf && sudo systemctl restart systemd-resolved"
+options = [
+  { id = "tls", label = "Encrypt lookups", kind = "enum", choices = ["no|Never", "opportunistic|When the server supports it", "yes|Always"], target = "sys:ini:/etc/systemd/resolved.conf.d/90-sulfur.conf#Resolve#DNSOverTLS", default = "no" },
+  { id = "servers", label = "DNS server", kind = "enum", choices = ["9.9.9.9#dns.quad9.net 2620:fe::fe#dns.quad9.net|Quad9: blocks malware sites", "1.1.1.1#cloudflare-dns.com 2606:4700:4700::1111#cloudflare-dns.com|Cloudflare", "194.242.2.2#dns.mullvad.net|Mullvad"], target = "sys:ini:/etc/systemd/resolved.conf.d/90-sulfur.conf#Resolve#DNS", help = "Leave unset to use your network's own" },
+]
+
+[[tool]]
+id = "wifi-privacy"
+name = "Wi-Fi privacy"
+summary = "Hide your device's real hardware address from networks"
+icon = "network-wireless"
+keywords = ["mac address", "randomize", "tracking", "wifi", "powersave"]
+requires = ["/etc/NetworkManager"]
+risk = "caution"
+warning = "Networks that recognise you by hardware address, such as some hotels, schools and offices, may ask you to sign in again."
+options = [
+  { id = "mac", label = "Address to use", kind = "enum", choices = ["preserve|The network card's own", "stable|A different one for each network", "random|A new one every time"], target = "sys:ini:/etc/NetworkManager/conf.d/90-sulfur.conf#connection#wifi.cloned-mac-address", default = "preserve" },
+  { id = "powersave", label = "Wi-Fi power saving", kind = "enum", choices = ["0|Default", "2|Off: steadier connection", "3|On: longer battery life"], target = "sys:ini:/etc/NetworkManager/conf.d/90-sulfur.conf#connection#wifi.powersave", default = "0" },
+]
+note = "Reconnect to Wi-Fi to use this"
+
+[[tool]]
+id = "crash-dumps"
+name = "Crash dumps"
+summary = "Whether crashed apps leave a copy of their memory on disk"
+icon = "tools-report-bug"
+keywords = ["coredump", "disk space", "memory", "debug"]
+requires = ["coredumpctl"]
+options = [
+  { id = "storage", label = "Keep crash dumps", kind = "enum", choices = ["external|Yes", "none|No: only note that it happened"], target = "sys:ini:/etc/systemd/coredump.conf.d/90-sulfur.conf#Coredump#Storage", default = "external", help = "They can contain passwords and documents that were open" },
+  { id = "max", label = "Most space to use", kind = "text", pattern = "size", target = "sys:ini:/etc/systemd/coredump.conf.d/90-sulfur.conf#Coredump#MaxUse", help = "Such as 500M or 2G" },
+]
+
+[[tool]]
+id = "kernel-hardening"
+name = "Kernel hardening"
+summary = "Hide kernel details and stop apps inspecting each other"
+icon = "security-high"
+keywords = ["security", "ptrace", "dmesg", "kptr", "sysctl"]
+risk = "caution"
+warning = "Debuggers, some games' anti-cheat and tools such as strace may need these turned back down."
+note = "After undoing, restart for the kernel's own values to return"
+options = [
+  { id = "ptrace", label = "Apps can inspect", kind = "enum", choices = ["0|Any of your apps", "1|Only apps they started", "2|Only with admin rights", "3|Nothing, until restart"], target = "sys:sysctl:/etc/sysctl.d/99-sulfur.conf#kernel.yama.ptrace_scope", default = "1" },
+  { id = "dmesg", label = "Kernel messages need admin rights", kind = "bool", on = "1", off = "0", target = "sys:sysctl:/etc/sysctl.d/99-sulfur.conf#kernel.dmesg_restrict", default = "false" },
+  { id = "kptr", label = "Hide kernel addresses", kind = "enum", choices = ["0|No", "1|From normal users", "2|From everyone"], target = "sys:sysctl:/etc/sysctl.d/99-sulfur.conf#kernel.kptr_restrict", default = "0" },
+]

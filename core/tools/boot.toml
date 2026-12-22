@@ -1,0 +1,79 @@
+[category]
+name = "Boot"
+icon = "system-reboot"
+summary = "Boot menu, boot splash and kernel options"
+
+[[tool]]
+id = "grub-menu"
+name = "GRUB boot menu"
+summary = "How long the menu shows and what it starts"
+icon = "system-reboot"
+keywords = ["grub", "dual boot", "timeout", "windows", "bootloader"]
+requires = ["/etc/default/grub"]
+risk = "danger"
+warning = "This rebuilds the boot menu. Sulfur checks the new menu before using it, but a computer that loses power at the wrong moment might not start normally."
+recovery = "Start from your distro's live USB, mount your system, copy /var/lib/sulfur/backups/<newest>/__etc__default__grub back to /etc/default/grub and rebuild the menu with update-grub, grub-mkconfig or grub2-mkconfig."
+options = [
+  { id = "timeout", label = "Show the menu for", kind = "int", min = 0, max = 60, unit = "s", target = "sys:shell:/etc/default/grub#GRUB_TIMEOUT", default = "5" },
+  { id = "style", label = "Menu", kind = "enum", choices = ["menu|Show it", "countdown|Show only a countdown", "hidden|Hide it: hold Shift or Esc to see it"], target = "sys:shell:/etc/default/grub#GRUB_TIMEOUT_STYLE", default = "menu" },
+  { id = "default", label = "Start", kind = "enum", choices = ["0|The first entry", "saved|Whatever I chose last"], target = "sys:shell:/etc/default/grub#GRUB_DEFAULT", default = "0" },
+  { id = "save", label = "Remember my last choice", kind = "bool", target = "sys:shell:/etc/default/grub#GRUB_SAVEDEFAULT", default = "false", help = "Needed for \"Whatever I chose last\"" },
+  { id = "prober", label = "Look for other systems such as Windows", kind = "bool", invert = true, target = "sys:shell:/etc/default/grub#GRUB_DISABLE_OS_PROBER", default = "false" },
+  { id = "submenu", label = "Group older kernels in a submenu", kind = "bool", invert = true, on = "true", off = "false", target = "sys:shell:/etc/default/grub#GRUB_DISABLE_SUBMENU", default = "true" },
+]
+
+[[tool]]
+id = "grub-look"
+name = "GRUB appearance"
+summary = "Screen resolution and background picture of the boot menu"
+icon = "preferences-desktop-wallpaper"
+keywords = ["grub", "resolution", "background", "theme"]
+requires = ["/etc/default/grub"]
+risk = "danger"
+warning = "This rebuilds the boot menu. A resolution your screen can't show may leave the menu blank, though it still works."
+recovery = "Start from your distro's live USB, mount your system, copy /var/lib/sulfur/backups/<newest>/__etc__default__grub back to /etc/default/grub and rebuild the menu with update-grub, grub-mkconfig or grub2-mkconfig."
+options = [
+  { id = "mode", label = "Resolution", kind = "text", pattern = "resolution", target = "sys:shell:/etc/default/grub#GRUB_GFXMODE", default = "auto", help = "auto, or a size such as 1920x1080" },
+  { id = "background", label = "Background picture", kind = "path", pattern = "file", target = "sys:shell:/etc/default/grub#GRUB_BACKGROUND", help = "A PNG, JPG or TGA somewhere GRUB can read, such as /boot" },
+]
+
+[[tool]]
+id = "kernel-options"
+name = "Kernel options"
+summary = "Extra settings passed to Linux when it starts"
+icon = "applications-system"
+keywords = ["cmdline", "quiet", "splash", "nomodeset", "parameters"]
+requires = ["/etc/default/grub"]
+risk = "danger"
+warning = "Wrong kernel options can stop your computer from starting. Only add options you've looked up for your hardware."
+recovery = "In the boot menu, press E, delete the option you added from the line starting with \"linux\" and press Ctrl+X. Once you're in, undo the change in Sulfur."
+options = [
+  { id = "cmdline", label = "Options", kind = "text", pattern = "kernel", target = "sys:shell:/etc/default/grub#GRUB_CMDLINE_LINUX_DEFAULT", default = "quiet splash", help = "Separate options with spaces" },
+]
+
+[[tool]]
+id = "boot-splash"
+name = "Boot splash"
+summary = "The Plymouth animation shown while Linux starts"
+icon = "preferences-system-splash"
+keywords = ["plymouth", "startup animation", "logo"]
+requires = ["plymouth-set-default-theme"]
+risk = "danger"
+warning = "This rebuilds the files Linux needs to start, which takes a minute or so. Don't switch the computer off until it's finished."
+recovery = "In the boot menu, press E, remove \"splash\" from the line starting with \"linux\" and press Ctrl+X. Then undo the change in Sulfur."
+options = [
+  { id = "theme", label = "Theme", kind = "dynamic", source = "plymouth-themes", pattern = "name", target = "program:plymouth-theme" },
+]
+
+[[tool]]
+id = "systemd-boot"
+name = "systemd-boot menu"
+summary = "How long the systemd-boot menu shows"
+icon = "system-reboot"
+keywords = ["bootloader", "timeout", "bootctl"]
+requires = ["bootctl", "/boot/loader/loader.conf|/efi/loader/loader.conf|/boot/efi/loader/loader.conf"]
+risk = "caution"
+warning = "This changes how your computer starts. With 0 seconds, hold Space while starting to see the menu."
+options = [
+  { id = "timeout", label = "Show the menu for", kind = "int", min = 0, max = 60, unit = "s", target = "program:systemd-boot-timeout", default = "3" },
+]

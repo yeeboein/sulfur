@@ -1,0 +1,167 @@
+[category]
+name = "Terminal and shell"
+icon = "utilities-terminal"
+summary = "Konsole's look and behaviour, plus bash, zsh and fish"
+
+[[tool]]
+id = "konsole-look"
+name = "Konsole colours and font"
+summary = "Colour scheme, font and line spacing"
+icon = "utilities-terminal"
+keywords = ["terminal", "theme", "monospace", "line height"]
+note = "New Konsole windows use this"
+options = [
+  { id = "scheme", label = "Colour scheme", kind = "dynamic", source = "konsole-schemes", pattern = "name", target = "konsole:Appearance#ColorScheme", default = "Breeze" },
+  { id = "font", label = "Font", kind = "font", source = "mono-fonts", target = "konsole:Appearance#Font", default = "Hack,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" },
+  { id = "spacing", label = "Extra space between lines", kind = "int", min = 0, max = 20, unit = "px", target = "konsole:Appearance#LineSpacing", default = "0" },
+  { id = "bold", label = "Show bold text in brighter colours", kind = "bool", target = "konsole:Appearance#BoldIntense", default = "true" },
+  { id = "dim", label = "Dim when inactive", kind = "bool", target = "konsole:General#DimWhenInactive", default = "false" },
+]
+
+[[tool]]
+id = "konsole-window"
+name = "Konsole window"
+summary = "Starting size, margins and title bar"
+icon = "window"
+keywords = ["terminal", "columns", "rows", "padding", "borderless"]
+note = "New Konsole windows use this"
+options = [
+  { id = "columns", label = "Columns", kind = "int", min = 20, max = 500, target = "konsole:General#TerminalColumns", default = "110" },
+  { id = "rows", label = "Rows", kind = "int", min = 5, max = 200, target = "konsole:General#TerminalRows", default = "28" },
+  { id = "remember", label = "Remember the last size instead", kind = "bool", target = "kconfig:konsolerc#KonsoleWindow#RememberWindowSize", default = "true", help = "Turn off for the columns and rows above to be used" },
+  { id = "margin", label = "Margin around the text", kind = "int", min = 0, max = 100, unit = "px", target = "konsole:General#TerminalMargin", default = "1" },
+  { id = "center", label = "Centre the text", kind = "bool", target = "konsole:General#TerminalCenter", default = "false" },
+  { id = "frameless", label = "Hide the title bar and frame", kind = "bool", target = "kconfig:konsolerc#KonsoleWindow#RemoveWindowTitleBarAndFrame", default = "false" },
+]
+
+[[tool]]
+id = "konsole-cursor"
+name = "Konsole cursor"
+summary = "Shape, blinking and colour of the text cursor"
+icon = "edit-select-text"
+keywords = ["terminal", "caret", "block", "beam", "underline"]
+note = "New Konsole windows use this"
+options = [
+  { id = "shape", label = "Shape", kind = "enum", choices = ["0|Block", "1|Beam", "2|Underline"], target = "konsole:Cursor Options#CursorShape", default = "0" },
+  { id = "blink", label = "Blink", kind = "bool", target = "konsole:Terminal Features#BlinkingCursorEnabled", default = "false" },
+  { id = "custom", label = "Use my own colour", kind = "bool", target = "konsole:Cursor Options#UseCustomCursorColor", default = "false" },
+  { id = "color", label = "Colour", kind = "color", target = "konsole:Cursor Options#CustomCursorColor", default = "#ffffff" },
+]
+
+[[tool]]
+id = "konsole-scrolling"
+name = "Konsole scrollback"
+summary = "How much output is kept, and the scrollbar"
+icon = "view-list-text"
+keywords = ["terminal", "history", "scrollbar", "unlimited"]
+note = "New Konsole windows use this"
+options = [
+  { id = "mode", label = "Keep", kind = "enum", choices = ["0|Nothing", "1|A set number of lines", "2|Everything"], target = "konsole:Scrolling#HistoryMode", default = "1", help = "Everything is written to disk, including anything secret that's printed" },
+  { id = "size", label = "Lines to keep", kind = "int", min = 100, max = 1000000, step = 1000, target = "konsole:Scrolling#HistorySize", default = "10000" },
+  { id = "bar", label = "Scrollbar", kind = "enum", choices = ["0|Left", "1|Right", "2|Hidden"], target = "konsole:Scrolling#ScrollBarPosition", default = "1" },
+  { id = "highlight", label = "Mark lines that just scrolled into view", kind = "bool", target = "konsole:Scrolling#HighlightScrolledLines", default = "true" },
+]
+
+[[tool]]
+id = "konsole-selection"
+name = "Konsole copy and links"
+summary = "Copy on select, tidy pasted text and clickable links"
+icon = "edit-copy"
+keywords = ["terminal", "clipboard", "select", "url", "right click paste"]
+note = "New Konsole windows use this"
+options = [
+  { id = "auto-copy", label = "Copy as soon as text is selected", kind = "bool", target = "konsole:Interaction Options#AutoCopySelectedText", default = "false" },
+  { id = "trim", label = "Remove trailing spaces when copying", kind = "bool", target = "konsole:Interaction Options#TrimTrailingSpacesInSelectedText", default = "false" },
+  { id = "html", label = "Keep colours when copying", kind = "bool", target = "konsole:Interaction Options#CopyTextAsHTML", default = "true" },
+  { id = "links", label = "Underline links on hover", kind = "bool", target = "konsole:Interaction Options#UnderlineLinksEnabled", default = "true" },
+  { id = "click-links", label = "Open links with a plain click", kind = "bool", target = "konsole:Interaction Options#OpenLinksByDirectClickEnabled", default = "false" },
+  { id = "zoom", label = "Ctrl+scroll changes the text size", kind = "bool", target = "konsole:Interaction Options#MouseWheelZoomEnabled", default = "true" },
+]
+
+[[tool]]
+id = "konsole-tabs"
+name = "Konsole tabs"
+summary = "Tab bar position, new tab button and closing"
+icon = "tab-new"
+keywords = ["terminal", "tab bar"]
+options = [
+  { id = "show", label = "Show the tab bar", kind = "enum", choices = ["AlwaysShowTabBar|Always", "ShowTabBarWhenNeeded|When there's more than one tab", "AlwaysHideTabBar|Never"], target = "kconfig:konsolerc#TabBar#TabBarVisibility", default = "ShowTabBarWhenNeeded" },
+  { id = "position", label = "Position", kind = "enum", choices = ["Top|Top", "Bottom|Bottom", "Left|Left", "Right|Right"], target = "kconfig:konsolerc#TabBar#TabBarPosition", default = "Top" },
+  { id = "new-button", label = "Show a New Tab button", kind = "bool", target = "kconfig:konsolerc#TabBar#NewTabButton", default = "false" },
+  { id = "after", label = "New tabs open", kind = "enum", choices = ["PutNewTabAtTheEnd|At the end", "PutNewTabAfterCurrentTab|After this one"], target = "kconfig:konsolerc#TabBar#NewTabBehavior", default = "PutNewTabAtTheEnd" },
+  { id = "middle", label = "Middle click closes a tab", kind = "bool", target = "kconfig:konsolerc#TabBar#CloseTabOnMiddleMouseButton", default = "false" },
+  { id = "expand", label = "Stretch tabs across the window", kind = "bool", target = "kconfig:konsolerc#TabBar#ExpandTabWidth", default = "false" },
+]
+
+[[tool]]
+id = "prompt"
+name = "Shell prompt"
+summary = "A clean, coloured prompt for bash, zsh and fish, with your Git branch"
+icon = "dialog-scripts"
+keywords = ["ps1", "powerline", "starship", "git branch", "command line"]
+preview = "prompt"
+note = "New terminal windows use this"
+options = [
+  { id = "style", label = "Style", kind = "enum", choices = ["off|My own prompt", "minimal|Minimal: folder name", "full|Full path", "two-line|Two lines"], target = "shell:prompt-style", default = "off" },
+  { id = "color", label = "Colour", kind = "enum", choices = ["cyan|Cyan", "blue|Blue", "green|Green", "yellow|Yellow", "red|Red", "magenta|Magenta", "white|White"], target = "shell:prompt-color", default = "cyan" },
+  { id = "symbol", label = "Symbol", kind = "enum", choices = ["❯|❯", "$|$", "→|→", "λ|λ", ">|>"], target = "shell:prompt-symbol", default = "❯" },
+  { id = "git", label = "Show the Git branch", kind = "bool", target = "shell:prompt-git", default = "true" },
+  { id = "user", label = "Show user and computer name", kind = "bool", target = "shell:prompt-user", default = "false" },
+  { id = "time", label = "Show the time", kind = "bool", target = "shell:prompt-time", default = "false" },
+]
+
+[[tool]]
+id = "shell-history"
+name = "Command history"
+summary = "Remember more commands, skip duplicates and share between terminals"
+icon = "view-history"
+keywords = ["bash", "zsh", "histsize", "duplicates"]
+note = "New terminal windows use this"
+options = [
+  { id = "size", label = "Commands to remember", kind = "int", min = 100, max = 1000000, step = 1000, target = "shell:history-size", default = "1000", snippet = { bash = "HISTSIZE={value}\nHISTFILESIZE={value}", zsh = "HISTSIZE={value}\nSAVEHIST={value}\n: ${HISTFILE:=$HOME/.zsh_history}" } },
+  { id = "dupes", label = "Skip repeated commands, and any typed after a space", kind = "bool", target = "shell:history-dupes", default = "false", snippet = { bash = "HISTCONTROL=ignoreboth:erasedups", zsh = "setopt HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE" } },
+  { id = "share", label = "Share between open terminals", kind = "bool", target = "shell:history-share", default = "false", snippet = { bash = "shopt -s histappend\nPROMPT_COMMAND=\"history -a; history -n${PROMPT_COMMAND:+; $PROMPT_COMMAND}\"", zsh = "setopt SHARE_HISTORY" } },
+  { id = "time", label = "Record when each command ran", kind = "bool", target = "shell:history-time", default = "false", snippet = { bash = "HISTTIMEFORMAT='%F %T '", zsh = "setopt EXTENDED_HISTORY" } },
+]
+
+[[tool]]
+id = "shell-aliases"
+name = "Handy aliases"
+summary = "Short commands for listing files, safer deleting and Git"
+icon = "edit-rename"
+keywords = ["bash", "zsh", "fish", "ls", "git", "shortcut commands"]
+note = "New terminal windows use this"
+options = [
+  { id = "ls", label = "ll, la and l list files", kind = "bool", target = "shell:alias-ls", default = "false", snippet = { all = "alias ll='ls -lh --color=auto'\nalias la='ls -lAh --color=auto'\nalias l='ls -CF --color=auto'" } },
+  { id = "safe", label = "Ask before rm, cp and mv overwrite or delete", kind = "bool", target = "shell:alias-safe", default = "false", snippet = { all = "alias rm='rm -I'\nalias cp='cp -i'\nalias mv='mv -i'" } },
+  { id = "git", label = "gs, gd, gl and gc for Git", kind = "bool", target = "shell:alias-git", default = "false", snippet = { all = "alias gs='git status -sb'\nalias gd='git diff'\nalias gl='git log --oneline --graph -20'\nalias gc='git commit'" } },
+  { id = "color", label = "Colour grep, diff and ip", kind = "bool", target = "shell:alias-color", default = "false", snippet = { all = "alias grep='grep --color=auto'\nalias diff='diff --color=auto'\nalias ip='ip -color=auto'" } },
+]
+
+[[tool]]
+id = "shell-navigation"
+name = "Easier navigation"
+summary = "Jump up folders, skip typing cd and forgive typos"
+icon = "folder-open"
+keywords = ["bash", "zsh", "autocd", "cdspell", "globstar", "case insensitive"]
+note = "New terminal windows use this"
+options = [
+  { id = "up", label = ".. and ... go up one or two folders", kind = "bool", target = "shell:nav-up", default = "false", snippet = { all = "alias ..='cd ..'\nalias ...='cd ../..'" } },
+  { id = "autocd", label = "Type a folder's name to enter it", kind = "bool", target = "shell:nav-autocd", default = "false", snippet = { bash = "shopt -s autocd", zsh = "setopt AUTO_CD" } },
+  { id = "spell", label = "Correct small typos in folder names", kind = "bool", target = "shell:nav-spell", default = "false", snippet = { bash = "shopt -s cdspell dirspell", zsh = "setopt CORRECT" } },
+  { id = "case", label = "Tab completion ignores capitals", kind = "bool", target = "shell:nav-case", default = "false", snippet = { bash = "[[ $- == *i* ]] && bind 'set completion-ignore-case on'", zsh = "zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'" } },
+  { id = "glob", label = "** matches folders at any depth", kind = "bool", target = "shell:nav-glob", default = "false", snippet = { bash = "shopt -s globstar" } },
+]
+
+[[tool]]
+id = "terminal-editor"
+name = "Default terminal editor"
+summary = "The editor Git and other command-line tools open"
+icon = "accessories-text-editor"
+keywords = ["nano", "vim", "EDITOR", "VISUAL", "git commit"]
+note = "Log in again for this to apply everywhere"
+options = [
+  { id = "editor", label = "Editor", kind = "text", pattern = "command", target = "env:EDITOR", runs_code = true, help = "For example nano, vim, micro or kate --block" },
+  { id = "visual", label = "Editor when a window can open", kind = "text", pattern = "command", target = "env:VISUAL", runs_code = true },
+  { id = "pager", label = "Program for reading long text", kind = "text", pattern = "command", target = "env:PAGER", runs_code = true, help = "Usually less" },
+]

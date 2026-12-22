@@ -1,0 +1,210 @@
+[category]
+name = "Windows"
+icon = "preferences-system-windows"
+summary = "Title bars, focus, snapping and Alt+Tab"
+
+[[tool]]
+id = "window-decoration"
+name = "Title bar style"
+summary = "The design of window title bars and frames"
+icon = "preferences-desktop-theme-windowdecorations"
+keywords = ["aurorae", "decoration", "frame", "border"]
+preview = "window"
+options = [
+  { id = "theme", label = "Design", kind = "dynamic", source = "decorations", target = "program:window-decoration", default = "org.kde.breeze|Breeze" },
+  { id = "border-auto", label = "Use the design's own border size", kind = "bool", target = "kconfig:kwinrc#org.kde.kdecoration2#BorderSizeAuto", default = "true" },
+  { id = "border", label = "Border size", kind = "enum", choices = ["None|None", "NoSides|No side borders", "Tiny|Tiny", "Normal|Normal", "Large|Large", "VeryLarge|Very large", "Huge|Huge", "VeryHuge|Very huge", "Oversized|Oversized"], target = "kconfig:kwinrc#org.kde.kdecoration2#BorderSize", default = "Normal", help = "Only used when the design's own size is off" },
+]
+
+[[tool]]
+id = "titlebar-buttons"
+name = "Title bar buttons"
+summary = "Choose which buttons appear, on which side and in what order"
+icon = "window-close"
+keywords = ["close", "minimise", "maximise", "left", "mac style"]
+preview = "window"
+options = [
+  { id = "left", label = "Left side", kind = "text", pattern = "buttons", target = "kconfig:kwinrc#org.kde.kdecoration2#ButtonsOnLeft", default = "MSE", help = "M menu, S all desktops, H help, I minimise, A maximise, X close, F keep above, B keep below, E hide from recordings, _ space" },
+  { id = "right", label = "Right side", kind = "text", pattern = "buttons", target = "kconfig:kwinrc#org.kde.kdecoration2#ButtonsOnRight", default = "HIAX" },
+  { id = "menu-close", label = "Double-click the menu button to close", kind = "bool", target = "kconfig:kwinrc#org.kde.kdecoration2#CloseOnDoubleClickOnMenu", default = "false" },
+  { id = "tooltips", label = "Show button names on hover", kind = "bool", target = "kconfig:kwinrc#org.kde.kdecoration2#ShowToolTips", default = "true" },
+]
+
+[[tool]]
+id = "breeze-titlebar"
+name = "Breeze title bar details"
+summary = "Button size, title position, corners and outline for Breeze windows"
+icon = "preferences-desktop-theme-windowdecorations"
+keywords = ["rounded corners", "outline", "gradient", "title alignment"]
+preview = "window"
+options = [
+  { id = "align", label = "Title position", kind = "enum", choices = ["AlignLeft|Left", "AlignCenter|Centred between buttons", "AlignCenterFullWidth|Centred on the window", "AlignRight|Right"], target = "kconfig:breezerc#Windeco#TitleAlignment", default = "AlignCenterFullWidth" },
+  { id = "button-size", label = "Button size", kind = "enum", choices = ["ButtonTiny|Tiny", "ButtonSmall|Small", "ButtonDefault|Medium", "ButtonLarge|Large", "ButtonVeryLarge|Very large"], target = "kconfig:breezerc#Windeco#ButtonSize", default = "ButtonDefault" },
+  { id = "rounded", label = "Round the bottom corners", kind = "bool", target = "kconfig:breezerc#Common#RoundedCorners", default = "true" },
+  { id = "outline", label = "Draw a thin outline", kind = "bool", target = "kconfig:breezerc#Common#OutlineEnabled", default = "true" },
+  { id = "close-circle", label = "Always show a circle around Close", kind = "bool", target = "kconfig:breezerc#Common#OutlineCloseButton", default = "false" },
+  { id = "gradient", label = "Shade the title bar", kind = "bool", target = "kconfig:breezerc#Windeco#DrawBackgroundGradient", default = "false" },
+]
+
+[[tool]]
+id = "window-shadows"
+name = "Window shadows"
+summary = "Size, strength and colour of the shadow around windows"
+icon = "preferences-desktop-effects"
+keywords = ["drop shadow", "depth"]
+preview = "window"
+options = [
+  { id = "size", label = "Size", kind = "enum", choices = ["ShadowNone|None", "ShadowSmall|Small", "ShadowMedium|Medium", "ShadowLarge|Large", "ShadowVeryLarge|Very large"], target = "kconfig:breezerc#Common#ShadowSize", default = "ShadowLarge" },
+  { id = "strength", label = "Strength", kind = "int", min = 25, max = 255, step = 5, target = "kconfig:breezerc#Common#ShadowStrength", default = "255" },
+  { id = "color", label = "Colour", kind = "color", target = "kconfig:breezerc#Common#ShadowColor", default = "#000000" },
+]
+
+[[tool]]
+id = "maximized-windows"
+name = "Maximised windows"
+summary = "Hide title bars when maximised, and choose what each click on Maximise does"
+icon = "window-maximize"
+keywords = ["borderless", "no title bar", "fullscreen", "more space"]
+options = [
+  { id = "borderless", label = "Hide the title bar when maximised", kind = "bool", target = "kconfig:kwinrc#Windows#BorderlessMaximizedWindows", default = "false" },
+  { id = "border", label = "Keep side borders when maximised", kind = "bool", target = "kconfig:breezerc#Windeco#DrawBorderOnMaximizedWindows", default = "false" },
+  { id = "left", label = "Left click", kind = "enum", choices = ["Maximize|Maximise", "Maximize (vertical only)|Fill height", "Maximize (horizontal only)|Fill width"], target = "kconfig:kwinrc#Windows#MaximizeButtonLeftClickCommand", default = "Maximize" },
+  { id = "middle", label = "Middle click", kind = "enum", choices = ["Maximize|Maximise", "Maximize (vertical only)|Fill height", "Maximize (horizontal only)|Fill width"], target = "kconfig:kwinrc#Windows#MaximizeButtonMiddleClickCommand", default = "Maximize (vertical only)" },
+  { id = "right", label = "Right click", kind = "enum", choices = ["Maximize|Maximise", "Maximize (vertical only)|Fill height", "Maximize (horizontal only)|Fill width"], target = "kconfig:kwinrc#Windows#MaximizeButtonRightClickCommand", default = "Maximize (horizontal only)" },
+]
+
+[[tool]]
+id = "titlebar-actions"
+name = "Title bar clicks"
+summary = "What double-clicking, scrolling and right-clicking a title bar does"
+icon = "input-mouse"
+keywords = ["double click", "scroll", "wheel", "roll"]
+options = [
+  { id = "double", label = "Double-click", kind = "enum", choices = ["Maximize|Maximise", "Maximize (vertical only)|Fill height", "Maximize (horizontal only)|Fill width", "Minimize|Minimise", "Lower|Send to back", "Close|Close", "OnAllDesktops|Show on all desktops", "Nothing|Nothing"], target = "kconfig:kwinrc#Windows#TitlebarDoubleClickCommand", default = "Maximize" },
+  { id = "wheel", label = "Scroll", kind = "enum", choices = ["Nothing|Nothing", "Raise/Lower|Bring forward or send back", "Maximize/Restore|Maximise or restore", "Above/Below|Keep above or below", "Previous/Next Desktop|Move between desktops", "Change Opacity|Change transparency"], target = "kconfig:kwinrc#MouseBindings#CommandTitlebarWheel", default = "Nothing" },
+  { id = "left", label = "Left click on the active window", kind = "enum", choices = ["Raise|Bring to front", "Lower|Send to back", "Toggle raise and lower|Front or back", "Minimize|Minimise", "Close|Close", "Operations menu|Open menu", "Nothing|Nothing"], target = "kconfig:kwinrc#MouseBindings#CommandActiveTitlebar1", default = "Raise" },
+  { id = "middle", label = "Middle click on the active window", kind = "enum", choices = ["Raise|Bring to front", "Lower|Send to back", "Toggle raise and lower|Front or back", "Minimize|Minimise", "Close|Close", "Operations menu|Open menu", "Nothing|Nothing"], target = "kconfig:kwinrc#MouseBindings#CommandActiveTitlebar2", default = "Nothing" },
+  { id = "right", label = "Right click on the active window", kind = "enum", choices = ["Raise|Bring to front", "Lower|Send to back", "Toggle raise and lower|Front or back", "Minimize|Minimise", "Close|Close", "Operations menu|Open menu", "Nothing|Nothing"], target = "kconfig:kwinrc#MouseBindings#CommandActiveTitlebar3", default = "Operations menu" },
+]
+
+[[tool]]
+id = "window-drag-key"
+name = "Move windows from anywhere"
+summary = "Hold a key and drag any part of a window to move or resize it"
+icon = "transform-move"
+keywords = ["alt drag", "meta drag", "super", "resize", "transparency"]
+options = [
+  { id = "key", label = "Key to hold", kind = "enum", choices = ["Meta|Meta (Windows key)", "Alt|Alt"], target = "kconfig:kwinrc#MouseBindings#CommandAllKey", default = "Meta" },
+  { id = "left", label = "Left button", kind = "enum", choices = ["Activate, raise and move|Move", "Activate, raise and resize|Resize", "Move|Move without bringing forward", "Resize|Resize without bringing forward", "Toggle raise and lower|Front or back", "Minimize|Minimise", "Nothing|Nothing"], target = "kconfig:kwinrc#MouseBindings#CommandAll1", default = "Activate, raise and move" },
+  { id = "middle", label = "Middle button", kind = "enum", choices = ["Toggle raise and lower|Front or back", "Activate, raise and move|Move", "Activate, raise and resize|Resize", "Minimize|Minimise", "Decrease Opacity|More see-through", "Increase Opacity|Less see-through", "Nothing|Nothing"], target = "kconfig:kwinrc#MouseBindings#CommandAll2", default = "Toggle raise and lower" },
+  { id = "right", label = "Right button", kind = "enum", choices = ["Activate, raise and resize|Resize", "Activate, raise and move|Move", "Toggle raise and lower|Front or back", "Operations menu|Open menu", "Minimize|Minimise", "Nothing|Nothing"], target = "kconfig:kwinrc#MouseBindings#CommandAll3", default = "Activate, raise and resize" },
+  { id = "wheel", label = "Scroll wheel", kind = "enum", choices = ["Nothing|Nothing", "Raise/Lower|Bring forward or send back", "Maximize/Restore|Maximise or restore", "Above/Below|Keep above or below", "Previous/Next Desktop|Move between desktops", "Change Opacity|Change transparency"], target = "kconfig:kwinrc#MouseBindings#CommandAllWheel", default = "Nothing" },
+]
+
+[[tool]]
+id = "window-focus"
+name = "Window focus"
+summary = "Click to focus, or have focus follow the mouse"
+icon = "preferences-system-windows-actions"
+keywords = ["focus follows mouse", "sloppy focus", "raise", "steal"]
+options = [
+  { id = "policy", label = "Focus windows by", kind = "enum", choices = ["ClickToFocus|Clicking", "FocusFollowsMouse|Pointing", "FocusUnderMouse|Always the one under the mouse"], target = "kconfig:kwinrc#Windows#FocusPolicy", default = "ClickToFocus" },
+  { id = "delay", label = "Delay when pointing", kind = "int", min = 0, max = 3000, step = 50, unit = "ms", target = "kconfig:kwinrc#Windows#DelayFocusInterval", default = "300" },
+  { id = "click-raise", label = "Clicking brings a window forward", kind = "bool", target = "kconfig:kwinrc#Windows#ClickRaise", default = "true" },
+  { id = "auto-raise", label = "Pointing brings a window forward", kind = "bool", target = "kconfig:kwinrc#Windows#AutoRaise", default = "false" },
+  { id = "raise-delay", label = "Delay before bringing forward", kind = "int", min = 0, max = 3000, step = 50, unit = "ms", target = "kconfig:kwinrc#Windows#AutoRaiseInterval", default = "750" },
+  { id = "stealing", label = "Stop new windows grabbing focus", kind = "enum", choices = ["0|Never", "1|Low", "2|Medium", "3|High", "4|Extreme"], target = "kconfig:kwinrc#Windows#FocusStealingPreventionLevel", default = "1" },
+  { id = "per-screen", label = "Each screen keeps its own focus", kind = "bool", target = "kconfig:kwinrc#Windows#SeparateScreenFocus", default = "true" },
+]
+
+[[tool]]
+id = "window-placement"
+name = "New window position"
+summary = "Where new windows open, and whether apps remember their place"
+icon = "window-new"
+keywords = ["centre", "cascade", "under mouse", "remember position"]
+options = [
+  { id = "placement", label = "Open new windows", kind = "enum", choices = ["Smart|Where there's space", "Centered|In the centre", "ZeroCornered|In the top corner", "UnderMouse|Under the mouse", "Maximizing|Maximised", "Random|Anywhere"], target = "kconfig:kwinrc#Windows#Placement", default = "Centered" },
+  { id = "remember", label = "Let KDE apps remember their position", kind = "bool", target = "kconfig:kdeglobals#General#AllowKDEAppsToRememberWindowPositions", default = "true" },
+  { id = "activation", label = "Opening a window on another desktop", kind = "enum", choices = ["SwitchToOtherDesktop|Takes me there", "BringToCurrentDesktop|Brings it here", "DoNothing|Just highlights it"], target = "kconfig:kwinrc#Windows#ActivationDesktopPolicy", default = "SwitchToOtherDesktop" },
+]
+
+[[tool]]
+id = "window-snapping"
+name = "Magnetic edges"
+summary = "How strongly windows stick to screen edges and to each other"
+icon = "snap"
+keywords = ["snap", "align", "magnet", "sticky"]
+options = [
+  { id = "edge", label = "Screen edges", kind = "int", min = 0, max = 100, unit = "px", target = "kconfig:kwinrc#Windows#BorderSnapZone", default = "10" },
+  { id = "window", label = "Other windows", kind = "int", min = 0, max = 100, unit = "px", target = "kconfig:kwinrc#Windows#WindowSnapZone", default = "10" },
+  { id = "center", label = "Centre of the screen", kind = "int", min = 0, max = 100, unit = "px", target = "kconfig:kwinrc#Windows#CenterSnapZone", default = "0" },
+  { id = "overlap", label = "Only when windows overlap", kind = "bool", target = "kconfig:kwinrc#Windows#SnapOnlyWhenOverlapping", default = "false" },
+]
+
+[[tool]]
+id = "edge-tiling"
+name = "Drag to tile"
+summary = "Drag windows to a screen edge to maximise or tile them"
+icon = "view-split-left-right"
+keywords = ["half screen", "quarter", "aero snap", "tiling"]
+options = [
+  { id = "maximize", label = "Drag to the top to maximise", kind = "bool", target = "kconfig:kwinrc#Windows#ElectricBorderMaximize", default = "true" },
+  { id = "tile", label = "Drag to the sides to tile", kind = "bool", target = "kconfig:kwinrc#Windows#ElectricBorderTiling", default = "true" },
+  { id = "corner", label = "Quarter-tile area at each corner", kind = "float", min = 0.05, max = 0.5, step = 0.05, target = "kconfig:kwinrc#Windows#ElectricBorderCornerRatio", default = "0.25", help = "Share of the screen edge that tiles into a corner rather than a half" },
+]
+
+[[tool]]
+id = "alt-tab"
+name = "Alt+Tab switcher"
+summary = "Layout, order and which windows appear"
+icon = "preferences-system-tabbox"
+keywords = ["task switcher", "window switcher", "alt tab", "thumbnails"]
+options = [
+  { id = "layout", label = "Layout", kind = "dynamic", source = "tabbox", pattern = "name", target = "kconfig:kwinrc#TabBox#LayoutName", default = "thumbnail_grid" },
+  { id = "show", label = "Show the switcher", kind = "bool", target = "kconfig:kwinrc#TabBox#ShowTabBox", default = "true" },
+  { id = "highlight", label = "Preview the chosen window", kind = "bool", target = "kconfig:kwinrc#TabBox#HighlightWindows", default = "true" },
+  { id = "delay", label = "Wait before showing", kind = "int", min = 0, max = 1000, step = 10, unit = "ms", target = "kconfig:kwinrc#TabBox#DelayTime", default = "90" },
+  { id = "order", label = "Order", kind = "enum", choices = ["0|Most recent first", "1|By stacking"], target = "kconfig:kwinrc#TabBox#SwitchingMode", default = "0" },
+  { id = "desktops", label = "Windows from", kind = "enum", choices = ["0|All desktops", "1|This desktop", "2|Other desktops"], target = "kconfig:kwinrc#TabBox#DesktopMode", default = "1" },
+  { id = "screens", label = "Screens", kind = "enum", choices = ["0|All screens", "1|This screen", "2|Other screens"], target = "kconfig:kwinrc#TabBox#MultiScreenMode", default = "0" },
+  { id = "minimized", label = "Minimised windows", kind = "enum", choices = ["0|Include", "1|Leave out", "2|Only minimised"], target = "kconfig:kwinrc#TabBox#MinimizedMode", default = "0" },
+  { id = "group", label = "One entry per app", kind = "enum", choices = ["0|No", "1|Yes", "2|Only windows of this app"], target = "kconfig:kwinrc#TabBox#ApplicationsMode", default = "0" },
+]
+
+[[tool]]
+id = "virtual-desktops"
+name = "Virtual desktops"
+summary = "Wrap around, separate desktops per screen and an on-screen indicator"
+icon = "preferences-desktop-virtual"
+keywords = ["workspaces", "osd", "switch desktop"]
+options = [
+  { id = "wrap", label = "Go from the last back to the first", kind = "bool", target = "kconfig:kwinrc#Windows#RollOverDesktops", default = "false" },
+  { id = "per-screen", label = "Each screen switches on its own", kind = "bool", target = "kconfig:kwinrc#Windows#PerOutputVirtualDesktops", default = "false" },
+  { id = "osd", label = "Show an indicator when switching", kind = "bool", target = "kconfig:kwinrc#Plugins#desktopchangeosdEnabled", default = "false" },
+  { id = "osd-time", label = "Indicator stays for", kind = "int", min = 100, max = 5000, step = 100, unit = "ms", target = "kconfig:kwinrc#Script-desktopchangeosd#PopupHideDelay", default = "1000" },
+  { id = "osd-text", label = "Indicator shows only the name", kind = "bool", target = "kconfig:kwinrc#Script-desktopchangeosd#TextOnly", default = "false" },
+]
+
+[[tool]]
+id = "picture-in-picture"
+name = "Picture-in-picture"
+summary = "Where floating video windows sit"
+icon = "window-duplicate"
+keywords = ["pip", "video", "floating"]
+session = "wayland"
+options = [
+  { id = "corner", label = "Corner", kind = "enum", choices = ["TopLeftCorner|Top left", "TopRightCorner|Top right", "BottomLeftCorner|Bottom left", "BottomRightCorner|Bottom right"], target = "kconfig:kwinrc#Windows#PictureInPictureHomeCorner", default = "BottomRightCorner" },
+  { id = "margin", label = "Gap from the edge", kind = "int", min = 0, max = 200, step = 5, unit = "px", target = "kconfig:kwinrc#Windows#PictureInPictureMargin", default = "20" },
+]
+
+[[tool]]
+id = "frozen-apps"
+name = "Frozen apps"
+summary = "How long to wait before offering to close an app that stopped responding"
+icon = "dialog-warning"
+keywords = ["not responding", "hang", "kill", "force quit"]
+options = [
+  { id = "timeout", label = "Wait for", kind = "int", min = 1000, max = 60000, step = 1000, unit = "ms", target = "kconfig:kwinrc#Windows#KillPingTimeout", default = "5000" },
+  { id = "fade", label = "Fade frozen windows to grey", kind = "bool", target = "kconfig:kwinrc#Plugins#frozenappEnabled", default = "true", unlisted = "KWin effect switch: src/plugins/frozenapp" },
+]

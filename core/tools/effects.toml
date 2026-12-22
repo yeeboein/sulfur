@@ -1,0 +1,266 @@
+[category]
+name = "Effects"
+icon = "preferences-desktop-effects"
+summary = "Animations, blur, screen corners and overview"
+
+[[tool]]
+id = "animation-speed"
+name = "Animation speed"
+summary = "Make the whole desktop snappier, slower or instant"
+icon = "speedometer"
+keywords = ["animations", "faster", "instant", "disable", "reduce motion"]
+options = [
+  { id = "factor", label = "Animation length", kind = "float", min = 0, max = 4, step = 0.125, unit = "×", target = "kconfig:kdeglobals#KDE#AnimationDurationFactor", default = "1", help = "0 turns animations off, 0.5 is twice as fast" },
+]
+
+[[tool]]
+id = "open-close-animation"
+name = "Opening and closing windows"
+summary = "Scale, fade or glide windows as they open and close"
+icon = "window-new"
+keywords = ["scale", "glide", "fade", "animation"]
+options = [
+  { id = "effect", label = "Animation", kind = "enum", choices = ["scale|Scale", "fade|Fade", "glide|Glide", "none|None"], target = "program:open-close-effect", default = "scale" },
+  { id = "scale-in", label = "Scale: starting size", kind = "float", min = 0, max = 1, step = 0.05, target = "kconfig:kwinrc#Effect-scale#InScale", default = "0.8", unlisted = "KWin effect option: src/plugins/scale" },
+  { id = "scale-out", label = "Scale: ending size", kind = "float", min = 0, max = 1, step = 0.05, target = "kconfig:kwinrc#Effect-scale#OutScale", default = "0.8", unlisted = "KWin effect option: src/plugins/scale" },
+  { id = "glide-in", label = "Glide: opening tilt", kind = "float", min = -90, max = 90, step = 1, unit = "°", target = "kconfig:kwinrc#Effect-glide#InRotationAngle", default = "3" },
+  { id = "glide-out", label = "Glide: closing tilt", kind = "float", min = -90, max = 90, step = 1, unit = "°", target = "kconfig:kwinrc#Effect-glide#OutRotationAngle", default = "3" },
+]
+
+[[tool]]
+id = "minimize-animation"
+name = "Minimising windows"
+summary = "Squash windows down or pour them into the task bar like a genie"
+icon = "window-minimize"
+keywords = ["magic lamp", "genie", "squash", "mac"]
+options = [
+  { id = "effect", label = "Animation", kind = "enum", choices = ["squash|Squash", "magiclamp|Magic lamp", "none|None"], target = "program:minimize-effect", default = "squash" },
+  { id = "lamp-time", label = "Magic lamp: length", kind = "int", min = 0, max = 3000, step = 50, unit = "ms", target = "kconfig:kwinrc#Effect-magiclamp#AnimationDuration", default = "0", help = "0 follows the overall animation speed" },
+]
+
+[[tool]]
+id = "desktop-switch-animation"
+name = "Switching desktops"
+summary = "Slide or fade between virtual desktops"
+icon = "preferences-desktop-virtual"
+keywords = ["slide", "workspace", "transition"]
+options = [
+  { id = "effect", label = "Animation", kind = "enum", choices = ["slide|Slide", "fadedesktop|Fade", "none|None"], target = "program:desktop-switch-effect", default = "slide" },
+  { id = "gap-x", label = "Slide: gap between desktops, sideways", kind = "int", min = 0, max = 400, step = 5, unit = "px", target = "kconfig:kwinrc#Effect-slide#HorizontalGap", default = "45" },
+  { id = "gap-y", label = "Slide: gap between desktops, up and down", kind = "int", min = 0, max = 400, step = 5, unit = "px", target = "kconfig:kwinrc#Effect-slide#VerticalGap", default = "20" },
+  { id = "background", label = "Slide: move the wallpaper too", kind = "bool", target = "kconfig:kwinrc#Effect-slide#SlideBackground", default = "true" },
+]
+
+[[tool]]
+id = "blur"
+name = "Blur"
+summary = "Frosted glass behind see-through panels, menus and windows"
+icon = "blurfx"
+keywords = ["frosted", "glass", "transparency", "acrylic"]
+options = [
+  { id = "enabled", label = "Blur the background", kind = "bool", target = "kconfig:kwinrc#Plugins#blurEnabled", default = "true", unlisted = "KWin effect switch: src/plugins/blur" },
+  { id = "strength", label = "Strength", kind = "int", min = 1, max = 15, target = "kconfig:kwinrc#Effect-blur#BlurStrength", default = "15" },
+  { id = "noise", label = "Grain", kind = "int", min = 0, max = 14, target = "kconfig:kwinrc#Effect-blur#NoiseStrength", default = "5" },
+  { id = "saturation", label = "Colour intensity", kind = "int", min = 0, max = 300, step = 10, unit = "%", target = "kconfig:kwinrc#Effect-blur#Saturation", default = "150" },
+]
+
+[[tool]]
+id = "wobbly-windows"
+name = "Wobbly windows"
+summary = "Windows bend like jelly when you move them"
+icon = "preferences-desktop-effects"
+keywords = ["jelly", "compiz", "fun"]
+options = [
+  { id = "enabled", label = "Wobble", kind = "bool", target = "kconfig:kwinrc#Plugins#wobblywindowsEnabled", default = "false", unlisted = "KWin effect switch: src/plugins/wobblywindows" },
+  { id = "level", label = "Amount", kind = "int", min = 0, max = 4, target = "kconfig:kwinrc#Effect-wobblywindows#WobblynessLevel", default = "0" },
+  { id = "move", label = "When moving", kind = "bool", target = "kconfig:kwinrc#Effect-wobblywindows#MoveWobble", default = "true" },
+  { id = "resize", label = "When resizing", kind = "bool", target = "kconfig:kwinrc#Effect-wobblywindows#ResizeWobble", default = "true" },
+  { id = "advanced", label = "Use my own physics", kind = "bool", target = "kconfig:kwinrc#Effect-wobblywindows#AdvancedMode", default = "false" },
+  { id = "stiffness", label = "Stiffness", kind = "float", min = 1, max = 50, step = 1, target = "kconfig:kwinrc#Effect-wobblywindows#Stiffness", default = "15" },
+  { id = "drag", label = "Drag", kind = "float", min = 50, max = 100, step = 1, target = "kconfig:kwinrc#Effect-wobblywindows#Drag", default = "80" },
+]
+
+[[tool]]
+id = "window-transparency"
+name = "See-through windows"
+summary = "Fade inactive windows, dialogs, menus or windows being moved"
+icon = "contrast"
+keywords = ["opacity", "translucent", "alpha"]
+options = [
+  { id = "enabled", label = "Make windows see-through", kind = "bool", target = "kconfig:kwinrc#Plugins#translucencyEnabled", default = "false", unlisted = "KWin effect switch: src/plugins/translucency" },
+  { id = "moving", label = "While moving", kind = "int", min = 10, max = 100, step = 5, unit = "%", target = "kconfig:kwinrc#Effect-translucency#MoveResize", default = "80", unlisted = "KWin effect option: src/plugins/translucency" },
+  { id = "inactive", label = "Inactive windows", kind = "int", min = 10, max = 100, step = 5, unit = "%", target = "kconfig:kwinrc#Effect-translucency#Inactive", default = "100", unlisted = "KWin effect option: src/plugins/translucency" },
+  { id = "dialogs", label = "Dialogs", kind = "int", min = 10, max = 100, step = 5, unit = "%", target = "kconfig:kwinrc#Effect-translucency#Dialogs", default = "100", unlisted = "KWin effect option: src/plugins/translucency" },
+  { id = "menus", label = "Menus", kind = "int", min = 10, max = 100, step = 5, unit = "%", target = "kconfig:kwinrc#Effect-translucency#Menus", default = "100", unlisted = "KWin effect option: src/plugins/translucency" },
+]
+
+[[tool]]
+id = "dim-inactive"
+name = "Dim inactive windows"
+summary = "Darken everything except the window you're using"
+icon = "brightness-low"
+keywords = ["focus mode", "darken", "concentrate"]
+options = [
+  { id = "enabled", label = "Dim other windows", kind = "bool", target = "kconfig:kwinrc#Plugins#diminactiveEnabled", default = "false", unlisted = "KWin effect switch: src/plugins/diminactive" },
+  { id = "strength", label = "How dark", kind = "int", min = 1, max = 100, unit = "%", target = "kconfig:kwinrc#Effect-diminactive#Strength", default = "25" },
+  { id = "panels", label = "Dim panels too", kind = "bool", target = "kconfig:kwinrc#Effect-diminactive#DimPanels", default = "false" },
+  { id = "desktop", label = "Dim the desktop too", kind = "bool", target = "kconfig:kwinrc#Effect-diminactive#DimDesktop", default = "false" },
+  { id = "above", label = "Dim windows kept above others", kind = "bool", target = "kconfig:kwinrc#Effect-diminactive#DimKeepAbove", default = "false" },
+  { id = "group", label = "Keep all windows of the same app bright", kind = "bool", target = "kconfig:kwinrc#Effect-diminactive#DimByGroup", default = "true" },
+]
+
+[[tool]]
+id = "fall-apart"
+name = "Shatter on close"
+summary = "Closed windows break into pieces"
+icon = "edit-delete"
+keywords = ["explode", "fun", "fall apart"]
+options = [
+  { id = "enabled", label = "Shatter closing windows", kind = "bool", target = "kconfig:kwinrc#Plugins#fallapartEnabled", default = "false", unlisted = "KWin effect switch: src/plugins/fallapart" },
+  { id = "size", label = "Piece size", kind = "int", min = 5, max = 200, step = 5, unit = "px", target = "kconfig:kwinrc#Effect-fallapart#BlockSize", default = "40" },
+]
+
+[[tool]]
+id = "sheet"
+name = "Sliding dialogs"
+summary = "Dialogs drop out of their parent window like a sheet of paper"
+icon = "document-preview"
+keywords = ["dialog", "mac", "animation"]
+options = [
+  { id = "enabled", label = "Slide dialogs in", kind = "bool", target = "kconfig:kwinrc#Plugins#sheetEnabled", default = "false", unlisted = "KWin effect switch: src/plugins/sheet" },
+  { id = "time", label = "Length", kind = "int", min = 0, max = 3000, step = 50, unit = "ms", target = "kconfig:kwinrc#Effect-sheet#AnimationTime", default = "0", help = "0 follows the overall animation speed" },
+]
+
+[[tool]]
+id = "shake-cursor"
+name = "Shake to find the cursor"
+summary = "Wiggle the mouse to make the cursor grow"
+icon = "input-mouse"
+keywords = ["lost cursor", "magnify", "find mouse"]
+options = [
+  { id = "enabled", label = "Grow when shaken", kind = "bool", target = "kconfig:kwinrc#Plugins#shakecursorEnabled", default = "true" },
+  { id = "size", label = "Grows by", kind = "float", min = 1, max = 10, step = 0.5, unit = "×", target = "kconfig:kwinrc#Effect-shakecursor#Magnification", default = "3" },
+  { id = "sensitivity", label = "Shaking needed", kind = "float", min = 1, max = 10, step = 0.5, target = "kconfig:kwinrc#Effect-shakecursor#Sensitivity", default = "4", help = "Lower reacts to smaller shakes" },
+]
+
+[[tool]]
+id = "hide-cursor"
+name = "Hide the cursor"
+summary = "Hide the pointer while typing or when it's not moving"
+icon = "view-hidden"
+keywords = ["unclutter", "typing", "idle"]
+options = [
+  { id = "enabled", label = "Hide automatically", kind = "bool", target = "kconfig:kwinrc#Plugins#hidecursorEnabled", default = "false", unlisted = "KWin effect switch: src/plugins/hidecursor" },
+  { id = "idle", label = "After being still for", kind = "int", min = 0, max = 60, unit = "s", target = "kconfig:kwinrc#Effect-hidecursor#InactivityDuration", default = "0", help = "0 means only while typing" },
+  { id = "typing", label = "While typing", kind = "bool", target = "kconfig:kwinrc#Effect-hidecursor#HideOnTyping", default = "true" },
+]
+
+[[tool]]
+id = "track-mouse"
+name = "Cursor locator"
+summary = "Hold keys to show circles around the pointer"
+icon = "crosshairs"
+keywords = ["find mouse", "presentation", "circle"]
+options = [
+  { id = "enabled", label = "Show circles", kind = "bool", target = "kconfig:kwinrc#Plugins#trackmouseEnabled", default = "false", unlisted = "KWin effect switch: src/plugins/trackmouse" },
+  { id = "meta", label = "Hold Meta", kind = "bool", target = "kconfig:kwinrc#Effect-trackmouse#Meta", default = "true" },
+  { id = "ctrl", label = "Hold Ctrl", kind = "bool", target = "kconfig:kwinrc#Effect-trackmouse#Control", default = "true" },
+  { id = "alt", label = "Hold Alt", kind = "bool", target = "kconfig:kwinrc#Effect-trackmouse#Alt", default = "false" },
+  { id = "shift", label = "Hold Shift", kind = "bool", target = "kconfig:kwinrc#Effect-trackmouse#Shift", default = "false" },
+]
+
+[[tool]]
+id = "click-rings"
+name = "Click rings"
+summary = "Show coloured rings when you click, for screencasts and teaching"
+icon = "input-mouse-click-left"
+keywords = ["presentation", "recording", "mouse click"]
+options = [
+  { id = "enabled", label = "Show rings", kind = "bool", target = "kconfig:kwinrc#Plugins#mouseclickEnabled", default = "false", unlisted = "KWin effect switch: src/plugins/mouseclick" },
+  { id = "left", label = "Left click colour", kind = "color", target = "kconfig:kwinrc#Effect-mouseclick#Color1", default = "#ff0000" },
+  { id = "middle", label = "Middle click colour", kind = "color", target = "kconfig:kwinrc#Effect-mouseclick#Color2", default = "#00ff00" },
+  { id = "right", label = "Right click colour", kind = "color", target = "kconfig:kwinrc#Effect-mouseclick#Color3", default = "#0000ff" },
+  { id = "size", label = "Ring size", kind = "int", min = 5, max = 200, step = 5, unit = "px", target = "kconfig:kwinrc#Effect-mouseclick#RingSize", default = "20" },
+  { id = "count", label = "Number of rings", kind = "int", min = 1, max = 10, target = "kconfig:kwinrc#Effect-mouseclick#RingCount", default = "2" },
+  { id = "text", label = "Name the button", kind = "bool", target = "kconfig:kwinrc#Effect-mouseclick#ShowText", default = "true" },
+]
+note = "Press Meta+* to switch the rings on and off"
+
+[[tool]]
+id = "screen-drawing"
+name = "Draw on the screen"
+summary = "Hold keys and move the mouse to scribble over anything"
+icon = "draw-freehand"
+keywords = ["annotate", "mouse mark", "presentation", "pen"]
+options = [
+  { id = "enabled", label = "Allow drawing", kind = "bool", target = "kconfig:kwinrc#Plugins#mousemarkEnabled", default = "false", unlisted = "KWin effect switch: src/plugins/mousemark" },
+  { id = "color", label = "Pen colour", kind = "color", target = "kconfig:kwinrc#Effect-mousemark#Color", default = "#ff0000" },
+  { id = "width", label = "Pen width", kind = "int", min = 1, max = 20, unit = "px", target = "kconfig:kwinrc#Effect-mousemark#LineWidth", default = "3" },
+]
+note = "Hold Meta+Shift and move the mouse to draw. Meta+Shift+F11 clears it"
+
+[[tool]]
+id = "overview"
+name = "Overview"
+summary = "What the all-windows view shows, and which corner opens it"
+icon = "view-grid"
+keywords = ["expose", "mission control", "hot corner", "grid"]
+options = [
+  { id = "corner", label = "Open from", kind = "enum", choices = ["9|No corner", "7|Top left", "1|Top right", "5|Bottom left", "3|Bottom right", "0|Top edge", "4|Bottom edge", "6|Left edge", "2|Right edge"], target = "kconfig:kwinrc#Effect-overview#BorderActivate", default = "7" },
+  { id = "minimized", label = "Leave out minimised windows", kind = "bool", target = "kconfig:kwinrc#Effect-overview#IgnoreMinimized", default = "false" },
+  { id = "filter", label = "Searching filters windows", kind = "bool", target = "kconfig:kwinrc#Effect-overview#FilterWindows", default = "true" },
+  { id = "organized", label = "Arrange windows neatly in the grid", kind = "bool", target = "kconfig:kwinrc#Effect-overview#OrganizedGrid", default = "true" },
+]
+
+[[tool]]
+id = "hot-corners"
+name = "Hot corners"
+summary = "Push the mouse into a corner or edge to do something"
+icon = "preferences-desktop-gestures-screenedges"
+keywords = ["screen edges", "active corner", "show desktop", "lock"]
+options = [
+  { id = "top-left", label = "Top left", kind = "enum", choices = ["None|Nothing", "ShowDesktop|Show the desktop", "LockScreen|Lock the screen", "KRunner|Open KRunner", "ActivityManager|Open Activities", "ApplicationLauncher|Open the launcher"], target = "kconfig:kwinrc#ElectricBorders#TopLeft", default = "None", help = "Overview uses this corner by default. Change that in the Overview tool" },
+  { id = "top-right", label = "Top right", kind = "enum", choices = ["None|Nothing", "ShowDesktop|Show the desktop", "LockScreen|Lock the screen", "KRunner|Open KRunner", "ActivityManager|Open Activities", "ApplicationLauncher|Open the launcher"], target = "kconfig:kwinrc#ElectricBorders#TopRight", default = "None" },
+  { id = "bottom-left", label = "Bottom left", kind = "enum", choices = ["None|Nothing", "ShowDesktop|Show the desktop", "LockScreen|Lock the screen", "KRunner|Open KRunner", "ActivityManager|Open Activities", "ApplicationLauncher|Open the launcher"], target = "kconfig:kwinrc#ElectricBorders#BottomLeft", default = "None" },
+  { id = "bottom-right", label = "Bottom right", kind = "enum", choices = ["None|Nothing", "ShowDesktop|Show the desktop", "LockScreen|Lock the screen", "KRunner|Open KRunner", "ActivityManager|Open Activities", "ApplicationLauncher|Open the launcher"], target = "kconfig:kwinrc#ElectricBorders#BottomRight", default = "None" },
+  { id = "delay", label = "Hold the mouse there for", kind = "int", min = 0, max = 1000, step = 25, unit = "ms", target = "kconfig:kwinrc#Windows#ElectricBorderDelay", default = "75" },
+  { id = "cooldown", label = "Wait before it works again", kind = "int", min = 0, max = 2000, step = 50, unit = "ms", target = "kconfig:kwinrc#Windows#ElectricBorderCooldown", default = "350" },
+  { id = "fullscreen", label = "Keep working over full-screen apps", kind = "bool", target = "kconfig:kwinrc#ScreenEdges#RemainActiveOnFullscreen", default = "false" },
+]
+
+[[tool]]
+id = "edge-barrier"
+name = "Sticky screen edges"
+summary = "Resistance when the mouse crosses between monitors"
+icon = "monitor"
+keywords = ["multi monitor", "barrier", "corner"]
+session = "wayland"
+options = [
+  { id = "strength", label = "Resistance", kind = "int", min = 0, max = 1000, step = 10, unit = "px", target = "kconfig:kwinrc#EdgeBarrier#EdgeBarrier", default = "100", help = "0 lets the mouse cross freely" },
+  { id = "corners", label = "Block crossing at corners", kind = "bool", target = "kconfig:kwinrc#EdgeBarrier#CornerBarrier", default = "true" },
+]
+
+[[tool]]
+id = "zoom"
+name = "Screen zoom"
+summary = "Magnify the screen with Meta and the plus key"
+icon = "zoom-in"
+keywords = ["magnifier", "accessibility", "enlarge"]
+options = [
+  { id = "enabled", label = "Allow zooming", kind = "bool", target = "kconfig:kwinrc#Plugins#zoomEnabled", default = "true" },
+  { id = "step", label = "Each step zooms by", kind = "float", min = 1.05, max = 3, step = 0.05, unit = "×", target = "kconfig:kwinrc#Effect-zoom#ZoomFactor", default = "1.2" },
+  { id = "tracking", label = "Follow the mouse", kind = "enum", choices = ["0|In proportion", "1|Keep it centred", "2|Push at the edges", "3|Don't follow"], target = "kconfig:kwinrc#Effect-zoom#MouseTracking", default = "0" },
+  { id = "caret", label = "Follow the text cursor", kind = "bool", target = "kconfig:kwinrc#Effect-zoom#EnableTextCaretTracking", default = "false" },
+]
+
+[[tool]]
+id = "color-correction"
+name = "Colour vision"
+summary = "Adjust colours for red-green or blue-yellow colour blindness"
+icon = "preferences-desktop-accessibility"
+keywords = ["colour blind", "protanopia", "deuteranopia", "tritanopia", "greyscale", "accessibility"]
+options = [
+  { id = "enabled", label = "Correct colours", kind = "bool", target = "kconfig:kwinrc#Plugins#colorblindnesscorrectionEnabled", default = "false" },
+  { id = "mode", label = "Type", kind = "enum", choices = ["0|Protanopia: red weak", "1|Deuteranopia: green weak", "2|Tritanopia: blue-yellow", "3|Greyscale"], target = "kconfig:kwinrc#Effect-colorblindnesscorrection#Mode", default = "0" },
+  { id = "intensity", label = "Strength", kind = "float", min = 0, max = 1, step = 0.05, target = "kconfig:kwinrc#Effect-colorblindnesscorrection#Intensity", default = "1" },
+]

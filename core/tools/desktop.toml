@@ -1,0 +1,118 @@
+[category]
+name = "Desktop"
+icon = "preferences-desktop-wallpaper"
+summary = "Wallpaper, desktop icons, notifications and night light"
+
+[[tool]]
+id = "wallpaper"
+name = "Wallpaper"
+summary = "Choose a picture and how it fills the screen"
+icon = "preferences-desktop-wallpaper"
+keywords = ["background", "picture", "image", "photo"]
+requires = ["plasma-apply-wallpaperimage"]
+options = [
+  { id = "image", label = "Picture", kind = "path", target = "program:wallpaper-image", help = "Used on every screen" },
+  { id = "fill", label = "Fit", kind = "enum", choices = ["2|Fill the screen", "1|Fit inside", "0|Stretch", "6|Centre", "3|Tile"], target = "wallpaper:org.kde.image#General#FillMode", default = "2" },
+  { id = "blur", label = "Blur the empty space", kind = "bool", target = "wallpaper:org.kde.image#General#Blur", default = "false", help = "When the picture doesn't cover the screen" },
+  { id = "color", label = "Colour behind it", kind = "color", hex = true, target = "wallpaper:org.kde.image#General#Color", default = "#ffffff" },
+]
+
+[[tool]]
+id = "wallpaper-slideshow"
+name = "Wallpaper slideshow"
+summary = "Change the wallpaper on a timer from your own folders"
+icon = "view-presentation"
+keywords = ["rotate", "background", "folder", "random"]
+options = [
+  { id = "type", label = "Wallpaper type", kind = "enum", choices = ["org.kde.image|One picture", "org.kde.slideshow|Slideshow", "org.kde.color|Plain colour"], target = "desktop:@#wallpaperPlugin", default = "org.kde.image" },
+  { id = "folder", label = "Folder", kind = "path", target = "wallpaper:org.kde.slideshow#General#SlidePaths", default = "preferred://wallpaperlocations" },
+  { id = "interval", label = "Change every", kind = "int", min = 1, max = 1440, scale = 60, unit = "min", target = "wallpaper:org.kde.slideshow#General#SlideInterval", default = "15" },
+  { id = "order", label = "Order", kind = "enum", choices = ["0|Random", "1|A to Z", "2|Z to A", "3|Newest first", "4|Oldest first"], target = "wallpaper:org.kde.slideshow#General#SlideshowMode", default = "0" },
+]
+
+[[tool]]
+id = "desktop-icons"
+name = "Desktop icons"
+summary = "Size, order and layout of files on the desktop"
+icon = "folder-desktop"
+keywords = ["folder view", "arrange", "sort", "lock"]
+options = [
+  { id = "size", label = "Icon size", kind = "int", min = 0, max = 6, target = "desktop:General#iconSize", default = "3" },
+  { id = "arrange", label = "Arrange in", kind = "enum", choices = ["0|Rows", "1|Columns"], target = "desktop:General#arrangement", default = "0" },
+  { id = "align", label = "Start from", kind = "enum", choices = ["0|Left", "1|Right"], target = "desktop:General#alignment", default = "0" },
+  { id = "sort", label = "Sort by", kind = "enum", choices = ["-1|By hand", "0|Name", "1|Size", "2|Type", "6|Date"], target = "desktop:General#sortMode", default = "0" },
+  { id = "folders-first", label = "Folders first", kind = "bool", target = "desktop:General#sortDirsFirst", default = "true" },
+  { id = "locked", label = "Lock in place", kind = "bool", target = "desktop:General#locked", default = "false" },
+  { id = "previews", label = "Preview pictures and documents", kind = "bool", target = "desktop:General#previews", default = "true" },
+  { id = "lines", label = "Lines of text", kind = "int", min = 1, max = 10, target = "desktop:General#textLines", default = "2" },
+  { id = "tooltips", label = "Show details on hover", kind = "bool", target = "desktop:General#toolTips", default = "false" },
+]
+
+[[tool]]
+id = "night-light"
+name = "Night light"
+summary = "Warmer colours in the evening to rest your eyes"
+icon = "redshift-status-on"
+keywords = ["night color", "blue light", "redshift", "f.lux", "temperature"]
+options = [
+  { id = "enabled", label = "Use night light", kind = "bool", target = "kconfig:kwinrc#NightColor#Active", default = "false" },
+  { id = "mode", label = "When", kind = "enum", choices = ["DarkLight|From sunset to sunrise", "Constant|All the time"], target = "kconfig:kwinrc#NightColor#Mode", default = "DarkLight" },
+  { id = "night", label = "Night colour temperature", kind = "int", min = 1000, max = 6500, step = 100, unit = "K", target = "kconfig:kwinrc#NightColor#NightTemperature", default = "4500", help = "Lower is warmer" },
+  { id = "day", label = "Day colour temperature", kind = "int", min = 1000, max = 6500, step = 100, unit = "K", target = "kconfig:kwinrc#NightColor#DayTemperature", default = "6500" },
+]
+
+[[tool]]
+id = "sunset-times"
+name = "Sunrise and sunset"
+summary = "Tell Plasma when day and night begin, for night light and automatic themes"
+icon = "weather-clear"
+keywords = ["location", "schedule", "day night"]
+options = [
+  { id = "source", label = "Work it out from", kind = "enum", choices = ["Location|My location", "Times|Times I choose"], target = "kconfig:knighttimerc#General#Source", default = "Location" },
+  { id = "auto", label = "Find my location automatically", kind = "bool", target = "kconfig:knighttimerc#Location#Automatic", default = "true", help = "Uses an online location service" },
+  { id = "lat", label = "Latitude", kind = "float", min = -90, max = 90, step = 0.5, unit = "°", target = "kconfig:knighttimerc#Location#Latitude", default = "0" },
+  { id = "lon", label = "Longitude", kind = "float", min = -180, max = 180, step = 0.5, unit = "°", target = "kconfig:knighttimerc#Location#Longitude", default = "0" },
+  { id = "transition", label = "Change over", kind = "int", min = 1, max = 120, scale = 60, unit = "min", target = "kconfig:knighttimerc#Times#TransitionDuration", default = "30" },
+]
+
+[[tool]]
+id = "notifications"
+name = "Notifications"
+summary = "Where pop-ups appear and how long they stay"
+icon = "preferences-desktop-notification"
+keywords = ["popup", "alerts", "messages", "badge"]
+options = [
+  { id = "position", label = "Position", kind = "enum", choices = ["CloseToWidget|Near the tray", "TopLeft|Top left", "TopCenter|Top centre", "TopRight|Top right", "BottomLeft|Bottom left", "BottomCenter|Bottom centre", "BottomRight|Bottom right"], target = "kconfig:plasmanotifyrc#Notifications#PopupPosition", default = "CloseToWidget" },
+  { id = "timeout", label = "Stay for", kind = "int", min = 1, max = 120, scale = 1000, unit = "s", target = "kconfig:plasmanotifyrc#Notifications#PopupTimeout", default = "5" },
+  { id = "low", label = "Show unimportant ones", kind = "bool", target = "kconfig:plasmanotifyrc#Notifications#LowPriorityPopups", default = "true" },
+  { id = "low-history", label = "Keep unimportant ones in the history", kind = "bool", target = "kconfig:plasmanotifyrc#Notifications#LowPriorityHistory", default = "false" },
+  { id = "badges", label = "Show counts in the task bar", kind = "bool", target = "kconfig:plasmanotifyrc#Badges#InTaskManager", default = "true" },
+  { id = "jobs", label = "Show file copy progress", kind = "bool", target = "kconfig:plasmanotifyrc#Jobs#InNotifications", default = "true" },
+  { id = "jobs-stay", label = "Keep progress visible until done", kind = "bool", target = "kconfig:plasmanotifyrc#Jobs#PermanentPopups", default = "true" },
+]
+
+[[tool]]
+id = "do-not-disturb"
+name = "Do not disturb"
+summary = "Silence notifications during games, films and screen sharing"
+icon = "notifications-disabled"
+keywords = ["quiet", "focus", "presentation", "fullscreen", "mute"]
+options = [
+  { id = "fullscreen", label = "While an app is full screen", kind = "bool", target = "kconfig:plasmanotifyrc#DoNotDisturb#WhenFullscreen", default = "true" },
+  { id = "sharing", label = "While sharing my screen", kind = "bool", target = "kconfig:plasmanotifyrc#DoNotDisturb#WhenScreenSharing", default = "true" },
+  { id = "mirrored", label = "While screens are mirrored", kind = "bool", target = "kconfig:plasmanotifyrc#DoNotDisturb#WhenScreensMirrored", default = "true" },
+  { id = "critical", label = "Still show urgent ones", kind = "bool", target = "kconfig:plasmanotifyrc#Notifications#CriticalInDndMode", default = "true" },
+  { id = "sounds", label = "Mute notification sounds all the time", kind = "bool", target = "kconfig:plasmanotifyrc#DoNotDisturb#NotificationSoundsMuted", default = "false" },
+]
+
+[[tool]]
+id = "krunner"
+name = "KRunner search bar"
+summary = "Position and memory of the Alt+Space search bar"
+icon = "krunner"
+keywords = ["spotlight", "search", "run command", "launcher"]
+options = [
+  { id = "center", label = "Show it in the middle of the screen", kind = "bool", target = "kconfig:krunnerrc#General#FreeFloating", default = "false" },
+  { id = "history", label = "Past searches", kind = "enum", choices = ["Disabled|Don't remember", "ImmediateCompletion|Fill in as I type", "CompletionSuggestion|Suggest as I type"], target = "kconfig:krunnerrc#General#historyBehavior", default = "CompletionSuggestion" },
+  { id = "retain", label = "Keep the last search when reopening", kind = "bool", target = "kconfig:krunnerrc#General#RetainPriorSearch", default = "true" },
+]

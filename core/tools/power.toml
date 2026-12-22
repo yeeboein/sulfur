@@ -1,0 +1,94 @@
+[category]
+name = "Power"
+icon = "preferences-system-power-management"
+summary = "Sleep, screen, battery and power buttons"
+
+[[tool]]
+id = "screen-power"
+name = "Screen dimming and turning off"
+summary = "Dim and switch off the screen when you're away"
+icon = "video-display-brightness"
+keywords = ["idle", "timeout", "backlight", "screen off"]
+scope = "power"
+options = [
+  { id = "dim", label = "Dim when idle", kind = "bool", target = "kconfig:powerdevilrc#{scope}/Display#DimDisplayWhenIdle", default = "true" },
+  { id = "dim-time", label = "Dim after", kind = "int", min = 1, max = 120, scale = 60, unit = "min", target = "kconfig:powerdevilrc#{scope}/Display#DimDisplayIdleTimeoutSec", default = "5" },
+  { id = "off", label = "Turn off when idle", kind = "bool", target = "kconfig:powerdevilrc#{scope}/Display#TurnOffDisplayWhenIdle", default = "true" },
+  { id = "off-time", label = "Turn off after", kind = "int", min = 1, max = 240, scale = 60, unit = "min", target = "kconfig:powerdevilrc#{scope}/Display#TurnOffDisplayIdleTimeoutSec", default = "10" },
+  { id = "off-locked", label = "When locked, turn off after", kind = "int", min = 5, max = 3600, step = 5, unit = "s", target = "kconfig:powerdevilrc#{scope}/Display#TurnOffDisplayIdleTimeoutWhenLockedSec", default = "60" },
+  { id = "lock", label = "Lock before turning off", kind = "bool", target = "kconfig:powerdevilrc#{scope}/Display#LockBeforeTurnOffDisplay", default = "false" },
+]
+
+[[tool]]
+id = "sleep"
+name = "Automatic sleep"
+summary = "Sleep, hibernate or shut down after a while"
+icon = "system-suspend"
+keywords = ["suspend", "hibernate", "idle", "standby"]
+scope = "power"
+options = [
+  { id = "action", label = "When idle", kind = "enum", choices = ["0|Do nothing", "1|Sleep", "2|Hibernate", "8|Shut down"], target = "kconfig:powerdevilrc#{scope}/SuspendAndShutdown#AutoSuspendAction", default = "1" },
+  { id = "time", label = "After", kind = "int", min = 1, max = 720, scale = 60, unit = "min", target = "kconfig:powerdevilrc#{scope}/SuspendAndShutdown#AutoSuspendIdleTimeoutSec", default = "15" },
+  { id = "mode", label = "Kind of sleep", kind = "enum", choices = ["1|Normal", "2|Also save to disk", "3|Hibernate after a while"], target = "kconfig:powerdevilrc#{scope}/SuspendAndShutdown#SleepMode", default = "1" },
+]
+
+[[tool]]
+id = "power-buttons"
+name = "Power button and lid"
+summary = "What the power button and closing the laptop do"
+icon = "system-shutdown"
+keywords = ["lid", "close laptop", "shutdown", "button"]
+scope = "power"
+options = [
+  { id = "button", label = "Power button", kind = "enum", choices = ["16|Show the log-out screen", "1|Sleep", "2|Hibernate", "8|Shut down", "32|Lock the screen", "64|Turn off the screen", "0|Do nothing"], target = "kconfig:powerdevilrc#{scope}/SuspendAndShutdown#PowerButtonAction", default = "16" },
+  { id = "lid", label = "Closing the lid", kind = "enum", choices = ["1|Sleep", "2|Hibernate", "8|Shut down", "32|Lock the screen", "64|Turn off the screen", "0|Do nothing"], target = "kconfig:powerdevilrc#{scope}/SuspendAndShutdown#LidAction", default = "1" },
+  { id = "external", label = "Ignore the lid when a monitor is connected", kind = "bool", target = "kconfig:powerdevilrc#{scope}/SuspendAndShutdown#InhibitLidActionWhenExternalMonitorPresent", default = "true" },
+]
+
+[[tool]]
+id = "auto-power-profile"
+name = "Automatic power mode"
+summary = "Pick performance or battery saving for each power state"
+icon = "speedometer"
+keywords = ["performance", "balanced", "power saver", "cpu"]
+scope = "power"
+requires = ["powerprofilesctl"]
+options = [
+  { id = "profile", label = "Switch to", kind = "enum", choices = ["power-saver|Power saver", "balanced|Balanced", "performance|Performance"], target = "kconfig:powerdevilrc#{scope}/Performance#PowerProfile", default = "balanced" },
+]
+
+[[tool]]
+id = "power-profile"
+name = "Power mode now"
+summary = "Switch between battery saving and full performance"
+icon = "speedometer"
+keywords = ["performance", "balanced", "power saver", "boost"]
+requires = ["powerprofilesctl"]
+options = [
+  { id = "profile", label = "Mode", kind = "enum", choices = ["power-saver|Power saver", "balanced|Balanced", "performance|Performance"], target = "program:power-profile", default = "balanced" },
+]
+
+[[tool]]
+id = "battery-levels"
+name = "Low battery"
+summary = "When to warn you, and what happens when it's nearly empty"
+icon = "battery-caution"
+keywords = ["warning", "critical", "percent"]
+options = [
+  { id = "low", label = "Low at", kind = "int", min = 1, max = 100, unit = "%", target = "kconfig:powerdevilrc#BatteryManagement#BatteryLowLevel", default = "10" },
+  { id = "critical", label = "Critical at", kind = "int", min = 1, max = 100, unit = "%", target = "kconfig:powerdevilrc#BatteryManagement#BatteryCriticalLevel", default = "5" },
+  { id = "action", label = "At critical level", kind = "enum", choices = ["0|Do nothing", "1|Sleep", "2|Hibernate", "8|Shut down"], target = "kconfig:powerdevilrc#BatteryManagement#BatteryCriticalAction", default = "1" },
+  { id = "devices", label = "Mouse and headset low at", kind = "int", min = 1, max = 100, unit = "%", target = "kconfig:powerdevilrc#BatteryManagement#PeripheralBatteryLowLevel", default = "10" },
+  { id = "pause", label = "Pause music when sleeping", kind = "bool", target = "kconfig:powerdevilrc#General#pausePlayersOnSuspend", default = "true" },
+]
+
+[[tool]]
+id = "charge-limit"
+name = "Battery charge limit"
+summary = "Stop charging early to make a laptop battery last more years"
+icon = "battery-080-charging"
+keywords = ["battery health", "80%", "threshold", "longevity"]
+requires = ["/sys/class/power_supply/BAT0/charge_control_end_threshold|/sys/class/power_supply/BAT1/charge_control_end_threshold"]
+options = [
+  { id = "limit", label = "Stop charging at", kind = "int", min = 50, max = 100, step = 5, unit = "%", target = "program:charge-limit", default = "100" },
+]

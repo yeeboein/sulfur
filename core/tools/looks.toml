@@ -1,0 +1,173 @@
+[category]
+name = "Looks"
+icon = "preferences-desktop-theme-global"
+summary = "Themes, colours, icons, cursors and fonts"
+
+[[tool]]
+id = "global-theme"
+name = "Global theme"
+summary = "Switch the whole look in one go: colours, icons, cursor and window style"
+icon = "preferences-desktop-theme-global"
+keywords = ["look and feel", "appearance", "skin", "dark mode", "light mode"]
+requires = ["plasma-apply-lookandfeel"]
+options = [
+  { id = "theme", label = "Theme", kind = "dynamic", source = "global-themes", pattern = "name", target = "program:global-theme", default = "org.kde.breeze.desktop", help = "Replaces your colours, icons, cursor and Plasma style. Undo puts them all back" },
+]
+
+[[tool]]
+id = "auto-dark-mode"
+name = "Automatic dark mode"
+summary = "Follow the sun: a light theme by day and a dark one by night"
+icon = "weather-clear-night"
+keywords = ["day", "night", "schedule", "sunset"]
+options = [
+  { id = "enabled", label = "Switch themes automatically", kind = "bool", target = "kconfig:kdeglobals#KDE#AutomaticLookAndFeel", default = "false" },
+  { id = "light", label = "Daytime theme", kind = "dynamic", source = "global-themes", pattern = "name", target = "kconfig:kdeglobals#KDE#DefaultLightLookAndFeel", default = "org.kde.breeze.desktop" },
+  { id = "dark", label = "Night-time theme", kind = "dynamic", source = "global-themes", pattern = "name", target = "kconfig:kdeglobals#KDE#DefaultDarkLookAndFeel", default = "org.kde.breezedark.desktop" },
+  { id = "when-idle", label = "Wait until I'm away from the computer", kind = "bool", target = "kconfig:kdeglobals#KDE#AutomaticLookAndFeelOnIdle", default = "true" },
+  { id = "idle-time", label = "Time away before switching", kind = "int", min = 1, max = 120, unit = "s", target = "kconfig:kdeglobals#KDE#AutomaticLookAndFeelIdleInterval", default = "5" },
+]
+
+[[tool]]
+id = "color-scheme"
+name = "Colour scheme"
+summary = "Colours for windows, buttons, text and selections"
+icon = "preferences-desktop-color"
+keywords = ["color", "palette", "dark", "light"]
+requires = ["plasma-apply-colorscheme"]
+preview = "colors"
+options = [
+  { id = "scheme", label = "Scheme", kind = "dynamic", source = "color-schemes", pattern = "name", target = "program:color-scheme", default = "BreezeLight" },
+]
+
+[[tool]]
+id = "accent-color"
+name = "Accent colour"
+summary = "The highlight colour for buttons, selections and sliders"
+icon = "color-picker"
+keywords = ["color", "highlight", "tint", "wallpaper colour"]
+requires = ["plasma-apply-colorscheme"]
+options = [
+  { id = "color", label = "Colour", kind = "color", hex = true, target = "program:accent-color", default = "#3daee9" },
+  { id = "from-wallpaper", label = "Pick it from my wallpaper", kind = "bool", target = "kconfig:kdeglobals#General#accentColorFromWallpaper", default = "false" },
+]
+
+[[tool]]
+id = "plasma-style"
+name = "Plasma style"
+summary = "How panels, widgets and the launcher are drawn"
+icon = "preferences-desktop-theme"
+keywords = ["desktop theme", "panel theme", "svg"]
+requires = ["plasma-apply-desktoptheme"]
+options = [
+  { id = "style", label = "Style", kind = "dynamic", source = "plasma-styles", pattern = "name", target = "program:plasma-style", default = "default" },
+]
+
+[[tool]]
+id = "app-style"
+name = "App controls"
+summary = "Animation, scrollbars and menus inside apps that use the Breeze style"
+icon = "preferences-desktop-theme-applications"
+keywords = ["breeze", "widget style", "transparency", "scrollbar", "drag windows"]
+options = [
+  { id = "menu-opacity", label = "Menu opacity", kind = "int", min = 10, max = 100, step = 5, unit = "%", target = "kconfig:breezerc#Style#MenuOpacity", default = "100" },
+  { id = "animations", label = "Animate controls", kind = "bool", target = "kconfig:breezerc#Style#AnimationsEnabled", default = "true" },
+  { id = "tab-center", label = "Centre tabs", kind = "bool", target = "kconfig:breezerc#Style#TabBarDrawCenteredTabs", default = "false" },
+  { id = "scroll-up", label = "Scrollbar buttons at the top", kind = "enum", choices = ["0|None", "1|One", "2|Two"], target = "kconfig:breezerc#Style#ScrollBarSubLineButtons", default = "0" },
+  { id = "scroll-down", label = "Scrollbar buttons at the bottom", kind = "enum", choices = ["0|None", "1|One", "2|Two"], target = "kconfig:breezerc#Style#ScrollBarAddLineButtons", default = "0" },
+  { id = "drag", label = "Drag windows by", kind = "enum", choices = ["WD_NONE|Title bar only", "WD_MINIMAL|Title bar, menu bar and toolbars", "WD_FULL|Any empty area"], target = "kconfig:breezerc#Style#WindowDragMode", default = "WD_MINIMAL" },
+  { id = "mnemonics", label = "Underline keyboard letters in menus", kind = "enum", choices = ["MN_NEVER|Never", "MN_AUTO|While holding Alt", "MN_ALWAYS|Always"], target = "kconfig:breezerc#Style#MnemonicsMode", default = "MN_AUTO" },
+  { id = "tree-lines", label = "Draw lines in tree lists", kind = "bool", target = "kconfig:breezerc#Style#ViewDrawTreeBranchLines", default = "true" },
+]
+note = "Apps that are already open may need restarting"
+
+[[tool]]
+id = "toolbars-and-icons"
+name = "Toolbar and menu icons"
+summary = "Show icons, text or both in toolbars, buttons and menus"
+icon = "configure-toolbars"
+keywords = ["button", "label", "menu icons"]
+options = [
+  { id = "toolbar", label = "Main toolbar", kind = "enum", choices = ["NoText|Icons only", "TextOnly|Text only", "TextBesideIcon|Text beside icons", "TextUnderIcon|Text under icons"], target = "kconfig:kdeglobals#Toolbar style#ToolButtonStyle", default = "TextBesideIcon" },
+  { id = "toolbar-other", label = "Other toolbars", kind = "enum", choices = ["NoText|Icons only", "TextOnly|Text only", "TextBesideIcon|Text beside icons", "TextUnderIcon|Text under icons"], target = "kconfig:kdeglobals#Toolbar style#ToolButtonStyleOtherToolbars", default = "TextBesideIcon" },
+  { id = "buttons", label = "Icons on buttons", kind = "bool", target = "kconfig:kdeglobals#KDE#ShowIconsOnPushButtons", default = "true" },
+  { id = "menus", label = "Icons in menus", kind = "bool", target = "kconfig:kdeglobals#KDE#ShowIconsInMenuItems", default = "true" },
+]
+
+[[tool]]
+id = "icon-theme"
+name = "Icon theme"
+summary = "Icons for apps, folders and buttons"
+icon = "preferences-desktop-icons"
+keywords = ["icons", "folders"]
+options = [
+  { id = "theme", label = "Theme", kind = "dynamic", source = "icons", pattern = "name", target = "kconfig:kdeglobals#Icons#Theme", default = "breeze" },
+]
+
+[[tool]]
+id = "cursor-theme"
+name = "Mouse cursor"
+summary = "The pointer's design and size"
+icon = "preferences-desktop-cursors"
+keywords = ["pointer", "mouse", "arrow"]
+requires = ["plasma-apply-cursortheme"]
+options = [
+  { id = "theme", label = "Theme", kind = "dynamic", source = "cursors", pattern = "name", target = "program:cursor-theme", default = "breeze_cursors" },
+  { id = "size", label = "Size", kind = "int", min = 12, max = 128, step = 4, unit = "px", target = "program:cursor-size", default = "24" },
+]
+note = "Apps that are already open may keep the old cursor until they're restarted"
+
+[[tool]]
+id = "launch-feedback"
+name = "App launch feedback"
+summary = "The bouncing icon beside the cursor while an app starts"
+icon = "preferences-desktop-launch-feedback"
+keywords = ["busy cursor", "bouncing", "spinner", "loading"]
+options = [
+  { id = "cursor", label = "Show beside the cursor", kind = "bool", target = "kconfig:klaunchrc#FeedbackStyle#BusyCursor", default = "true" },
+  { id = "bounce", label = "Bounce the icon", kind = "bool", target = "kconfig:klaunchrc#BusyCursorSettings#Bouncing", default = "true" },
+  { id = "timeout", label = "Stop after", kind = "int", min = 1, max = 60, unit = "s", target = "kconfig:klaunchrc#BusyCursorSettings#Timeout", default = "5" },
+  { id = "taskbar", label = "Also show in the task bar", kind = "bool", target = "kconfig:klaunchrc#FeedbackStyle#TaskbarButton", default = "true" },
+]
+
+[[tool]]
+id = "fonts"
+name = "System fonts"
+summary = "Typeface and size for each part of the desktop"
+icon = "preferences-desktop-font"
+keywords = ["typeface", "text size", "monospace"]
+preview = "fonts"
+options = [
+  { id = "general", label = "General", kind = "font", source = "fonts", target = "kconfig:kdeglobals#General#font", default = "Noto Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" },
+  { id = "fixed", label = "Fixed width", kind = "font", source = "mono-fonts", target = "kconfig:kdeglobals#General#fixed", default = "Hack,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" },
+  { id = "small", label = "Small text", kind = "font", source = "fonts", target = "kconfig:kdeglobals#General#smallestReadableFont", default = "Noto Sans,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" },
+  { id = "toolbar", label = "Toolbars", kind = "font", source = "fonts", target = "kconfig:kdeglobals#General#toolBarFont", default = "Noto Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" },
+  { id = "menu", label = "Menus", kind = "font", source = "fonts", target = "kconfig:kdeglobals#General#menuFont", default = "Noto Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" },
+  { id = "title", label = "Window titles", kind = "font", source = "fonts", target = "kconfig:kdeglobals#WM#activeFont", default = "Noto Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" },
+]
+
+[[tool]]
+id = "font-rendering"
+name = "Font smoothing"
+summary = "How sharp or soft text looks on your screen"
+icon = "preferences-desktop-font"
+keywords = ["antialiasing", "hinting", "subpixel", "cleartype", "blurry text"]
+requires = ["fc-match"]
+options = [
+  { id = "antialias", label = "Smooth edges", kind = "bool", target = "fontconfig:antialias", default = "true" },
+  { id = "hinting", label = "Hinting", kind = "enum", choices = ["hintnone|None: true to the font's shape", "hintslight|Slight: a good balance", "hintmedium|Medium", "hintfull|Full: sharpest"], target = "fontconfig:hintstyle", default = "hintslight" },
+  { id = "subpixel", label = "Subpixel order", kind = "enum", choices = ["none|Off", "rgb|RGB: most monitors", "bgr|BGR", "vrgb|Vertical RGB", "vbgr|Vertical BGR"], target = "fontconfig:rgba", default = "none" },
+  { id = "lcd", label = "Subpixel colour filter", kind = "enum", choices = ["lcdnone|None", "lcddefault|Default", "lcdlight|Light", "lcdlegacy|Legacy"], target = "fontconfig:lcdfilter", default = "lcddefault" },
+]
+note = "Restart apps to see the change"
+
+[[tool]]
+id = "sounds"
+name = "System sounds"
+summary = "Sounds for alerts, logging in and volume changes"
+icon = "preferences-desktop-sound"
+keywords = ["audio", "alert", "beep", "mute"]
+options = [
+  { id = "enabled", label = "Play sounds", kind = "bool", target = "kconfig:kdeglobals#Sounds#Enable", default = "true" },
+  { id = "theme", label = "Sound theme", kind = "dynamic", source = "sound-themes", pattern = "name", target = "kconfig:kdeglobals#Sounds#Theme", default = "ocean" },
+]

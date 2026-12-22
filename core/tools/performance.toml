@@ -1,0 +1,126 @@
+[category]
+name = "Performance"
+icon = "speedometer"
+summary = "Memory, start-up, services and clean-up"
+
+[[tool]]
+id = "file-indexing"
+name = "File search indexing"
+summary = "Find files instantly, or save memory and battery by turning it off"
+icon = "search"
+keywords = ["baloo", "cpu", "ram", "search", "index"]
+requires = ["balooctl6"]
+after = ["baloo"]
+options = [
+  { id = "enabled", label = "Index my files", kind = "bool", target = "kconfig:baloofilerc#Basic Settings#Indexing-Enabled", default = "true", unlisted = "Baloo's own config" },
+  { id = "names", label = "Only index names, not what's inside", kind = "bool", target = "kconfig:baloofilerc#General#only basic indexing", default = "false", unlisted = "Baloo's own config" },
+  { id = "hidden", label = "Include hidden files", kind = "bool", target = "kconfig:baloofilerc#General#index hidden folders", default = "false", unlisted = "Baloo's own config" },
+]
+
+[[tool]]
+id = "memory"
+name = "Memory and swap"
+summary = "How eagerly Linux uses swap and keeps files cached"
+icon = "memory"
+keywords = ["ram", "swappiness", "cache", "vm"]
+risk = "caution"
+warning = "Values that don't suit your computer can make it slower when memory runs low."
+note = "After undoing, restart for the kernel's own values to return"
+options = [
+  { id = "swappiness", label = "Swap eagerness", kind = "int", min = 0, max = 200, step = 5, target = "sys:sysctl:/etc/sysctl.d/99-sulfur.conf#vm.swappiness", default = "60", help = "Lower keeps apps in memory longer. 100 or more suits compressed swap" },
+  { id = "cache", label = "Cache clearing", kind = "int", min = 1, max = 500, step = 10, target = "sys:sysctl:/etc/sysctl.d/99-sulfur.conf#vm.vfs_cache_pressure", default = "100", help = "Lower keeps folder listings cached longer" },
+  { id = "dirty", label = "Unsaved data before writing to disk", kind = "int", min = 1, max = 60, unit = "%", target = "sys:sysctl:/etc/sysctl.d/99-sulfur.conf#vm.dirty_ratio", default = "20" },
+]
+
+[[tool]]
+id = "zram"
+name = "Compressed swap"
+summary = "Fit more into memory by compressing what isn't being used"
+icon = "memory"
+keywords = ["zram", "ram", "low memory", "swap"]
+requires = ["/usr/lib/systemd/system-generators/zram-generator"]
+risk = "caution"
+warning = "Replaces your distro's compressed swap settings until you undo it."
+note = "Applies after a restart"
+options = [
+  { id = "size", label = "Size", kind = "enum", choices = ["ram / 4|A quarter of memory", "ram / 2|Half of memory", "ram|Same as memory", "min(ram, 8192)|Same as memory, up to 8 GB"], target = "sys:ini:/etc/systemd/zram-generator.conf.d/90-sulfur.conf#zram0#zram-size", default = "ram / 2" },
+  { id = "method", label = "Compression", kind = "enum", choices = ["zstd|zstd: smallest", "lz4|lz4: fastest", "lzo-rle|lzo-rle: the kernel's default"], target = "sys:ini:/etc/systemd/zram-generator.conf.d/90-sulfur.conf#zram0#compression-algorithm", default = "lzo-rle" },
+]
+
+[[tool]]
+id = "shutdown-time"
+name = "Faster shutdown"
+summary = "Don't wait so long for stuck services when shutting down"
+icon = "system-shutdown"
+keywords = ["stop job", "90 seconds", "slow shutdown", "systemd"]
+risk = "caution"
+warning = "Services that need longer to save their work will be cut off."
+options = [
+  { id = "stop", label = "Wait for services to stop", kind = "int", min = 5, max = 300, step = 5, unit = "s", target = "sys:ini:/etc/systemd/system.conf.d/90-sulfur.conf#Manager#DefaultTimeoutStopSec", default = "90" },
+  { id = "start", label = "Wait for services to start", kind = "int", min = 10, max = 300, step = 5, unit = "s", target = "sys:ini:/etc/systemd/system.conf.d/90-sulfur.conf#Manager#DefaultTimeoutStartSec", default = "90" },
+]
+note = "Applies after a restart"
+
+[[tool]]
+id = "services"
+name = "Background services"
+summary = "Turn off services for hardware you don't use"
+icon = "preferences-system-services"
+keywords = ["startup", "bluetooth", "printer", "systemd", "boot time"]
+risk = "caution"
+warning = "Things that rely on a service stop working while it's off. For example, no Bluetooth means no wireless headphones or mice."
+options = [
+  { id = "bluetooth", label = "Bluetooth", kind = "bool", target = "unit:bluetooth.service", default = "true" },
+  { id = "printing", label = "Printing", kind = "bool", target = "unit:cups.service", default = "true" },
+  { id = "modem", label = "Mobile broadband modems", kind = "bool", target = "unit:ModemManager.service", default = "true" },
+  { id = "discovery", label = "Finding devices on the network", kind = "bool", target = "unit:avahi-daemon.service", default = "true" },
+]
+
+[[tool]]
+id = "ssd-trim"
+name = "SSD maintenance"
+summary = "Weekly trimming keeps SSDs fast"
+icon = "drive-harddisk-solidstate"
+keywords = ["trim", "fstrim", "nvme", "disk"]
+options = [
+  { id = "weekly", label = "Trim every week", kind = "bool", target = "unit:fstrim.timer", default = "true" },
+  { id = "now", label = "Trim now", kind = "action", target = "action:trim-now" },
+]
+
+[[tool]]
+id = "watch-limits"
+name = "Limits for games and code editors"
+summary = "Raise limits that some games and editors run into"
+icon = "applications-games"
+keywords = ["inotify", "max_map_count", "steam", "proton", "vscode", "watchers"]
+note = "After undoing, restart for the kernel's own values to return"
+options = [
+  { id = "watches", label = "Files an app can watch", kind = "int", min = 8192, max = 2097152, step = 8192, target = "sys:sysctl:/etc/sysctl.d/99-sulfur.conf#fs.inotify.max_user_watches", default = "65536", help = "524288 fixes \"unable to watch for file changes\"" },
+  { id = "maps", label = "Memory areas per app", kind = "int", min = 65530, max = 2147483642, step = 65536, target = "sys:sysctl:/etc/sysctl.d/99-sulfur.conf#vm.max_map_count", default = "65530", help = "1048576 suits games that crash through Proton" },
+]
+
+[[tool]]
+id = "network-speed"
+name = "Network speed"
+summary = "Use a newer congestion control that copes better with busy connections"
+icon = "network-wired"
+keywords = ["bbr", "tcp", "latency", "bufferbloat"]
+risk = "caution"
+warning = "Changes how all your internet traffic is paced. Undo it if connections get worse."
+note = "After undoing, restart for the kernel's own values to return"
+options = [
+  { id = "control", label = "Method", kind = "enum", choices = ["cubic|CUBIC: the default", "bbr|BBR: better on lossy or busy links"], target = "sys:sysctl:/etc/sysctl.d/99-sulfur.conf#net.ipv4.tcp_congestion_control", default = "cubic" },
+  { id = "queue", label = "Queueing", kind = "enum", choices = ["fq_codel|fq_codel: the default", "fq|fq: pairs well with BBR", "cake|cake: best for slow links"], target = "sys:sysctl:/etc/sysctl.d/99-sulfur.conf#net.core.default_qdisc", default = "fq_codel" },
+]
+
+[[tool]]
+id = "clean-up"
+name = "Clean up"
+summary = "Clear caches that rebuild themselves"
+icon = "edit-clear-all"
+keywords = ["disk space", "cache", "thumbnails", "logs", "free up"]
+options = [
+  { id = "thumbnails", label = "Clear file thumbnails", kind = "action", target = "action:clear-thumbnails", help = "They're made again when you next open each folder" },
+  { id = "plasma", label = "Clear Plasma's theme cache", kind = "action", target = "action:clear-plasma-cache", help = "Fixes themes that look half-applied" },
+  { id = "journal", label = "Delete system logs older than two weeks", kind = "action", target = "action:vacuum-journal" },
+]

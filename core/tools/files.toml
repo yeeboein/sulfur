@@ -1,0 +1,133 @@
+[category]
+name = "Files and apps"
+icon = "system-file-manager"
+summary = "Dolphin, default apps and removable drives"
+
+[[tool]]
+id = "default-apps"
+name = "Default apps"
+summary = "Which apps open links, email, folders and text files"
+icon = "preferences-desktop-default-applications"
+keywords = ["browser", "email", "file manager", "open with", "terminal"]
+options = [
+  { id = "browser", label = "Web browser", kind = "dynamic", source = "browsers", pattern = "name", target = "program:default-browser" },
+  { id = "mail", label = "Email", kind = "dynamic", source = "mail", pattern = "name", target = "kconfig:mimeapps.list#Default Applications#x-scheme-handler/mailto", unlisted = "freedesktop.org MIME apps standard" },
+  { id = "files", label = "File manager", kind = "dynamic", source = "file-managers", pattern = "name", target = "kconfig:mimeapps.list#Default Applications#inode/directory", unlisted = "freedesktop.org MIME apps standard" },
+  { id = "text", label = "Text editor", kind = "dynamic", source = "text-editors", pattern = "name", target = "kconfig:mimeapps.list#Default Applications#text/plain", unlisted = "freedesktop.org MIME apps standard" },
+  { id = "terminal", label = "Terminal", kind = "dynamic", source = "terminals", pattern = "name", target = "kconfig:kdeglobals#General#TerminalService", default = "org.kde.konsole.desktop" },
+]
+
+[[tool]]
+id = "dolphin-icons"
+name = "Dolphin icon view"
+summary = "Icon and preview size, and how names wrap"
+icon = "view-list-icons"
+keywords = ["file manager", "thumbnail", "preview size"]
+requires = ["dolphin"]
+note = "Restart Dolphin to see the change"
+options = [
+  { id = "icon", label = "Icon size", kind = "enum", choices = ["16|Tiny", "22|Small", "32|Medium", "48|Large", "64|Larger", "96|Huge", "128|Enormous"], target = "kconfig:dolphinrc#IconsMode#IconSize", default = "32" },
+  { id = "preview", label = "Preview size", kind = "enum", choices = ["48|Small", "64|Medium", "96|Large", "128|Larger", "192|Huge", "256|Enormous"], target = "kconfig:dolphinrc#IconsMode#PreviewSize", default = "64" },
+  { id = "width", label = "Name width", kind = "enum", choices = ["0|Small", "1|Medium", "2|Large", "3|Very large"], target = "kconfig:dolphinrc#IconsMode#TextWidthIndex", default = "1" },
+  { id = "lines", label = "Most lines per name", kind = "int", min = 1, max = 10, target = "kconfig:dolphinrc#IconsMode#MaximumTextLines", default = "3" },
+]
+
+[[tool]]
+id = "dolphin-details"
+name = "Dolphin details"
+summary = "Dates, folder sizes, permissions and sorting in lists"
+icon = "view-list-details"
+keywords = ["file manager", "list view", "natural sort", "folder size"]
+requires = ["dolphin"]
+note = "Restart Dolphin to see the change"
+options = [
+  { id = "sort", label = "Sort names", kind = "enum", choices = ["NaturalSorting|Naturally: 2 before 10", "CaseInsensitiveSorting|Alphabetically", "CaseSensitiveSorting|Alphabetically, capitals first"], target = "kconfig:dolphinrc#General#SortingChoice", default = "NaturalSorting" },
+  { id = "folder-size", label = "Folder size shows", kind = "enum", choices = ["ContentCount|Number of items", "ContentSize|Size on disk", "None|Nothing"], target = "kconfig:dolphinrc#ContentDisplay#DirectorySizeMode", default = "ContentCount" },
+  { id = "dates", label = "Relative dates such as \"Yesterday\"", kind = "bool", target = "kconfig:dolphinrc#ContentDisplay#UseShortRelativeDates", default = "true" },
+  { id = "perms", label = "Permissions as", kind = "enum", choices = ["SymbolicFormat|rwxr-xr-x", "NumericFormat|755", "CombinedFormat|Both"], target = "kconfig:dolphinrc#ContentDisplay#UsePermissionsFormat", default = "SymbolicFormat" },
+  { id = "expand", label = "Expandable folders in the list", kind = "bool", target = "kconfig:dolphinrc#DetailsMode#ExpandableFolders", default = "true" },
+  { id = "row", label = "Select by clicking anywhere on a row", kind = "bool", target = "kconfig:dolphinrc#DetailsMode#HighlightEntireRow", default = "true" },
+]
+
+[[tool]]
+id = "dolphin-window"
+name = "Dolphin window"
+summary = "Address bar, split view, tabs and status bar"
+icon = "system-file-manager"
+keywords = ["file manager", "path", "location bar", "two panes", "startup"]
+requires = ["dolphin"]
+note = "Restart Dolphin to see the change"
+options = [
+  { id = "tabs", label = "Reopen last time's folders", kind = "bool", target = "kconfig:dolphinrc#General#RememberOpenedTabs", default = "true" },
+  { id = "split", label = "Start with two panes", kind = "bool", target = "kconfig:dolphinrc#General#SplitView", default = "false" },
+  { id = "edit", label = "Type in the address bar", kind = "bool", target = "kconfig:dolphinrc#General#EditableUrl", default = "false" },
+  { id = "full-path", label = "Show the full path in the address bar", kind = "bool", target = "kconfig:dolphinrc#General#ShowFullPath", default = "false" },
+  { id = "title-path", label = "Show the full path in the title", kind = "bool", target = "kconfig:dolphinrc#General#ShowFullPathInTitlebar", default = "false" },
+  { id = "status", label = "Status bar", kind = "enum", choices = ["Small|Small", "FullWidth|Full width", "Disabled|Hidden"], target = "kconfig:dolphinrc#General#ShowStatusBar", default = "Small" },
+  { id = "zoom", label = "Zoom slider in the status bar", kind = "bool", target = "kconfig:dolphinrc#General#ShowZoomSlider", default = "false" },
+]
+
+[[tool]]
+id = "dolphin-behavior"
+name = "Dolphin behaviour"
+summary = "Renaming, archives, tooltips and one view for every folder"
+icon = "configure"
+keywords = ["file manager", "rename inline", "zip", "same view"]
+requires = ["dolphin"]
+note = "Restart Dolphin to see the change"
+options = [
+  { id = "global", label = "Use one view style for all folders", kind = "bool", target = "kconfig:dolphinrc#General#GlobalViewProps", default = "true" },
+  { id = "archives", label = "Open archives as folders", kind = "bool", target = "kconfig:dolphinrc#General#BrowseThroughArchives", default = "false" },
+  { id = "rename", label = "Rename in place", kind = "bool", target = "kconfig:dolphinrc#General#RenameInline", default = "true" },
+  { id = "tooltips", label = "Show details on hover", kind = "bool", target = "kconfig:dolphinrc#General#ShowToolTips", default = "false" },
+  { id = "selection", label = "Show the + selection marker", kind = "bool", target = "kconfig:dolphinrc#General#ShowSelectionToggle", default = "true" },
+  { id = "filter", label = "Always show the filter bar", kind = "bool", target = "kconfig:dolphinrc#General#FilterBar", default = "false" },
+]
+
+[[tool]]
+id = "dolphin-menu"
+name = "Dolphin right-click menu"
+summary = "Choose what appears when you right-click files and folders"
+icon = "application-menu"
+keywords = ["context menu", "file manager", "copy location", "terminal here"]
+requires = ["dolphin"]
+note = "Restart Dolphin to see the change"
+options = [
+  { id = "copy-move", label = "Copy to and Move to", kind = "bool", target = "kconfig:dolphinrc#ContextMenu#ShowCopyMoveMenu", default = "false" },
+  { id = "duplicate", label = "Duplicate here", kind = "bool", target = "kconfig:dolphinrc#ContextMenu#ShowDuplicateHere", default = "true" },
+  { id = "location", label = "Copy location", kind = "bool", target = "kconfig:dolphinrc#ContextMenu#ShowCopyLocation", default = "true" },
+  { id = "terminal", label = "Open terminal here", kind = "bool", target = "kconfig:dolphinrc#ContextMenu#ShowOpenTerminal", default = "true" },
+  { id = "tab", label = "Open in new tab", kind = "bool", target = "kconfig:dolphinrc#ContextMenu#ShowOpenInNewTab", default = "true" },
+  { id = "window", label = "Open in new window", kind = "bool", target = "kconfig:dolphinrc#ContextMenu#ShowOpenInNewWindow", default = "true" },
+  { id = "places", label = "Add to Places", kind = "bool", target = "kconfig:dolphinrc#ContextMenu#ShowAddToPlaces", default = "true" },
+  { id = "sort", label = "Sort by", kind = "bool", target = "kconfig:dolphinrc#ContextMenu#ShowSortBy", default = "true" },
+]
+
+[[tool]]
+id = "dolphin-confirm"
+name = "Dolphin confirmations"
+summary = "When Dolphin should double-check with you"
+icon = "dialog-question"
+keywords = ["file manager", "are you sure", "prompts", "warnings"]
+requires = ["dolphin"]
+note = "Restart Dolphin to see the change"
+options = [
+  { id = "tabs", label = "Closing several tabs", kind = "bool", target = "kconfig:dolphinrc#General#ConfirmClosingMultipleTabs", default = "true" },
+  { id = "terminal", label = "Closing while a terminal command runs", kind = "bool", target = "kconfig:dolphinrc#General#ConfirmClosingTerminalRunningProgram", default = "true" },
+  { id = "many", label = "Opening many folders at once", kind = "bool", target = "kconfig:dolphinrc#Notification Messages#ConfirmOpenManyFolders", default = "true" },
+  { id = "type", label = "Changing a file's type by renaming", kind = "bool", target = "kconfig:dolphinrc#Notification Messages#ConfirmRenameFileType", default = "true" },
+]
+
+[[tool]]
+id = "automount"
+name = "Removable drives"
+summary = "Open USB sticks and drives automatically"
+icon = "drive-removable-media-usb"
+keywords = ["usb", "mount", "external disk", "sd card"]
+options = [
+  { id = "enabled", label = "Mount drives automatically", kind = "bool", target = "kconfig:kded_device_automounterrc#General#AutomountEnabled", default = "false" },
+  { id = "plug", label = "When plugged in", kind = "bool", target = "kconfig:kded_device_automounterrc#General#AutomountOnPlugin", default = "false" },
+  { id = "login", label = "At login", kind = "bool", target = "kconfig:kded_device_automounterrc#General#AutomountOnLogin", default = "false" },
+  { id = "unknown", label = "Even drives I've never used before", kind = "bool", target = "kconfig:kded_device_automounterrc#General#AutomountUnknownDevices", default = "false" },
+]
+note = "Applies the next time you log in"

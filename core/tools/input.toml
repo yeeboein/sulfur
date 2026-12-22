@@ -1,0 +1,144 @@
+[category]
+name = "Mouse and keyboard"
+icon = "preferences-desktop-peripherals"
+summary = "Pointer, touchpad, typing and accessibility"
+
+[[tool]]
+id = "mouse"
+name = "Mouse"
+summary = "Speed, acceleration, scrolling direction and left-handed mode"
+icon = "input-mouse"
+keywords = ["pointer speed", "acceleration", "natural scrolling", "gaming"]
+session = "wayland"
+note = "Applies to mice you haven't set up separately in System Settings, after you log in again"
+options = [
+  { id = "speed", label = "Pointer speed", kind = "float", min = -1, max = 1, step = 0.1, target = "kconfig:kcminputrc#Libinput/Defaults/Pointer#PointerAcceleration", default = "0", unlisted = "KWin input defaults: src/backends/libinput" },
+  { id = "profile", label = "Acceleration", kind = "enum", choices = ["1|Off: best for games", "2|On"], target = "kconfig:kcminputrc#Libinput/Defaults/Pointer#PointerAccelerationProfile", default = "2", unlisted = "KWin input defaults: src/backends/libinput" },
+  { id = "natural", label = "Scroll like a phone", kind = "bool", target = "kconfig:kcminputrc#Libinput/Defaults/Pointer#NaturalScroll", default = "false", unlisted = "KWin input defaults: src/backends/libinput" },
+  { id = "scroll", label = "Scroll speed", kind = "float", min = 0.1, max = 5, step = 0.1, unit = "×", target = "kconfig:kcminputrc#Libinput/Defaults/Pointer#ScrollFactor", default = "1", unlisted = "KWin input defaults: src/backends/libinput" },
+  { id = "left", label = "Left-handed", kind = "bool", target = "kconfig:kcminputrc#Libinput/Defaults/Pointer#LeftHanded", default = "false", unlisted = "KWin input defaults: src/backends/libinput" },
+  { id = "middle", label = "Press left and right together for middle click", kind = "bool", target = "kconfig:kcminputrc#Libinput/Defaults/Pointer#MiddleButtonEmulation", default = "false", unlisted = "KWin input defaults: src/backends/libinput" },
+]
+
+[[tool]]
+id = "touchpad"
+name = "Touchpad"
+summary = "Tapping, dragging, scrolling and ignoring your palm while typing"
+icon = "input-touchpad"
+keywords = ["trackpad", "tap to click", "natural scrolling", "laptop"]
+session = "wayland"
+note = "Applies to touchpads you haven't set up separately in System Settings, after you log in again"
+options = [
+  { id = "tap", label = "Tap to click", kind = "bool", target = "kconfig:kcminputrc#Libinput/Defaults/Touchpad#TapToClick", default = "true", unlisted = "KWin input defaults: src/backends/libinput" },
+  { id = "tap-drag", label = "Tap and drag", kind = "bool", target = "kconfig:kcminputrc#Libinput/Defaults/Touchpad#TapAndDrag", default = "true", unlisted = "KWin input defaults: src/backends/libinput" },
+  { id = "drag-lock", label = "Keep dragging after lifting a finger", kind = "bool", target = "kconfig:kcminputrc#Libinput/Defaults/Touchpad#TapDragLock", default = "false", unlisted = "KWin input defaults: src/backends/libinput" },
+  { id = "typing", label = "Ignore while typing", kind = "bool", target = "kconfig:kcminputrc#Libinput/Defaults/Touchpad#DisableWhileTyping", default = "true", unlisted = "KWin input defaults: src/backends/libinput" },
+  { id = "natural", label = "Scroll like a phone", kind = "bool", target = "kconfig:kcminputrc#Libinput/Defaults/Touchpad#NaturalScroll", default = "false", unlisted = "KWin input defaults: src/backends/libinput" },
+  { id = "speed", label = "Pointer speed", kind = "float", min = -1, max = 1, step = 0.1, target = "kconfig:kcminputrc#Libinput/Defaults/Touchpad#PointerAcceleration", default = "0", unlisted = "KWin input defaults: src/backends/libinput" },
+  { id = "click", label = "Right click by", kind = "enum", choices = ["1|Pressing the bottom right corner", "2|Pressing with two fingers"], target = "kconfig:kcminputrc#Libinput/Defaults/Touchpad#ClickMethod", default = "1", unlisted = "KWin input defaults: src/backends/libinput" },
+  { id = "external", label = "Turn off when a mouse is plugged in", kind = "bool", target = "kconfig:kcminputrc#Libinput/Defaults/Touchpad#DisableEventsOnExternalMouse", default = "false", unlisted = "KWin input defaults: src/backends/libinput" },
+]
+
+[[tool]]
+id = "clicking"
+name = "Clicking and scrolling"
+summary = "Single or double click to open, double-click speed and smooth scrolling"
+icon = "input-mouse-click-left"
+keywords = ["single click", "double click", "smooth scroll", "scrollbar", "drag and drop"]
+options = [
+  { id = "single", label = "Open files with one click", kind = "bool", target = "kconfig:kdeglobals#KDE#SingleClick", default = "false" },
+  { id = "interval", label = "Double-click speed", kind = "int", min = 100, max = 2000, step = 50, unit = "ms", target = "kconfig:kdeglobals#KDE#DoubleClickInterval", default = "400" },
+  { id = "smooth", label = "Smooth scrolling", kind = "bool", target = "kconfig:kdeglobals#KDE#SmoothScroll", default = "true" },
+  { id = "scrollbar", label = "Clicking a scrollbar", kind = "enum", choices = ["false|Jumps to that spot", "true|Moves one page"], target = "kconfig:kdeglobals#KDE#ScrollbarLeftClickNavigatesByPage", default = "false" },
+  { id = "drop", label = "Dropping files in a folder", kind = "enum", choices = ["AlwaysAsk|Always asks what to do", "MoveIfSameDevice|Moves them if on the same drive"], target = "kconfig:kdeglobals#KDE#DndBehavior", default = "AlwaysAsk" },
+  { id = "blink", label = "Text cursor blinking", kind = "int", min = 0, max = 2000, step = 100, unit = "ms", target = "kconfig:kdeglobals#KDE#CursorBlinkRate", default = "1000", unlisted = "Read by plasma-integration: khintssettings.cpp", help = "0 stops it blinking" },
+]
+
+[[tool]]
+id = "middle-click-paste"
+name = "Middle-click paste"
+summary = "Paste selected text with the middle mouse button"
+icon = "edit-paste"
+keywords = ["primary selection", "clipboard", "accidental paste"]
+session = "wayland"
+options = [
+  { id = "enabled", label = "Paste with the middle button", kind = "bool", target = "kconfig:kwinrc#Wayland#EnablePrimarySelection", default = "true" },
+]
+note = "Restart apps to see the change"
+
+[[tool]]
+id = "key-repeat"
+name = "Key repeat"
+summary = "What holding a key does, how soon and how fast"
+icon = "input-keyboard"
+keywords = ["typing", "repeat rate", "delay", "accents", "num lock"]
+options = [
+  { id = "hold", label = "Holding a key", kind = "enum", choices = ["repeat|Repeats it", "accent|Offers accented letters", "nothing|Does nothing"], target = "kconfig:kcminputrc#Keyboard#KeyRepeat", default = "repeat" },
+  { id = "delay", label = "Starts after", kind = "int", min = 100, max = 5000, step = 50, unit = "ms", target = "kconfig:kcminputrc#Keyboard#RepeatDelay", default = "600" },
+  { id = "rate", label = "Speed", kind = "float", min = 0.2, max = 100, step = 1, unit = "per second", target = "kconfig:kcminputrc#Keyboard#RepeatRate", default = "25" },
+  { id = "numlock", label = "Num Lock at login", kind = "enum", choices = ["0|On", "1|Off", "2|Leave it alone"], target = "kconfig:kcminputrc#Keyboard#NumLock", default = "2" },
+]
+
+[[tool]]
+id = "special-keys"
+name = "Caps Lock and special keys"
+summary = "Turn Caps Lock into something useful, and add a Compose key"
+icon = "preferences-desktop-keyboard"
+keywords = ["remap", "escape", "ctrl", "vim", "compose", "layout switch"]
+options = [
+  { id = "caps", label = "Caps Lock acts as", kind = "enum", choices = ["default|Caps Lock", "caps:escape|Escape", "ctrl:nocaps|Ctrl", "caps:super|Meta", "caps:backspace|Backspace", "caps:swapescape|Escape, and Escape as Caps Lock", "ctrl:swapcaps|Ctrl, and Ctrl as Caps Lock", "caps:none|Nothing"], target = "program:xkb-caps", default = "default" },
+  { id = "compose", label = "Compose key", kind = "enum", choices = ["default|None", "compose:ralt|Right Alt", "compose:rwin|Right Meta", "compose:menu|Menu", "compose:rctrl|Right Ctrl", "compose:caps|Caps Lock"], target = "program:xkb-compose", default = "default", help = "Press it, then two keys, to type characters such as é" },
+  { id = "switch", label = "Switch layouts with", kind = "enum", choices = ["default|The usual shortcut", "grp:alt_shift_toggle|Alt+Shift", "grp:ctrl_shift_toggle|Ctrl+Shift", "grp:win_space_toggle|Meta+Space", "grp:caps_toggle|Caps Lock"], target = "program:xkb-switch", default = "default" },
+]
+
+[[tool]]
+id = "sticky-keys"
+name = "Sticky keys"
+summary = "Press Shift, Ctrl and Alt one at a time instead of holding them"
+icon = "preferences-desktop-accessibility"
+keywords = ["accessibility", "modifier", "one handed"]
+options = [
+  { id = "enabled", label = "Use sticky keys", kind = "bool", target = "kconfig:kaccessrc#Keyboard#StickyKeys", default = "false" },
+  { id = "latch", label = "Press twice to lock", kind = "bool", target = "kconfig:kaccessrc#Keyboard#StickyKeysLatch", default = "true" },
+  { id = "off", label = "Turn off when two keys are pressed together", kind = "bool", target = "kconfig:kaccessrc#Keyboard#StickyKeysAutoOff", default = "false" },
+  { id = "beep", label = "Beep on each press", kind = "bool", target = "kconfig:kaccessrc#Keyboard#StickyKeysBeep", default = "false" },
+]
+
+[[tool]]
+id = "typing-filters"
+name = "Slow and bounce keys"
+summary = "Ignore brief or repeated key presses made by accident"
+icon = "preferences-desktop-accessibility"
+keywords = ["accessibility", "tremor", "filter keys", "chattering"]
+options = [
+  { id = "slow", label = "Ignore brief presses", kind = "bool", target = "kconfig:kaccessrc#Keyboard#SlowKeys", default = "false" },
+  { id = "slow-time", label = "Hold a key for at least", kind = "int", min = 50, max = 10000, step = 50, unit = "ms", target = "kconfig:kaccessrc#Keyboard#SlowKeysDelay", default = "500" },
+  { id = "bounce", label = "Ignore quick repeats", kind = "bool", target = "kconfig:kaccessrc#Keyboard#BounceKeys", default = "false" },
+  { id = "bounce-time", label = "Wait between presses", kind = "int", min = 50, max = 10000, step = 50, unit = "ms", target = "kconfig:kaccessrc#Keyboard#BounceKeysDelay", default = "500" },
+]
+
+[[tool]]
+id = "mouse-keys"
+name = "Mouse keys"
+summary = "Move the pointer with the number pad"
+icon = "input-dialpad"
+keywords = ["accessibility", "numpad", "keyboard mouse"]
+options = [
+  { id = "enabled", label = "Use the number pad as a mouse", kind = "bool", target = "kconfig:kaccessrc#Mouse#MouseKeys", default = "false" },
+  { id = "speed", label = "Top speed", kind = "int", min = 1, max = 200, target = "kconfig:kaccessrc#Mouse#MKMaxSpeed", default = "30" },
+  { id = "accel", label = "Steps to reach it", kind = "int", min = 1, max = 200, target = "kconfig:kaccessrc#Mouse#MKTimeToMax", default = "30" },
+]
+
+[[tool]]
+id = "visual-bell"
+name = "Visual bell"
+summary = "Flash the screen instead of beeping"
+icon = "preferences-desktop-notification-bell"
+keywords = ["accessibility", "deaf", "alert", "flash"]
+options = [
+  { id = "sound", label = "Play the system beep", kind = "bool", target = "kconfig:kaccessrc#Bell#SystemBell", default = "true" },
+  { id = "flash", label = "Flash the screen", kind = "bool", target = "kconfig:kaccessrc#Bell#VisibleBell", default = "false" },
+  { id = "invert", label = "Flash by inverting colours", kind = "bool", target = "kconfig:kaccessrc#Bell#VisibleBellInvert", default = "false" },
+  { id = "color", label = "Flash colour", kind = "color", target = "kconfig:kaccessrc#Bell#VisibleBellColor", default = "#ff0000" },
+  { id = "time", label = "Flash for", kind = "int", min = 100, max = 2000, step = 50, unit = "ms", target = "kconfig:kaccessrc#Bell#VisibleBellPause", default = "500" },
+]

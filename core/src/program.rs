@@ -1,0 +1,346 @@
+//! Settings that have their own program for changing them.
+
+use anyhow::{bail, ensure, Context as _, Result};
+use std::fs;
+
+use crate::context::Context;
+use crate::ini::{write_atomic, Ini};
+
+struct Setter {
+    name: &'static str,
+    root: bool,
+    label: &'static str,
+    hooks: &'static [&'static str],
+}
+
+const fn setter(name: &'static str, root: bool, label: &'static str, hooks: &'static [&'static str]) -> Setter {
+    Setter { name, root, label, hooks }
+}
+
+const SETTERS: &[Setter] = &[
+    setter("global-theme", false, "Global theme", &["kwin", "icons"]),
+    setter("color-scheme", false, "Colour scheme", &["palette", "kwin"]),
+    setter("accent-color", false, "Accent colour", &["palette", "kwin"]),
+    setter("xkb-caps", false, "Caps Lock key", &["keyboard"]),
+    setter("xkb-compose", false, "Compose key", &["keyboard"]),
+    setter("xkb-switch", false, "Layout switch keys", &["keyboard"]),
+    setter("default-browser", false, "Default web browser", &[]),
+    setter("window-decoration", false, "Window decoration", &["kwin"]),
+    setter("open-close-effect", false, "Window open and close effect", &["kwin"]),
+    setter("minimize-effect", false, "Minimise effect", &["kwin"]),
+    setter("desktop-switch-effect", false, "Desktop switching effect", &["kwin"]),
+    setter("cursor-theme", false, "Cursor theme", &[]),
+    setter("cursor-size", false, "Cursor size", &[]),
+    setter("plasma-style", false, "Plasma style", &[]),
+    setter("wallpaper-image", false, "Wallpaper picture", &[]),
+    setter("power-profile", false, "Active power profile", &[]),
+    setter("hostname", true, "/etc/hostname", &[]),
+    setter("ntp", true, "Network time", &[]),
+    setter("plymouth-theme", true, "Boot splash theme", &[]),
+    setter("charge-limit", true, "Battery charge limit", &[]),
+    setter("systemd-boot-timeout", true, "systemd-boot menu time", &[]),
+];
+
+/// Files a user-level setter may touch, so undo can put back everything it changed.
+pub const SIDE_EFFECT_FILES: &[&str] =
+    &["kdeglobals", "kwinrc", "plasmarc", "kcminputrc", "ksplashrc", "breezerc", "kscreenlockerrc", "klaunchrc", "kxkbrc", "mimeapps.list"];
+
+const CHARGE_RULE: &str = "/etc/tmpfiles.d/sulfur-battery.conf";
+
+fn find(name: &str) -> Option<&'static Setter> {
+    SETTERS.iter().find(|s| s.name == name)
+}
+pub fn exists(name: &str) -> bool {
+    find(name).is_some()
+}
+pub fn needs_root(name: &str) -> bool {
+    find(name).is_some_and(|s| s.root)
+}
+pub fn describe(name: &str) -> &'static str {
+    find(name).map_or("", |s| s.label)
+}
+pub fn hooks(name: &str) -> Vec<String> {
+    find(name).map(|s| s.hooks.iter().map(|h| h.to_string()).collect()).unwrap_or_default()
+}
+
+fn config(ctx: &Context, file: &str, group: &str, key: &str) -> Result<Option<String>> {
+    Ok(Ini::load(&ctx.config.join(file))?.get(group, key))
+}
+
+/// Effects of which only one should be on, with the one Plasma uses by default first.
+fn effect_group(name: &str) -> Option<&'static [&'static str]> {
+    Some(match name {
+        "open-close-effect" => &["scale", "fade", "glide"],
+        "minimize-effect" => &["squash", "magiclamp"],
+        "desktop-switch-effect" => &["slide", "fadedesktop"],
+        _ => return None,
+    })
+}
+
+/// Keyboard options share one list, told apart by how they start.
+fn xkb_group(name: &str) -> Option<&'static [&'static str]> {
+    Some(match name {
+        "xkb-caps" => &["caps:", "ctrl:nocaps", "ctrl:swapcaps"],
+        "xkb-compose" => &["compose:"],
+        "xkb-switch" => &["grp:"],
+        _ => return None,
+    })
+}
+
+fn xkb_options(ini: &Ini) -> Vec<String> {
+    ini.get("Layout", "Options").unwrap_or_default().split(',').filter(|o| !o.is_empty()).map(str::to_owned).collect()
+}
+
+const BROWSER_TYPES: [&str; 3] = ["x-scheme-handler/https", "x-scheme-handler/http", "text/html"];
+
+pub fn read(ctx: &Context, name: &str) -> Result<Option<String>> {
+    if let Some(prefixes) = xkb_group(name) {
+        let ini = Ini::load(&ctx.config.join("kxkbrc"))?;
+        return Ok(xkb_options(&ini).into_iter().find(|o| prefixes.iter().any(|p| o.starts_with(p))));
+    }
+    if let Some(effects) = effect_group(name) {
+        let ini = Ini::load(&ctx.config.join("kwinrc"))?;
+        let states: Vec<_> = effects.iter().map(|e| ini.get("Plugins", &format!("{e}Enabled"))).collect();
+        if states.iter().all(Option::is_none) {
+            return Ok(None);
+        }
+        let on = states.iter().enumerate().rposition(|(i, s)| s.as_deref().map_or(i == 0, |v| v == "true"));
+        return Ok(Some(on.map_or("none", |i| effects[i]).to_owned()));
+    }
+    match name {
+        "default-browser" => {
+            let ini = Ini::load(&ctx.config.join("mimeapps.list"))?;
+            Ok(ini.get("Default Applications", BROWSER_TYPES[0]).map(|v| v.trim_end_matches(';').to_owned()))
+        }
+        "window-decoration" => {
+            let ini = Ini::load(&ctx.config.join("kwinrc"))?;
+            let (library, theme) = (ini.get("org.kde.kdecoration2", "library"), ini.get("org.kde.kdecoration2", "theme"));
+            Ok(library.map(|l| format!("{l}|{}", theme.unwrap_or_default())))
+        }
+        "global-theme" => config(ctx, "kdeglobals", "KDE", "LookAndFeelPackage"),
+        "color-scheme" => config(ctx, "kdeglobals", "General", "ColorScheme"),
+        "accent-color" => {
+            let raw = config(ctx, "kdeglobals", "General", "AccentColor")?;
+            Ok(raw.and_then(|r| {
+                let p: Vec<u8> = r.split(',').filter_map(|x| x.trim().parse().ok()).collect();
+                (p.len() >= 3).then(|| format!("#{:02x}{:02x}{:02x}", p[0], p[1], p[2]))
+            }))
+        }
+        "cursor-theme" => config(ctx, "kcminputrc", "Mouse", "cursorTheme"),
+        "cursor-size" => config(ctx, "kcminputrc", "Mouse", "cursorSize"),
+        "plasma-style" => config(ctx, "plasmarc", "Theme", "name"),
+        "wallpaper-image" => {
+            let t = crate::target::Target::parse("wallpaper:org.kde.image#General#Image")?;
+            Ok(t.read(ctx, None).ok().flatten().map(|v| v.trim_start_matches("file://").to_owned()))
+        }
+        "power-profile" => ctx.run("powerprofilesctl", &["get"]).map(Some),
+        "hostname" => Ok(fs::read_to_string(ctx.system("/etc/hostname")).ok().map(|t| t.trim().to_owned())),
+        "ntp" => Ok(Some((ctx.run("timedatectl", &["show", "-p", "NTP", "--value"])? == "yes").to_string())),
+        "plymouth-theme" => ctx.run(&plymouth(ctx)?, &[]).map(Some),
+        "charge-limit" => {
+            let text = fs::read_to_string(ctx.system(CHARGE_RULE)).unwrap_or_default();
+            Ok(text.split_whitespace().last().map(str::to_owned))
+        }
+        "systemd-boot-timeout" => {
+            let text = ctx.run("bootctl", &["status"])?;
+            let _ = text;
+            Ok(fs::read_to_string(ctx.system("/boot/loader/loader.conf"))
+                .ok()
+                .and_then(|t| t.lines().find_map(|l| l.strip_prefix("timeout ").map(|v| v.trim().to_owned()))))
+        }
+        _ => bail!("unknown setting {name}"),
+    }
+}
+
+fn plymouth(ctx: &Context) -> Result<String> {
+    let path = ctx.find_program("plymouth-set-default-theme").context("Plymouth isn't installed")?;
+    Ok(path.display().to_string())
+}
+
+pub fn write(ctx: &Context, name: &str, value: Option<&str>, fallback: &str) -> Result<()> {
+    let v = value.unwrap_or(fallback);
+    ensure!(!v.starts_with('-'), "\"{v}\" isn't valid here");
+    if let Some(prefixes) = xkb_group(name) {
+        let path = ctx.config.join("kxkbrc");
+        let mut ini = Ini::load(&path)?;
+        let mut options = xkb_options(&ini);
+        options.retain(|o| !prefixes.iter().any(|p| o.starts_with(p)));
+        options.extend(value.filter(|v| *v != "default").map(str::to_owned));
+        if options.is_empty() {
+            ini.unset("Layout", "Options");
+            ini.unset("Layout", "ResetOldOptions");
+        } else {
+            ini.set("Layout", "Options", &options.join(","));
+            // Without this, options that were removed stay active.
+            ini.set("Layout", "ResetOldOptions", "true");
+        }
+        return ini.save(&path);
+    }
+    if let Some(effects) = effect_group(name) {
+        let path = ctx.config.join("kwinrc");
+        let mut ini = Ini::load(&path)?;
+        for effect in effects {
+            let key = format!("{effect}Enabled");
+            match value {
+                Some(v) => ini.set("Plugins", &key, if v == *effect { "true" } else { "false" }),
+                None => ini.unset("Plugins", &key),
+            }
+        }
+        return ini.save(&path);
+    }
+    match name {
+        "default-browser" => {
+            let path = ctx.config.join("mimeapps.list");
+            let mut ini = Ini::load(&path)?;
+            for kind in BROWSER_TYPES {
+                match value {
+                    Some(v) => ini.set("Default Applications", kind, v),
+                    None => ini.unset("Default Applications", kind),
+                }
+            }
+            return ini.save(&path);
+        }
+        "window-decoration" => {
+            let path = ctx.config.join("kwinrc");
+            let mut ini = Ini::load(&path)?;
+            match value.and_then(|v| v.split_once('|')) {
+                Some((library, theme)) => {
+                    ini.set("org.kde.kdecoration2", "library", library);
+                    ini.set("org.kde.kdecoration2", "theme", theme);
+                }
+                None => ["library", "theme"].iter().for_each(|k| ini.unset("org.kde.kdecoration2", k)),
+            }
+            return ini.save(&path);
+        }
+        "global-theme" => ctx.run("plasma-apply-lookandfeel", &["--apply", v])?,
+        "color-scheme" => ctx.run("plasma-apply-colorscheme", &[v])?,
+        "accent-color" => return write_accent(ctx, value),
+        "cursor-theme" => ctx.run("plasma-apply-cursortheme", &[v])?,
+        "cursor-size" => {
+            let theme = read(ctx, "cursor-theme")?.unwrap_or_else(|| "breeze_cursors".into());
+            ctx.run("plasma-apply-cursortheme", &["--size", v, &theme])?
+        }
+        "plasma-style" => ctx.run("plasma-apply-desktoptheme", &[v])?,
+        "wallpaper-image" => {
+            ensure!(!v.is_empty(), "Choose a picture first");
+            ctx.run("plasma-apply-wallpaperimage", &[v])?
+        }
+        "power-profile" => ctx.run("powerprofilesctl", &["set", v])?,
+        "hostname" => {
+            ensure!(!v.is_empty(), "The computer needs a name");
+            if ctx.find_program("hostnamectl").is_some() && ctx.run("hostnamectl", &["set-hostname", v]).is_ok() {
+                return Ok(());
+            }
+            write_atomic(&ctx.system("/etc/hostname"), &format!("{v}\n"))?;
+            String::new()
+        }
+        "ntp" => ctx.run("timedatectl", &["set-ntp", v])?,
+        "plymouth-theme" => {
+            let tool = plymouth(ctx)?;
+            let known = ctx.run(&tool, &["--list"])?;
+            ensure!(known.lines().any(|l| l.trim() == v), "There's no boot splash called \"{v}\"");
+            ctx.run(&tool, &["-R", v])?
+        }
+        "charge-limit" => return write_charge_limit(ctx, value),
+        "systemd-boot-timeout" => ctx.run("bootctl", &["set-timeout", if v.is_empty() { "" } else { v }])?,
+        _ => bail!("unknown setting {name}"),
+    };
+    Ok(())
+}
+
+fn write_accent(ctx: &Context, value: Option<&str>) -> Result<()> {
+    if let Some(color) = value {
+        ctx.run("plasma-apply-colorscheme", &["--accent-color", color])?;
+        return Ok(());
+    }
+    // There's no "no accent" switch, so forget the colour and load the scheme afresh.
+    // Plasma skips a scheme that's already active, hence the detour through another one.
+    let path = ctx.config.join("kdeglobals");
+    let mut ini = Ini::load(&path)?;
+    let scheme = ini.get("General", "ColorScheme").unwrap_or_else(|| "BreezeLight".into());
+    ini.unset("General", "AccentColor");
+    ini.unset("General", "LastUsedCustomAccentColor");
+    ini.save(&path)?;
+    ctx.run("plasma-apply-colorscheme", &[if scheme == "BreezeDark" { "BreezeLight" } else { "BreezeDark" }])?;
+    ctx.run("plasma-apply-colorscheme", &[&scheme])?;
+    Ok(())
+}
+
+/// Batteries whose charging the kernel can stop early.
+fn limit_files(ctx: &Context) -> Vec<String> {
+    let Ok(entries) = fs::read_dir(ctx.system("/sys/class/power_supply")) else { return vec![] };
+    entries
+        .flatten()
+        .filter(|e| e.path().join("charge_control_end_threshold").exists())
+        .map(|e| format!("/sys/class/power_supply/{}/charge_control_end_threshold", e.file_name().to_string_lossy()))
+        .collect()
+}
+
+fn write_charge_limit(ctx: &Context, value: Option<&str>) -> Result<()> {
+    let files = limit_files(ctx);
+    let rule = ctx.system(CHARGE_RULE);
+    if value.is_none() && rule.exists() {
+        fs::remove_file(&rule)?;
+    }
+    if files.is_empty() {
+        ensure!(value.is_none(), "This battery doesn't let Linux limit charging");
+        return Ok(());
+    }
+    let limit = value.unwrap_or("100");
+    for file in &files {
+        fs::write(ctx.system(file), limit).with_context(|| format!("The battery refused {limit}%"))?;
+    }
+    if value.is_some() {
+        let lines: String = files.iter().map(|f| format!("w {f} - - - - {limit}\n")).collect();
+        write_atomic(&rule, &lines)?;
+    }
+    Ok(())
+}
+
+/// What has to be rebuilt or reloaded after editing a system file.
+pub fn system_hooks(path: &str) -> Vec<String> {
+    let hook = match path {
+        "/etc/default/grub" => "grub",
+        p if p.starts_with("/etc/sysctl.d/") => "sysctl",
+        p if p.contains("/journald.conf.d/") => "journald",
+        p if p.contains("/logind.conf.d/") => "logind",
+        p if p.contains("/resolved.conf.d/") => "resolved",
+        p if p.contains("/NetworkManager/") => "networkmanager",
+        p if p.contains("/systemd/") => "daemon-reload",
+        _ => return vec![],
+    };
+    vec![hook.to_owned()]
+}
+
+/// Runs in the admin helper.
+pub fn run_system_hook(ctx: &Context, hook: &str) -> Result<()> {
+    match hook {
+        "grub" => {
+            if ctx.find_program("update-grub").is_some() {
+                return ctx.run("update-grub", &[]).map(drop);
+            }
+            let (tool, out) = if ctx.find_program("grub2-mkconfig").is_some() {
+                ("grub2-mkconfig", "/boot/grub2/grub.cfg")
+            } else {
+                ("grub-mkconfig", "/boot/grub/grub.cfg")
+            };
+            // Build next to the real file and only swap it in if GRUB accepts it.
+            let temp = format!("{out}.sulfur");
+            ctx.run(tool, &["-o", &temp])?;
+            let check = if tool == "grub2-mkconfig" { "grub2-script-check" } else { "grub-script-check" };
+            if let Err(e) = ctx.run(check, &[&temp]) {
+                let _ = fs::remove_file(&temp);
+                return Err(e);
+            }
+            Ok(fs::rename(&temp, out)?)
+        }
+        "sysctl" => ctx.run("sysctl", &["--system"]).map(drop),
+        "journald" => ctx.run("systemctl", &["restart", "systemd-journald"]).map(drop),
+        // Restarting logind would end the session; reloading is safe.
+        "logind" => ctx.run("systemctl", &["reload", "systemd-logind"]).map(drop),
+        "resolved" => ctx.run("systemctl", &["try-restart", "systemd-resolved"]).map(drop),
+        "networkmanager" => ctx.run("systemctl", &["reload", "NetworkManager"]).map(drop),
+        "daemon-reload" => ctx.run("systemctl", &["daemon-reload"]).map(drop),
+        other => bail!("unknown system hook {other}"),
+    }
+}

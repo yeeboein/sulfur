@@ -1,0 +1,105 @@
+[category]
+name = "System"
+icon = "preferences-system"
+summary = "Computer name, time, logs and quick repairs"
+
+[[tool]]
+id = "hostname"
+name = "Computer name"
+summary = "What this computer is called on your network"
+icon = "computer"
+keywords = ["hostname", "rename", "network name"]
+options = [
+  { id = "name", label = "Name", kind = "text", pattern = "hostname", target = "program:hostname", help = "Letters, numbers and dashes" },
+]
+note = "Open terminals keep showing the old name until reopened"
+
+[[tool]]
+id = "time-sync"
+name = "Internet time"
+summary = "Keep the clock right automatically"
+icon = "preferences-system-time"
+keywords = ["ntp", "clock", "synchronise"]
+requires = ["timedatectl"]
+options = [
+  { id = "ntp", label = "Set the time from the internet", kind = "bool", target = "program:ntp", default = "true" },
+]
+
+[[tool]]
+id = "regional-formats"
+name = "Regional formats"
+summary = "Mix formats: for example British dates with American English"
+icon = "preferences-desktop-locale"
+keywords = ["locale", "language", "currency", "date", "units", "metric"]
+note = "Log in again to use this"
+options = [
+  { id = "time", label = "Dates and times", kind = "dynamic", source = "locales", pattern = "locale", target = "kconfig:plasma-localerc#Formats#LC_TIME" },
+  { id = "numbers", label = "Numbers", kind = "dynamic", source = "locales", pattern = "locale", target = "kconfig:plasma-localerc#Formats#LC_NUMERIC" },
+  { id = "money", label = "Currency", kind = "dynamic", source = "locales", pattern = "locale", target = "kconfig:plasma-localerc#Formats#LC_MONETARY" },
+  { id = "units", label = "Measurements", kind = "dynamic", source = "locales", pattern = "locale", target = "kconfig:plasma-localerc#Formats#LC_MEASUREMENT" },
+  { id = "paper", label = "Paper size", kind = "dynamic", source = "locales", pattern = "locale", target = "kconfig:plasma-localerc#Formats#LC_PAPER" },
+]
+
+[[tool]]
+id = "disk-warning"
+name = "Low disk space warning"
+summary = "When to warn you that a drive is nearly full"
+icon = "drive-harddisk"
+keywords = ["storage", "full", "free space"]
+options = [
+  { id = "enabled", label = "Warn me", kind = "bool", target = "kconfig:freespacenotifierrc#General#enableNotification", default = "true" },
+  { id = "space", label = "When less than this is free", kind = "int", min = 1, max = 100000, step = 100, unit = "MB", target = "kconfig:freespacenotifierrc#General#minimumSpace", default = "200" },
+  { id = "percent", label = "Or less than", kind = "int", min = 1, max = 30, unit = "%", target = "kconfig:freespacenotifierrc#General#minimumSpacePercentage", default = "5" },
+]
+
+[[tool]]
+id = "system-logs"
+name = "System logs"
+summary = "How much space logs may use and how long they're kept"
+icon = "text-x-log"
+keywords = ["journal", "journald", "disk space"]
+requires = ["journalctl"]
+options = [
+  { id = "size", label = "Most space to use", kind = "text", pattern = "size", target = "sys:ini:/etc/systemd/journald.conf.d/90-sulfur.conf#Journal#SystemMaxUse", help = "Such as 500M or 2G" },
+  { id = "age", label = "Keep for", kind = "enum", choices = ["0|As long as there's room", "1week|A week", "1month|A month", "3month|Three months", "1year|A year"], target = "sys:ini:/etc/systemd/journald.conf.d/90-sulfur.conf#Journal#MaxRetentionSec", default = "0" },
+  { id = "where", label = "Store logs", kind = "enum", choices = ["auto|On disk, if the folder exists", "persistent|Always on disk", "volatile|In memory: gone after a restart"], target = "sys:ini:/etc/systemd/journald.conf.d/90-sulfur.conf#Journal#Storage", default = "auto" },
+]
+
+[[tool]]
+id = "sysrq"
+name = "Emergency keys"
+summary = "Let Alt+PrtSc rescue a completely frozen computer"
+icon = "dialog-warning"
+keywords = ["magic sysrq", "reisub", "frozen", "reboot"]
+risk = "caution"
+warning = "With everything allowed, anyone at the keyboard can restart the computer or close every app, even when it's locked."
+note = "After undoing, restart for the kernel's own value to return"
+options = [
+  { id = "level", label = "Allow", kind = "enum", choices = ["0|Nothing", "16|Only saving files to disk", "244|A safe emergency restart", "1|Everything"], target = "sys:sysctl:/etc/sysctl.d/99-sulfur.conf#kernel.sysrq", default = "16" },
+]
+
+[[tool]]
+id = "app-compatibility"
+name = "App compatibility"
+summary = "Make apps from other desktops use KDE's file dialogs and Wayland"
+icon = "applications-other"
+keywords = ["gtk", "firefox", "electron", "portal", "wayland", "blurry"]
+note = "Log in again to use this"
+options = [
+  { id = "portal", label = "GTK apps use KDE's file dialogs", kind = "enum", choices = ["0|No", "1|Yes"], target = "env:GTK_USE_PORTAL", default = "0" },
+  { id = "firefox", label = "Firefox runs on Wayland", kind = "enum", choices = ["0|No", "1|Yes"], target = "env:MOZ_ENABLE_WAYLAND", default = "1" },
+  { id = "electron", label = "Electron apps run on", kind = "enum", choices = ["auto|Whatever suits", "wayland|Wayland", "x11|X11"], target = "env:ELECTRON_OZONE_PLATFORM_HINT", default = "auto" },
+]
+
+[[tool]]
+id = "repair"
+name = "Quick repairs"
+summary = "Fix a frozen panel, missing apps in the menu or missing fonts"
+icon = "tools-wizard"
+keywords = ["restart plasma", "broken", "fix", "refresh", "plasmashell"]
+options = [
+  { id = "plasma", label = "Restart panels and desktop", kind = "action", target = "action:restart-plasma", help = "Your open windows aren't affected" },
+  { id = "kwin", label = "Reload window manager settings", kind = "action", target = "action:restart-kwin-effects" },
+  { id = "menu", label = "Rebuild the app menu", kind = "action", target = "action:rebuild-menu", help = "For apps that are installed but don't show up" },
+  { id = "fonts", label = "Rebuild the font list", kind = "action", target = "action:rebuild-fonts" },
+]

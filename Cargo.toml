@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["core", "app"]
+# The app needs Qt 6 and KDE Frameworks; the core builds and tests anywhere.
+default-members = ["core", "app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/yeeboein/sulfur"
+
+[profile.release]
+lto = "thin"
+strip = true

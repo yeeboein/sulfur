@@ -1,0 +1,145 @@
+[category]
+name = "Panels and widgets"
+icon = "preferences-desktop-plasma"
+summary = "Panels, launcher, task bar, clock and system tray"
+
+[[tool]]
+id = "panel-shape"
+name = "Panel size and position"
+summary = "Edge, thickness, length and floating style, for each panel"
+icon = "preferences-desktop-plasma"
+keywords = ["dock", "taskbar", "floating", "height", "centre"]
+scope = "panel"
+preview = "panel"
+options = [
+  { id = "edge", label = "Screen edge", kind = "enum", choices = ["top|Top", "bottom|Bottom", "left|Left", "right|Right"], target = "panel:location", default = "bottom" },
+  { id = "thickness", label = "Thickness", kind = "int", min = 20, max = 200, step = 2, unit = "px", target = "panel:height", default = "44" },
+  { id = "floating", label = "Float above the edge", kind = "bool", target = "panel:floating", default = "true" },
+  { id = "length-mode", label = "Length", kind = "enum", choices = ["fill|Fill the edge", "fit|Fit its contents", "custom|Custom"], target = "panel:lengthMode", default = "fill" },
+  { id = "align", label = "Alignment", kind = "enum", choices = ["left|Start", "center|Centre", "right|End"], target = "panel:alignment", default = "center" },
+]
+
+[[tool]]
+id = "panel-visibility"
+name = "Panel hiding and transparency"
+summary = "Hide panels automatically and choose when they're see-through"
+icon = "view-visible"
+keywords = ["auto hide", "dodge", "opacity", "translucent"]
+scope = "panel"
+preview = "panel"
+options = [
+  { id = "hiding", label = "Visibility", kind = "enum", choices = ["none|Always visible", "autohide|Hide until I touch the edge", "dodgewindows|Hide when a window touches it", "windowsgobelow|Let windows go underneath"], target = "panel:hiding", default = "none" },
+  { id = "opacity", label = "Transparency", kind = "enum", choices = ["adaptive|Solid when a window touches it", "opaque|Always solid", "translucent|Always see-through"], target = "panel:opacity", default = "adaptive" },
+]
+
+[[tool]]
+id = "taskbar-look"
+name = "Task bar layout"
+summary = "Rows, button width, icon spacing and what hovering shows"
+icon = "preferences-system-windows-effect-taskbarthumbnail"
+keywords = ["taskbar", "icons only", "tooltips", "previews"]
+options = [
+  { id = "rows", label = "Most rows", kind = "int", min = 1, max = 10, target = "applet:org.kde.plasma.icontasks,org.kde.plasma.taskmanager#General#maxStripes", default = "1" },
+  { id = "spacing", label = "Space between icons", kind = "enum", choices = ["0|Small", "1|Normal", "3|Large"], target = "applet:org.kde.plasma.icontasks,org.kde.plasma.taskmanager#General#iconSpacing", default = "1" },
+  { id = "fill", label = "Fill the free space on the panel", kind = "bool", target = "applet:org.kde.plasma.icontasks,org.kde.plasma.taskmanager#General#fill", default = "true" },
+  { id = "width", label = "Button width with text", kind = "enum", choices = ["Narrow|Narrow", "Medium|Medium", "Wide|Wide"], target = "applet:org.kde.plasma.taskmanager#General#taskMaxWidth", default = "Medium", help = "For the task bar with names, not the icons-only one" },
+  { id = "tooltips", label = "Show window previews on hover", kind = "bool", target = "applet:org.kde.plasma.icontasks,org.kde.plasma.taskmanager#General#showToolTips", default = "true" },
+  { id = "highlight", label = "Hide other windows while hovering a preview", kind = "bool", target = "applet:org.kde.plasma.icontasks,org.kde.plasma.taskmanager#General#highlightWindows", default = "false" },
+  { id = "audio", label = "Mark apps that are playing sound", kind = "bool", target = "applet:org.kde.plasma.icontasks,org.kde.plasma.taskmanager#General#indicateAudioStreams", default = "true" },
+]
+
+[[tool]]
+id = "taskbar-behavior"
+name = "Task bar behaviour"
+summary = "Grouping, sorting, clicks and which windows are listed"
+icon = "preferences-system-windows-actions"
+keywords = ["taskbar", "group windows", "middle click", "sort"]
+options = [
+  { id = "group", label = "Group windows", kind = "enum", choices = ["0|Never", "1|By app"], target = "applet:org.kde.plasma.icontasks,org.kde.plasma.taskmanager#General#groupingStrategy", default = "1" },
+  { id = "group-click", label = "Clicking a group", kind = "enum", choices = ["0|Cycles through its windows", "1|Shows previews", "2|Shows windows side by side", "3|Shows a list"], target = "applet:org.kde.plasma.icontasks,org.kde.plasma.taskmanager#General#groupedTaskVisualization", default = "0" },
+  { id = "sort", label = "Sort", kind = "enum", choices = ["0|Not at all", "1|By hand", "2|By name", "3|By desktop", "4|By activity"], target = "applet:org.kde.plasma.icontasks,org.kde.plasma.taskmanager#General#sortingStrategy", default = "1" },
+  { id = "minimize", label = "Clicking the active app minimises it", kind = "bool", target = "applet:org.kde.plasma.icontasks,org.kde.plasma.taskmanager#General#minimizeActiveTaskOnClick", default = "true" },
+  { id = "middle", label = "Middle click", kind = "enum", choices = ["None|Nothing", "Close|Close", "NewInstance|Open a new window", "ToggleMinimized|Minimise or restore", "ToggleGrouping|Group or ungroup", "BringToCurrentDesktop|Bring to this desktop"], target = "applet:org.kde.plasma.icontasks,org.kde.plasma.taskmanager#General#middleClickAction", default = "NewInstance" },
+  { id = "wheel", label = "Scroll wheel", kind = "enum", choices = ["None|Nothing", "AllTask|Cycle through all windows", "TaskOnly|Cycle through that app's windows", "AdjustVolume|Change that app's volume"], target = "applet:org.kde.plasma.icontasks,org.kde.plasma.taskmanager#General#wheelEnabled", default = "None" },
+  { id = "screen", label = "Only windows on this screen", kind = "bool", target = "applet:org.kde.plasma.icontasks,org.kde.plasma.taskmanager#General#showOnlyCurrentScreen", default = "false" },
+  { id = "desktop", label = "Only windows on this desktop", kind = "bool", target = "applet:org.kde.plasma.icontasks,org.kde.plasma.taskmanager#General#showOnlyCurrentDesktop", default = "true" },
+  { id = "minimized", label = "Only minimised windows", kind = "bool", target = "applet:org.kde.plasma.icontasks,org.kde.plasma.taskmanager#General#showOnlyMinimized", default = "false" },
+]
+
+[[tool]]
+id = "launcher"
+name = "App launcher"
+summary = "Icon, label, layout and buttons of the main menu"
+icon = "start-here-kde"
+keywords = ["start menu", "kickoff", "menu", "app grid"]
+options = [
+  { id = "icon", label = "Icon", kind = "text", pattern = "icon", target = "applet:org.kde.plasma.kickoff#General#icon", default = "start-here-kde-symbolic", help = "An icon name, or the full path of a picture" },
+  { id = "label", label = "Text beside the icon", kind = "text", target = "applet:org.kde.plasma.kickoff#General#menuLabel" },
+  { id = "favorites", label = "Show favourites as", kind = "enum", choices = ["0|Grid", "1|List"], target = "applet:org.kde.plasma.kickoff#General#favoritesDisplay", default = "0" },
+  { id = "apps", label = "Show other apps as", kind = "enum", choices = ["0|Grid", "1|List"], target = "applet:org.kde.plasma.kickoff#General#applicationsDisplay", default = "1" },
+  { id = "alpha", label = "Always sort apps by name", kind = "bool", target = "applet:org.kde.plasma.kickoff#General#alphaSort", default = "false" },
+  { id = "compact", label = "Compact list", kind = "bool", target = "applet:org.kde.plasma.kickoff#General#compactMode", default = "false" },
+  { id = "swap", label = "Put the sidebar on the other side", kind = "bool", target = "applet:org.kde.plasma.kickoff#General#paneSwap", default = "false" },
+  { id = "buttons", label = "Buttons along the bottom", kind = "enum", choices = ["0|Power", "1|Session", "2|My own choice", "3|Power and session"], target = "applet:org.kde.plasma.kickoff#General#primaryActions", default = "0" },
+  { id = "captions", label = "Name those buttons", kind = "bool", target = "applet:org.kde.plasma.kickoff#General#showActionButtonCaptions", default = "true" },
+  { id = "hover", label = "Switch category on hover", kind = "bool", target = "applet:org.kde.plasma.kickoff#General#switchCategoryOnHover", default = "false" },
+  { id = "new-apps", label = "Mark newly installed apps", kind = "bool", target = "applet:org.kde.plasma.kickoff#General#highlightNewlyInstalledApps", default = "true" },
+]
+
+[[tool]]
+id = "clock"
+name = "Panel clock"
+summary = "Time and date format, seconds, font and week numbers"
+icon = "preferences-system-time"
+keywords = ["digital clock", "24 hour", "date", "seconds", "calendar"]
+options = [
+  { id = "hours", label = "Hours", kind = "enum", choices = ["0|12-hour", "1|As usual for my region", "2|24-hour"], target = "applet:org.kde.plasma.digitalclock#Appearance#use24hFormat", default = "1" },
+  { id = "seconds", label = "Show seconds", kind = "enum", choices = ["Never|Never", "ToolTip|On hover", "Always|Always"], target = "applet:org.kde.plasma.digitalclock#Appearance#showSeconds", default = "ToolTip" },
+  { id = "date", label = "Show the date", kind = "bool", target = "applet:org.kde.plasma.digitalclock#Appearance#showDate", default = "true" },
+  { id = "date-place", label = "Date position", kind = "enum", choices = ["Adaptive|Wherever it fits", "BesideTime|Beside the time", "BelowTime|Below the time"], target = "applet:org.kde.plasma.digitalclock#Appearance#dateDisplayFormat", default = "Adaptive" },
+  { id = "date-format", label = "Date format", kind = "enum", choices = ["shortDate|Short", "longDate|Long", "isoDate|2026-12-31", "custom|My own"], target = "applet:org.kde.plasma.digitalclock#Appearance#dateFormat", default = "shortDate" },
+  { id = "date-custom", label = "My own date format", kind = "text", target = "applet:org.kde.plasma.digitalclock#Appearance#customDateFormat", default = "ddd d", help = "ddd day, d date, MMM month, yyyy year" },
+  { id = "auto-font", label = "Size the text automatically", kind = "bool", target = "applet:org.kde.plasma.digitalclock#Appearance#autoFontAndSize", default = "true" },
+  { id = "font", label = "Font", kind = "dynamic", source = "fonts", target = "applet:org.kde.plasma.digitalclock#Appearance#fontFamily", help = "Used when automatic sizing is off" },
+  { id = "size", label = "Text size", kind = "int", min = 6, max = 72, unit = "pt", target = "applet:org.kde.plasma.digitalclock#Appearance#fontSize", default = "10" },
+  { id = "bold", label = "Bold", kind = "bool", target = "applet:org.kde.plasma.digitalclock#Appearance#boldText", default = "false" },
+  { id = "weeks", label = "Week numbers in the calendar", kind = "bool", target = "applet:org.kde.plasma.digitalclock#Appearance#showWeekNumbers", default = "false" },
+]
+
+[[tool]]
+id = "system-tray"
+name = "System tray"
+summary = "Icon size and spacing, and whether to show everything"
+icon = "preferences-desktop-notification"
+keywords = ["tray icons", "status icons", "hidden icons"]
+options = [
+  { id = "all", label = "Always show every icon", kind = "bool", target = "applet:org.kde.plasma.private.systemtray#General#showAllItems", default = "false" },
+  { id = "spacing", label = "Space between icons", kind = "enum", choices = ["1|Small", "2|Normal", "6|Large"], target = "applet:org.kde.plasma.private.systemtray#General#iconSpacing", default = "2" },
+  { id = "scale", label = "Grow icons with the panel", kind = "bool", target = "applet:org.kde.plasma.private.systemtray#General#scaleIconsToFit", default = "false" },
+]
+
+[[tool]]
+id = "pager"
+name = "Desktop pager"
+summary = "The panel widget that shows your virtual desktops"
+icon = "user-desktop"
+keywords = ["workspaces", "virtual desktop switcher"]
+options = [
+  { id = "text", label = "Label desktops with", kind = "enum", choices = ["Number|Number", "Name|Name", "None|Nothing"], target = "applet:org.kde.plasma.pager#General#displayedText", default = "None" },
+  { id = "outlines", label = "Show window outlines", kind = "bool", target = "applet:org.kde.plasma.pager#General#showWindowOutlines", default = "true" },
+  { id = "icons", label = "Show app icons", kind = "bool", target = "applet:org.kde.plasma.pager#General#showWindowIcons", default = "false" },
+  { id = "click", label = "Clicking the current desktop", kind = "enum", choices = ["DoNothing|Does nothing", "ShowDesktop|Shows the desktop"], target = "applet:org.kde.plasma.pager#General#currentDesktopSelected", default = "DoNothing" },
+  { id = "wrap", label = "Wrap around when scrolling", kind = "bool", target = "applet:org.kde.plasma.pager#General#wrapPage", default = "false" },
+]
+
+[[tool]]
+id = "tooltips-osd"
+name = "Tooltips and pop-up indicators"
+summary = "Hover delay, and the volume and brightness pop-up"
+icon = "help-hint"
+keywords = ["osd", "volume popup", "hover", "delay"]
+options = [
+  { id = "delay", label = "Tooltip delay", kind = "float", min = -1, max = 5, step = 0.1, unit = "s", target = "kconfig:plasmarc#PlasmaToolTips#Delay", default = "0.7", help = "-1 turns tooltips off" },
+  { id = "osd", label = "Show volume and brightness changes", kind = "bool", target = "kconfig:plasmarc#OSD#Enabled", default = "true" },
+  { id = "layout", label = "Show keyboard layout changes", kind = "bool", target = "kconfig:plasmarc#OSD#kbdLayoutChangedEnabled", default = "true" },
+]

@@ -1,0 +1,66 @@
+[category]
+name = "Shortcuts"
+icon = "preferences-desktop-keyboard-shortcut"
+summary = "Global keyboard shortcuts"
+
+[[tool]]
+id = "window-shortcuts"
+name = "Window shortcuts"
+summary = "Close, maximise, minimise and other window keys"
+icon = "preferences-system-windows"
+keywords = ["hotkey", "keybinding", "keyboard"]
+options = [
+  { id = "close", label = "Close", kind = "keys", target = "shortcut:kwin#Window Close", default = "Alt+F4" },
+  { id = "maximize", label = "Maximise", kind = "keys", target = "shortcut:kwin#Window Maximize", default = "Meta+PgUp" },
+  { id = "minimize", label = "Minimise", kind = "keys", target = "shortcut:kwin#Window Minimize", default = "Meta+PgDown" },
+  { id = "fullscreen", label = "Full screen", kind = "keys", target = "shortcut:kwin#Window Fullscreen" },
+  { id = "above", label = "Keep above others", kind = "keys", target = "shortcut:kwin#Window Above Other Windows" },
+  { id = "border", label = "Show or hide the title bar", kind = "keys", target = "shortcut:kwin#Window No Border" },
+  { id = "center", label = "Move to the centre", kind = "keys", target = "shortcut:kwin#Window Move Center" },
+  { id = "kill", label = "Force an app to close", kind = "keys", target = "shortcut:kwin#Kill Window", default = "Meta+Ctrl+Esc" },
+]
+
+[[tool]]
+id = "tiling-shortcuts"
+name = "Tiling shortcuts"
+summary = "Send windows to halves and quarters of the screen"
+icon = "view-split-left-right"
+keywords = ["hotkey", "snap", "half", "quarter", "tile"]
+options = [
+  { id = "left", label = "Left half", kind = "keys", target = "shortcut:kwin#Window Quick Tile Left", default = "Meta+Left" },
+  { id = "right", label = "Right half", kind = "keys", target = "shortcut:kwin#Window Quick Tile Right", default = "Meta+Right" },
+  { id = "top", label = "Top half", kind = "keys", target = "shortcut:kwin#Window Quick Tile Top", default = "Meta+Up" },
+  { id = "bottom", label = "Bottom half", kind = "keys", target = "shortcut:kwin#Window Quick Tile Bottom", default = "Meta+Down" },
+  { id = "top-left", label = "Top left quarter", kind = "keys", target = "shortcut:kwin#Window Quick Tile Top Left" },
+  { id = "top-right", label = "Top right quarter", kind = "keys", target = "shortcut:kwin#Window Quick Tile Top Right" },
+  { id = "bottom-left", label = "Bottom left quarter", kind = "keys", target = "shortcut:kwin#Window Quick Tile Bottom Left" },
+  { id = "bottom-right", label = "Bottom right quarter", kind = "keys", target = "shortcut:kwin#Window Quick Tile Bottom Right" },
+]
+
+[[tool]]
+id = "desktop-shortcuts"
+name = "Desktop and overview shortcuts"
+summary = "Overview, showing the desktop and moving between virtual desktops"
+icon = "preferences-desktop-virtual"
+keywords = ["hotkey", "workspace", "expose"]
+options = [
+  { id = "overview", label = "Overview", kind = "keys", target = "shortcut:kwin#Overview", default = "Meta+W" },
+  { id = "grid", label = "Desktop grid", kind = "keys", target = "shortcut:kwin#Grid View", default = "Meta+G" },
+  { id = "show-desktop", label = "Show the desktop", kind = "keys", target = "shortcut:kwin#Show Desktop", default = "Meta+D" },
+  { id = "left", label = "Desktop to the left", kind = "keys", target = "shortcut:kwin#Switch One Desktop to the Left", default = "Meta+Ctrl+Left" },
+  { id = "right", label = "Desktop to the right", kind = "keys", target = "shortcut:kwin#Switch One Desktop to the Right", default = "Meta+Ctrl+Right" },
+  { id = "move-left", label = "Take the window one desktop left", kind = "keys", target = "shortcut:kwin#Window One Desktop to the Left", default = "Meta+Ctrl+Shift+Left" },
+  { id = "move-right", label = "Take the window one desktop right", kind = "keys", target = "shortcut:kwin#Window One Desktop to the Right", default = "Meta+Ctrl+Shift+Right" },
+  { id = "next-screen", label = "Move the window to the next screen", kind = "keys", target = "shortcut:kwin#Window to Next Screen", default = "Meta+Shift+Right" },
+]
+
+[[tool]]
+id = "session-shortcuts"
+name = "Lock and log out shortcuts"
+summary = "Keys for locking the screen and the log-out screen"
+icon = "system-lock-screen"
+keywords = ["hotkey", "lock", "logout"]
+options = [
+  { id = "lock", label = "Lock the screen", kind = "keys", target = "shortcut:ksmserver#Lock Session", default = "Meta+L" },
+  { id = "logout", label = "Log-out screen", kind = "keys", target = "shortcut:ksmserver#Log Out", default = "Ctrl+Alt+Del" },
+]

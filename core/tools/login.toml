@@ -1,0 +1,98 @@
+[category]
+name = "Login and lock"
+icon = "preferences-system-login"
+summary = "Login screen, lock screen, splash and session"
+
+[[tool]]
+id = "sddm-theme"
+name = "Login screen look"
+summary = "Theme, cursor and Num Lock on the SDDM login screen"
+icon = "preferences-desktop-theme-global"
+keywords = ["sddm", "greeter", "display manager"]
+requires = ["/usr/share/sddm/themes"]
+risk = "caution"
+warning = "A broken theme can make the login screen hard to use. The built-in ones are safe."
+recovery = "Press Ctrl+Alt+F3, log in, then run: sudo rm /etc/sddm.conf.d/zz-sulfur.conf && sudo systemctl restart sddm"
+options = [
+  { id = "theme", label = "Theme", kind = "dynamic", source = "sddm-themes", pattern = "name", target = "sys:ini:/etc/sddm.conf.d/zz-sulfur.conf#Theme#Current" },
+  { id = "cursor", label = "Cursor theme", kind = "dynamic", source = "cursors", pattern = "name", target = "sys:ini:/etc/sddm.conf.d/zz-sulfur.conf#Theme#CursorTheme" },
+  { id = "numlock", label = "Num Lock", kind = "enum", choices = ["none|Leave it alone", "on|On", "off|Off"], target = "sys:ini:/etc/sddm.conf.d/zz-sulfur.conf#General#Numlock", default = "none" },
+]
+
+[[tool]]
+id = "autologin"
+name = "Automatic login"
+summary = "Go straight to the desktop without typing a password"
+icon = "system-users"
+keywords = ["sddm", "password", "skip login"]
+requires = ["/usr/share/sddm/themes"]
+risk = "caution"
+warning = "Anyone who switches this computer on gets into your account. Your wallet of saved passwords may still ask for its password."
+recovery = "Press Ctrl+Alt+F3, log in, then run: sudo rm /etc/sddm.conf.d/zz-sulfur.conf"
+options = [
+  { id = "user", label = "Log in as", kind = "text", pattern = "username", target = "sys:ini:/etc/sddm.conf.d/zz-sulfur.conf#Autologin#User", help = "Your user name. Restore the default to turn automatic login off" },
+  { id = "session", label = "Desktop session", kind = "dynamic", source = "sessions", pattern = "name", target = "sys:ini:/etc/sddm.conf.d/zz-sulfur.conf#Autologin#Session", default = "plasma" },
+  { id = "relogin", label = "Log in again after logging out", kind = "bool", target = "sys:ini:/etc/sddm.conf.d/zz-sulfur.conf#Autologin#Relogin", default = "false" },
+]
+
+[[tool]]
+id = "login-users"
+name = "Login screen users"
+summary = "Remember the last user and session on the login screen"
+icon = "system-users"
+keywords = ["sddm", "hide user", "remember"]
+requires = ["/usr/share/sddm/themes"]
+options = [
+  { id = "user", label = "Remember the last user", kind = "bool", target = "sys:ini:/etc/sddm.conf.d/zz-sulfur.conf#Users#RememberLastUser", default = "true" },
+  { id = "session", label = "Remember the last session", kind = "bool", target = "sys:ini:/etc/sddm.conf.d/zz-sulfur.conf#Users#RememberLastSession", default = "true" },
+]
+
+[[tool]]
+id = "lock-screen"
+name = "Screen locking"
+summary = "When the screen locks, and when it needs your password"
+icon = "system-lock-screen"
+keywords = ["password", "timeout", "security", "screensaver"]
+options = [
+  { id = "auto", label = "Lock automatically", kind = "bool", target = "kconfig:kscreenlockerrc#Daemon#Autolock", default = "true" },
+  { id = "timeout", label = "Lock after", kind = "int", min = 1, max = 240, unit = "min", target = "kconfig:kscreenlockerrc#Daemon#Timeout", default = "5" },
+  { id = "resume", label = "Lock after sleeping", kind = "bool", target = "kconfig:kscreenlockerrc#Daemon#LockOnResume", default = "true" },
+  { id = "grace", label = "Unlock without a password for the first", kind = "int", min = 0, max = 300, step = 5, unit = "s", target = "kconfig:kscreenlockerrc#Daemon#LockGrace", default = "5" },
+  { id = "test", label = "Lock now to try it", kind = "action", target = "action:lock-now" },
+]
+
+[[tool]]
+id = "lock-wallpaper"
+name = "Lock screen look"
+summary = "Picture, clock and media controls on the lock screen"
+icon = "preferences-desktop-wallpaper"
+keywords = ["background", "clock", "music controls"]
+options = [
+  { id = "image", label = "Picture", kind = "path", target = "kconfig:kscreenlockerrc#Greeter/Wallpaper/org.kde.image/General#Image", unlisted = "Wallpaper plugin config inside kscreenlockerrc" },
+  { id = "clock", label = "Always show the clock", kind = "bool", target = "kconfig:kscreenlockerrc#Greeter/LnF/General#alwaysShowClock", default = "true", unlisted = "Breeze lock screen option: lookandfeel/contents/lockscreen/config.xml" },
+  { id = "media", label = "Show media controls", kind = "bool", target = "kconfig:kscreenlockerrc#Greeter/LnF/General#showMediaControls", default = "true", unlisted = "Breeze lock screen option: lookandfeel/contents/lockscreen/config.xml" },
+]
+
+[[tool]]
+id = "splash-screen"
+name = "Login splash"
+summary = "The picture shown while your desktop loads"
+icon = "preferences-system-splash"
+keywords = ["ksplash", "loading screen", "startup"]
+options = [
+  { id = "enabled", label = "Show a splash screen", kind = "enum", choices = ["KSplashQML|Yes", "none|No: show the desktop as it loads"], target = "kconfig:ksplashrc#KSplash#Engine", default = "KSplashQML" },
+  { id = "theme", label = "Design", kind = "dynamic", source = "splash", pattern = "name", target = "kconfig:ksplashrc#KSplash#Theme", default = "org.kde.breeze.desktop" },
+  { id = "test", label = "Show it now", kind = "action", target = "action:test-splash" },
+]
+
+[[tool]]
+id = "session"
+name = "Logging out and back in"
+summary = "Reopen your apps, and whether logging out asks first"
+icon = "system-log-out"
+keywords = ["restore session", "startup apps", "confirm logout", "shutdown"]
+options = [
+  { id = "restore", label = "When I log in", kind = "enum", choices = ["restorePreviousLogout|Reopen what was open", "restoreSavedSession|Reopen a session I saved", "emptySession|Start fresh"], target = "kconfig:ksmserverrc#General#loginMode", default = "restorePreviousLogout" },
+  { id = "confirm", label = "Ask before logging out", kind = "bool", target = "kconfig:ksmserverrc#General#confirmLogout", default = "true" },
+  { id = "exclude", label = "Apps never to reopen", kind = "text", target = "kconfig:ksmserverrc#General#excludeApps", help = "Separate names with commas" },
+]
