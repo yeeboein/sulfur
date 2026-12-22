@@ -45,7 +45,7 @@ jobs:
           Fedora) dnf -y install --setopt=install_weak_deps=False git rpm-build python3 plasma-workspace plasma-desktop kwin plasma-breeze spectacle konsole dolphin \
                   xorg-x11-server-Xwayland ImageMagick zsh fish dejavu-sans-fonts dejavu-sans-mono-fonts mesa-dri-drivers glib2 papirus-icon-theme \
                   gsettings-desktop-schemas adwaita-cursor-theme plasma-integration kf6-kconfig util-linux ;;
-          Debian) apt-get update; DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates debhelper devscripts python3 plasma-workspace \
+          Debian) apt-get update; DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates build-essential debhelper devscripts python3 plasma-workspace \
                   plasma-desktop kwin-wayland kwin-x11 kwin-style-breeze breeze kde-spectacle konsole dolphin xvfb xwayland imagemagick zsh fish fonts-dejavu fonts-hack \
                   libgl1-mesa-dri libglib2.0-bin papirus-icon-theme gsettings-desktop-schemas adwaita-icon-theme plasma-integration libkf6config-bin dbus-x11 dbus-daemon ;;
           esac
