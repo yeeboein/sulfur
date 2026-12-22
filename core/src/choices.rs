@@ -12,6 +12,18 @@ fn data_dirs(ctx: &Context) -> Vec<PathBuf> {
     std::iter::once(ctx.data.clone()).chain(system.split(':').map(|d| ctx.system(d))).collect()
 }
 
+/// The sizes in a theme's arrow, from the index at the start of an Xcursor file.
+fn cursor_sizes(theme: &std::path::Path) -> std::collections::BTreeSet<u32> {
+    let bytes = ["default", "left_ptr"].iter().find_map(|n| std::fs::read(theme.join("cursors").join(n)).ok()).unwrap_or_default();
+    let word = |i: usize| bytes.get(i * 4..i * 4 + 4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
+    if !bytes.starts_with(b"Xcur") {
+        return Default::default();
+    }
+    let count = word(3).unwrap_or(0).min(1000) as usize;
+    const IMAGE: u32 = 0xfffd_0002;
+    (0..count).filter(|i| word(4 + i * 3) == Some(IMAGE)).filter_map(|i| word(5 + i * 3)).collect()
+}
+
 /// Entries of `sub` in every data folder. The user's own come first and win.
 fn entries(ctx: &Context, sub: &str) -> Vec<PathBuf> {
     let mut dirs = data_dirs(ctx);
@@ -68,9 +80,15 @@ pub fn list(ctx: &Context, source: &str) -> Vec<Choice> {
                 let is_cursor = p.join("cursors").exists() || p.join("cursors_scalable").exists();
                 let has_icons = ini.get("Icon Theme", "Directories").is_some();
                 let hidden = ini.get("Icon Theme", "Hidden").as_deref() == Some("true");
-                if (source == "cursors" && is_cursor) || (source == "icons" && has_icons && !hidden && stem(&p) != "hicolor") {
+                if (source == "cursors" && is_cursor && !hidden) || (source == "icons" && has_icons && !hidden && stem(&p) != "hicolor") {
                     add(stem(&p), ini.get("Icon Theme", "Name"));
                 }
+            }
+        }
+        "cursor-sizes" => {
+            let theme = crate::program::read(ctx, "cursor-theme").ok().flatten().unwrap_or_else(|| "breeze_cursors".into());
+            for size in entries(ctx, "icons").iter().filter(|p| stem(p) == theme).flat_map(|p| cursor_sizes(p)) {
+                add(size.to_string(), Some(format!("{size} px")));
             }
         }
         "sound-themes" => {

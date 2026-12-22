@@ -122,7 +122,7 @@ impl<'a> Engine<'a> {
     pub fn current(&self, tool: &str, option: &str, scope: Option<&str>) -> Result<(String, bool)> {
         let (_, opt) = self.catalog.option(tool, option)?;
         let target = Target::parse(&opt.target)?;
-        let own = target.read_effective(self.ctx, scope)?;
+        let own = target.read_effective(self.ctx, scope)?.and_then(crate::target::first_value);
         let is_set = own.is_some();
         Ok((own.map_or_else(|| opt.default.clone(), |raw| value::decode(opt, &raw)), is_set))
     }

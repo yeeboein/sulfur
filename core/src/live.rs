@@ -10,7 +10,10 @@ mod bus {
 
     pub fn session() -> Result<&'static Connection> {
         static BUS: OnceLock<Option<Connection>> = OnceLock::new();
-        BUS.get_or_init(|| Connection::session().ok()).as_ref().context("There's no desktop session to talk to")
+        BUS.get_or_init(|| {
+            let builder = zbus::blocking::connection::Builder::session().ok()?;
+            builder.method_timeout(std::time::Duration::from_secs(20)).build().ok()
+        }).as_ref().context("There's no desktop session to talk to")
     }
 
     pub fn eval(script: &str) -> Result<String> {
@@ -59,20 +62,20 @@ mod bus {
     pub fn shortcut(component: &str, action: &str) -> Result<Vec<i32>> {
         let id = vec![component, action, "", ""];
         let reply = session()?.call_method(Some(ACCEL.0), ACCEL.1, Some(ACCEL.2), "shortcutKeys", &(id,))?;
-        let keys: Vec<([i32; 4],)> = reply.body().deserialize()?;
-        Ok(keys.into_iter().map(|k| k.0[0]).filter(|k| *k != 0).collect())
+        let keys: Vec<(Vec<i32>,)> = reply.body().deserialize()?;
+        Ok(keys.iter().filter_map(|k| k.0.first().copied()).filter(|k| *k != 0).collect())
     }
 
     pub fn set_shortcut(component: &str, action: &str, keys: &[i32]) -> Result<()> {
         let id = vec![component, action, "", ""];
-        let keys: Vec<([i32; 4],)> = keys.iter().map(|k| ([*k, 0, 0, 0],)).collect();
+        let keys: Vec<(Vec<i32>,)> = keys.iter().map(|k| (vec![*k, 0, 0, 0],)).collect();
         session()?.call_method(Some(ACCEL.0), ACCEL.1, Some(ACCEL.2), "setForeignShortcutKeys", &(id, keys))?;
         Ok(())
     }
 
     /// Who already uses this key combination? Returns (component, action, friendly name).
     pub fn shortcut_owner(key: i32) -> Result<Option<(String, String, String)>> {
-        let reply = session()?.call_method(Some(ACCEL.0), ACCEL.1, Some(ACCEL.2), "actionList", &(([key, 0, 0, 0],),))?;
+        let reply = session()?.call_method(Some(ACCEL.0), ACCEL.1, Some(ACCEL.2), "actionList", &((vec![key, 0, 0, 0],),))?;
         let id: Vec<String> = reply.body().deserialize()?;
         Ok(match &id[..] {
             [component, action, _, friendly, ..] if !action.is_empty() => {
@@ -155,7 +158,10 @@ pub fn run_hook(ctx: &crate::Context, hook: &str) -> Result<()> {
             let on = crate::target::Target::parse("kconfig:baloofilerc#Basic Settings#Indexing-Enabled")?
                 .read(ctx, None)?
                 .is_none_or(|v| v == "true");
-            ctx.run("balooctl6", &[if on { "enable" } else { "disable" }]).map(drop)
+            // Not `ctx.run`: the indexer it starts would keep the output pipe open for ever.
+            let null = std::process::Stdio::null;
+            std::process::Command::new("balooctl6").arg(if on { "enable" } else { "disable" }).stdin(null()).stdout(null()).stderr(null()).status()?;
+            Ok(())
         }
         other => anyhow::bail!("unknown hook {other}"),
     }

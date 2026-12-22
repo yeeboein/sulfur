@@ -212,19 +212,13 @@ impl Target {
         Ok(match self {
             Target::KConfig { file, group, key } => Ini::load(&ctx.config.join(file))?.get(&in_scope(group, scope), key),
             Target::Konsole { group, key } => Ini::load(&konsole_profile(ctx)?.0)?.get(group, key),
-            Target::Applet { plugins, group, key } => session_value(ctx, &applet_script(plugins, group, &read_js(key)))?,
-            Target::Desktop { group, key } if group == PROPERTY => {
-                session_value(ctx, &format!("var d=desktops()[0]; print(d ? d[{}] : null);", js(key)))?
-            }
-            Target::Desktop { group, key } => session_value(
+            Target::Applet { plugins, group, key } => read_each(ctx, &applets(plugins, group), &format!("w.readConfig({},UNSET)", js(key)))?,
+            Target::Desktop { group, key } if group == PROPERTY => read_each(ctx, DESKTOPS, &format!("w[{}]", js(key)))?,
+            Target::Desktop { group, key } => read_each(ctx, DESKTOPS, &format!("(w.currentConfigGroup=[{}], w.readConfig({},UNSET))", js(group), js(key)))?,
+            Target::Wallpaper { plugin, group, key } => read_each(
                 ctx,
-                &format!("var out=null; desktops().forEach(function(c){{ if(out===null){{ c.currentConfigGroup=[{}]; {} }} }}); print(out);",
-                    js(group), read_js(key)),
-            )?,
-            Target::Wallpaper { plugin, group, key } => session_value(
-                ctx,
-                &format!("var out=null; desktops().forEach(function(c){{ if(out===null){{ c.currentConfigGroup=['Wallpaper',{0},{1}]; {2} }} }}); print(out);",
-                    js(plugin), js(group), read_js(key)),
+                DESKTOPS,
+                &format!("(w.currentConfigGroup=['Wallpaper',{},{}], w.readConfig({},UNSET))", js(plugin), js(group), js(key)),
             )?,
             Target::Panel(prop) => session_value(
                 ctx,
@@ -303,23 +297,15 @@ impl Target {
                 }
             }
             Target::Konsole { group, key } => write_konsole(ctx, group, key, value)?,
-            Target::Applet { plugins, group, key } => {
-                session_run(ctx, &applet_script(plugins, group, &write_js(key, or_fallback)))?;
+            Target::Applet { plugins, group, key } => write_each(ctx, &applets(plugins, group), &write_js(key), value, fallback)?,
+            Target::Desktop { group, key } if group == PROPERTY => write_each(ctx, DESKTOPS, &format!("w[{}]=v;", js(key)), value, fallback)?,
+            Target::Desktop { group, key } => {
+                write_each(ctx, DESKTOPS, &format!("w.currentConfigGroup=[{}]; {}", js(group), write_js(key)), value, fallback)?;
             }
-            Target::Desktop { group, key } if group == PROPERTY => session_run(
-                ctx,
-                &format!("var n=0; desktops().forEach(function(d){{ d[{}]={}; n++; }}); print(n);", js(key), js(or_fallback)),
-            )?,
-            Target::Desktop { group, key } => session_run(
-                ctx,
-                &format!("var out=0; desktops().forEach(function(w){{ w.currentConfigGroup=[{}]; {} }}); print(out);",
-                    js(group), write_js(key, or_fallback)),
-            )?,
-            Target::Wallpaper { plugin, group, key } => session_run(
-                ctx,
-                &format!("var out=0; desktops().forEach(function(w){{ w.currentConfigGroup=['Wallpaper',{0},{1}]; {2} }}); print(out);",
-                    js(plugin), js(group), write_js(key, or_fallback)),
-            )?,
+            Target::Wallpaper { plugin, group, key } => {
+                let body = format!("w.currentConfigGroup=['Wallpaper',{},{}]; {}", js(plugin), js(group), write_js(key));
+                write_each(ctx, DESKTOPS, &body, value, fallback)?;
+            }
             Target::Panel(prop) => {
                 let literal = match or_fallback {
                     v if v == "true" || v == "false" || v.parse::<i64>().is_ok() => v.to_owned(),
@@ -475,33 +461,77 @@ fn write_font(ctx: &Context, name: &str, value: Option<&str>) -> Result<()> {
 
 // ---- Plasma's scripting interface ----
 
-fn read_js(key: &str) -> String {
-    format!("var v=c.readConfig({0},{1}); if(String(v)!=={1}) out=String(v); else if(out===null) out={1};", js(key), js(UNSET))
+// One option can live in several places at once: a wallpaper per screen, a clock per panel.
+// Reading gives one value if they all agree. If not, it gives a list, so undo can put each
+// one back as it was.
+
+const EACH: &str = "each:";
+pub(crate) const DESKTOPS: &str = "desktops().forEach(visit);";
+
+fn write_js(key: &str) -> String {
+    format!("w.writeConfig({},v); w.reloadConfig();", js(key))
 }
 
-fn write_js(key: &str, value: &str) -> String {
-    format!("w.writeConfig({},{}); w.reloadConfig(); out=(out||0)+1;", js(key), js(value))
-}
-
-/// Runs `body` for every widget of the given types, including inside the system tray.
-fn applet_script(plugins: &[String], group: &str, body: &str) -> String {
+/// Calls `visit` for every widget of the given types, including the system tray's insides.
+fn applets(plugins: &[String], group: &str) -> String {
     format!(
-        "var out=null; var want={}; \
-         function visit(w){{ var c=w; w.currentConfigGroup=[{}]; {body} }} \
+        "var want={0}; function found(w){{ w.currentConfigGroup=[{1}]; visit(w); }} \
          panels().concat(desktops()).forEach(function(box){{ box.widgets().forEach(function(w){{ \
-           if(want.indexOf(w.type)>=0) visit(w); \
+           if(want.indexOf(w.type)>=0) found(w); \
            if(w.type==='org.kde.plasma.systemtray' && want.indexOf('org.kde.plasma.private.systemtray')>=0){{ \
-             w.currentConfigGroup=[]; var tray=desktopById(w.readConfig('SystrayContainmentId')); if(tray) visit(tray); }} \
-         }}); }}); print(out);",
+             w.currentConfigGroup=[]; var tray=desktopById(w.readConfig('SystrayContainmentId')); if(tray) found(tray); }} \
+         }}); }});",
         serde_json::to_string(plugins).expect("strings always serialise"),
         js(group)
     )
 }
 
+/// `places` calls `visit(w)`; `value` is an expression using `w`.
+pub(crate) fn read_each(ctx: &Context, places: &str, value: &str) -> Result<Option<String>> {
+    ensure!(ctx.live, "Plasma isn't running");
+    let script = format!(
+        "var UNSET={}; var out=[]; function visit(w){{ var v=String({value}); out.push(v===UNSET ? null : v); }} {places} print(JSON.stringify(out));",
+        js(UNSET)
+    );
+    let text = live::eval(&script)?;
+    let values: Vec<Option<String>> = serde_json::from_str(&text).with_context(|| format!("Plasma reported: {text}"))?;
+    let first = values.first().context(MISSING)?;
+    Ok(if values.iter().all(|v| v == first) { first.clone() } else { Some(format!("{EACH}{text}")) })
+}
+
+/// `body` stores `v` in `w`.
+pub(crate) fn write_each(ctx: &Context, places: &str, body: &str, value: Option<&str>, fallback: &str) -> Result<()> {
+    ensure!(ctx.live, "Plasma isn't running");
+    let values: Vec<Option<String>> = match value.and_then(|v| v.strip_prefix(EACH)) {
+        Some(list) => serde_json::from_str(list)?,
+        None => vec![value.map(str::to_owned)],
+    };
+    let values: Vec<String> = values.into_iter().map(|v| v.unwrap_or_else(|| fallback.to_owned())).collect();
+    let script = format!(
+        "var all={}; var n=0; function visit(w){{ var v=all[Math.min(n,all.length-1)]; {body} n++; }} {places} print(n);",
+        serde_json::to_string(&values)?
+    );
+    match live::eval(&script)?.as_str() {
+        "0" => bail!(MISSING),
+        n if n.parse::<u32>().is_ok() => Ok(()),
+        error => bail!("Plasma reported: {error}"),
+    }
+}
+
+/// Something to show for a setting: the first one, if there are several.
+pub fn first_value(raw: String) -> Option<String> {
+    match raw.strip_prefix(EACH) {
+        Some(list) => serde_json::from_str::<Vec<Option<String>>>(list).ok()?.into_iter().next()?,
+        None => Some(raw),
+    }
+}
+
+const MISSING: &str = "You don't have this on your desktop or panels";
+
 fn session_value(ctx: &Context, script: &str) -> Result<Option<String>> {
     ensure!(ctx.live, "Plasma isn't running");
     match live::eval(script)?.as_str() {
-        "null" | "undefined" => bail!("You don't have this on your desktop or panels"),
+        "" | "null" | "undefined" => bail!(MISSING),
         UNSET => Ok(None),
         value => Ok(Some(value.to_owned())),
     }
@@ -510,7 +540,7 @@ fn session_value(ctx: &Context, script: &str) -> Result<Option<String>> {
 fn session_run(ctx: &Context, script: &str) -> Result<()> {
     ensure!(ctx.live, "Plasma isn't running");
     match live::eval(script)?.as_str() {
-        "null" | "0" => bail!("You don't have this on your desktop or panels"),
+        "" | "null" | "0" => bail!(MISSING),
         other if other.parse::<u32>().is_ok() => Ok(()),
         error => bail!("Plasma reported: {error}"),
     }
@@ -571,6 +601,14 @@ fn write_konsole(ctx: &Context, group: &str, key: &str, value: Option<&str>) -> 
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn several_values_show_the_first() {
+        use super::first_value;
+        assert_eq!(first_value("a".into()).as_deref(), Some("a"));
+        assert_eq!(first_value("each:[\"b\",\"c\"]".into()).as_deref(), Some("b"));
+        assert_eq!(first_value("each:[null,\"c\"]".into()), None);
+    }
+
     use super::*;
 
     #[test]

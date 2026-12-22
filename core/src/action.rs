@@ -35,8 +35,7 @@ pub fn run(ctx: &Context, name: &str) -> Result<String> {
     Ok(match name {
         "restart-plasma" => {
             if ctx.run("systemctl", &["--user", "restart", "plasma-plasmashell.service"]).is_err() {
-                ctx.run("plasmashell", &["--replace", "--no-respawn", "--version"])?;
-                ctx.run("kstart", &["plasmashell", "--replace"])?;
+                ctx.run("kstart", &["--", "plasmashell", "--replace"])?;
             }
             "Panels and desktop restarted".into()
         }

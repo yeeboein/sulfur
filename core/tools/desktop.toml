@@ -9,7 +9,6 @@ name = "Wallpaper"
 summary = "Choose a picture and how it fills the screen"
 icon = "preferences-desktop-wallpaper"
 keywords = ["background", "picture", "image", "photo"]
-requires = ["plasma-apply-wallpaperimage"]
 options = [
   { id = "image", label = "Picture", kind = "path", target = "program:wallpaper-image", help = "Used on every screen" },
   { id = "fill", label = "Fit", kind = "enum", choices = ["2|Fill the screen", "1|Fit inside", "0|Stretch", "6|Centre", "3|Tile"], target = "wallpaper:org.kde.image#General#FillMode", default = "2" },

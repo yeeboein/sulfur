@@ -102,7 +102,8 @@ pub struct Opt {
     #[serde(default)]
     pub unlisted: String,
     /// Filled in from the schema: Plasma (or app) versions that have this setting.
-    #[serde(skip_deserializing)]
+    /// Tool files may set `since` themselves when an older version has it but gets it wrong.
+    #[serde(default)]
     pub since: Option<String>,
     #[serde(skip_deserializing)]
     pub until: Option<String>,
@@ -252,7 +253,7 @@ fn prepare(tool: &mut Tool) -> Result<()> {
             crate::value::check(opt, &opt.default).with_context(|| format!("default of {}", opt.id))?;
         }
         if let Some(entry) = target.schema_key(tool.scope).and_then(|k| schema().get(&k)) {
-            opt.since = Some(entry.since.clone());
+            opt.since.get_or_insert_with(|| entry.since.clone());
             opt.until = entry.until.clone();
         }
     }

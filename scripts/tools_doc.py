@@ -27,9 +27,11 @@ def load():
     if len(sys.argv) < 2:
         return json.loads(SAVED.read_text(encoding="utf-8"))
     runs = {}
-    for path in sorted(pathlib.Path(sys.argv[1]).glob("results-*/*/results.json")):
-        distro, session = path.parts[-3].removeprefix("results-"), path.parts[-2]
-        runs[f"{distro} {session}"] = json.loads(path.read_text(encoding="utf-8"))
+    base = pathlib.Path(sys.argv[1])
+    for path in sorted(base.rglob("results.json")):
+        distro, session = path.relative_to(base).parts[:2]
+        name = f"{distro.removeprefix('results-')} {session}"
+        runs.setdefault(name, {}).update(json.loads(path.read_text(encoding="utf-8")))
     assert runs, "no results found"
     SAVED.write_text(json.dumps(runs, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return runs

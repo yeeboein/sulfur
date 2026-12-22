@@ -47,7 +47,10 @@ Kirigami.AbstractApplicationWindow {
     // ---- State shared by the pages ----
 
     readonly property var catalog: askNow("catalog", {})
-    readonly property var toolsById: Object.fromEntries(catalog.tools.map(t => [t.id, t]))
+    readonly property var toolsById: catalog.tools.reduce((all, t) => {
+        all[t.id] = t;
+        return all;
+    }, {})
     property var prefs: askNow("prefs", {})
     property var system: ({ problems: {}, live: true })
     /// Changes chosen but not applied yet, by "tool/option/scope".
@@ -94,6 +97,15 @@ Kirigami.AbstractApplicationWindow {
             delete next[k];
         } else {
             next[k] = { tool: tool, option: option, scope: scope, value: value };
+        }
+        pending = next;
+    }
+    function forget(tool) {
+        const next = {};
+        for (const k in pending) {
+            if (pending[k].tool !== tool) {
+                next[k] = pending[k];
+            }
         }
         pending = next;
     }

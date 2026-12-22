@@ -29,7 +29,7 @@ scope = "panel"
 preview = "panel"
 options = [
   { id = "hiding", label = "Visibility", kind = "enum", choices = ["none|Always visible", "autohide|Hide until I touch the edge", "dodgewindows|Hide when a window touches it", "windowsgobelow|Let windows go underneath"], target = "panel:hiding", default = "none" },
-  { id = "opacity", label = "Transparency", kind = "enum", choices = ["adaptive|Solid when a window touches it", "opaque|Always solid", "translucent|Always see-through"], target = "panel:opacity", default = "adaptive" },
+  { id = "opacity", label = "Transparency", kind = "enum", choices = ["adaptive|Solid when a window touches it", "opaque|Always solid", "translucent|Always see-through"], target = "panel:opacity", since = "6.8", default = "adaptive" },
 ]
 
 [[tool]]

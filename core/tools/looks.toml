@@ -113,7 +113,7 @@ keywords = ["pointer", "mouse", "arrow"]
 requires = ["plasma-apply-cursortheme"]
 options = [
   { id = "theme", label = "Theme", kind = "dynamic", source = "cursors", pattern = "name", target = "program:cursor-theme", default = "breeze_cursors" },
-  { id = "size", label = "Size", kind = "int", min = 12, max = 128, step = 4, unit = "px", target = "program:cursor-size", default = "24" },
+  { id = "size", label = "Size", kind = "dynamic", source = "cursor-sizes", pattern = "number", help = "Themes only come in certain sizes", target = "program:cursor-size", default = "24" },
 ]
 note = "Apps that are already open may keep the old cursor until they're restarted"
 

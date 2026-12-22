@@ -131,8 +131,10 @@ pub fn read(ctx: &Context, name: &str) -> Result<Option<String>> {
         "cursor-size" => config(ctx, "kcminputrc", "Mouse", "cursorSize"),
         "plasma-style" => config(ctx, "plasmarc", "Theme", "name"),
         "wallpaper-image" => {
-            let t = crate::target::Target::parse("wallpaper:org.kde.image#General#Image")?;
-            Ok(t.read(ctx, None).ok().flatten().map(|v| v.trim_start_matches("file://").to_owned()))
+            // Other wallpaper types come back as "plugin:<name>", so undo can switch back to them.
+            let value = "(w.wallpaperPlugin!=='org.kde.image' ? 'plugin:'+w.wallpaperPlugin : \
+                (w.currentConfigGroup=['Wallpaper','org.kde.image','General'], String(w.readConfig('Image',UNSET)).replace('file://','')))";
+            crate::target::read_each(ctx, crate::target::DESKTOPS, value)
         }
         "power-profile" => ctx.run("powerprofilesctl", &["get"]).map(Some),
         "hostname" => Ok(fs::read_to_string(ctx.system("/etc/hostname")).ok().map(|t| t.trim().to_owned())),
@@ -223,8 +225,10 @@ pub fn write(ctx: &Context, name: &str, value: Option<&str>, fallback: &str) -> 
         }
         "plasma-style" => ctx.run("plasma-apply-desktoptheme", &[v])?,
         "wallpaper-image" => {
-            ensure!(!v.is_empty(), "Choose a picture first");
-            ctx.run("plasma-apply-wallpaperimage", &[v])?
+            ensure!(value != Some(""), "Choose a picture first");
+            let body = "if(v.indexOf('plugin:')===0){ w.wallpaperPlugin=v.slice(7); } else { w.wallpaperPlugin='org.kde.image'; \
+                w.currentConfigGroup=['Wallpaper','org.kde.image','General']; w.writeConfig('Image', v==='' ? '' : 'file://'+v); w.reloadConfig(); }";
+            return crate::target::write_each(ctx, crate::target::DESKTOPS, body, value, "");
         }
         "power-profile" => ctx.run("powerprofilesctl", &["set", v])?,
         "hostname" => {
@@ -252,6 +256,12 @@ pub fn write(ctx: &Context, name: &str, value: Option<&str>, fallback: &str) -> 
 
 fn write_accent(ctx: &Context, value: Option<&str>) -> Result<()> {
     if let Some(color) = value {
+        // The program recolours everything but doesn't remember the accent, so do that here.
+        let [r, g, b] = [1, 3, 5].map(|i| color.get(i..i + 2).and_then(|h| u8::from_str_radix(h, 16).ok()).unwrap_or(0));
+        let path = ctx.config.join("kdeglobals");
+        let mut ini = Ini::load(&path)?;
+        ini.set("General", "AccentColor", &format!("{r},{g},{b}"));
+        ini.save(&path)?;
         ctx.run("plasma-apply-colorscheme", &["--accent-color", color])?;
         return Ok(());
     }

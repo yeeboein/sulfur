@@ -88,7 +88,7 @@ Page {
                 app.busy = true;
                 app.ask("restoreDefaults", { tool: app.toolId, scope: page.scope }, r => {
                     app.busy = false;
-                    app.pending = Object.fromEntries(Object.entries(app.pending).filter(([, c]) => c.tool !== app.toolId));
+                    app.forget(app.toolId);
                     app.changed(r, "Defaults restored");
                 }, e => {
                     app.busy = false;

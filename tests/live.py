@@ -2,7 +2,7 @@
 """Tries every option on a running system and checks the result without trusting Sulfur.
 
 For each option: remember the value, change it, ask KDE (or the program concerned) what it
-sees, undo, and check the old value is back. Usage: live.py wayland|x11|system results.json
+sees, undo, and check the old value is back. Usage: live.py wayland|x11|system results.json [part/parts]
 """
 
 import json
@@ -12,6 +12,7 @@ import subprocess
 import sys
 
 KIND, OUT = sys.argv[1], sys.argv[2]
+PART, PARTS = map(int, (sys.argv[3] if len(sys.argv) > 3 else "0/1").split("/"))
 CLI = "sulfur-cli"
 
 
@@ -107,6 +108,10 @@ def observe(opt, scope):
         plugins, group, key = parts
         js = f"""var r='<none>'; panels().forEach(function(p){{ p.widgets().forEach(function(w){{
             if ({json.dumps(plugins.split(','))}.indexOf(w.type)>=0) {{ w.currentConfigGroup=[{json.dumps(group)}]; r=w.readConfig({json.dumps(key)},'<unset>'); }} }}) }}); print(r)"""
+        if "systemtray" in plugins[0]:
+            # Not reachable as a widget, so look in the file Plasma saves.
+            path = os.path.expanduser("~/.config/plasma-org.kde.plasma.desktop-appletsrc")
+            return "read", "\n".join(l for l in open(path) if l.startswith(key + "="))
         return "live", script(js)
     if kind in ("desktop", "wallpaper"):
         if parts[0] == "@":
@@ -161,6 +166,8 @@ def needs_root(opt):
 
 def try_option(tool, opt, scope):
     where = [tool["id"], opt["id"]]
+    if tool["id"] == "prompt" and opt["id"] != "style":
+        cli("set", "prompt", "style", "full")  # the other options only matter with a style
     tail = [scope] if scope else []
     before = cli("get", *where, *tail)
     value = sample(opt, before)
@@ -201,7 +208,7 @@ def main():
     subprocess.run(["sh", "-c", "command -v magick >/dev/null && magick -size 64x64 xc:orange /tmp/sulfur-test.png || convert -size 64x64 xc:orange /tmp/sulfur-test.png || cp /usr/share/icons/hicolor/scalable/apps/io.github.yeeboein.sulfur.svg /tmp/sulfur-test.png"])
     catalog = json.loads(cli("catalog"))
     results = {}
-    for tool in catalog["tools"]:
+    for tool in catalog["tools"][PART::PARTS]:
         problem = next((l[2:] for l in cli("show", tool["id"]).splitlines() if l.startswith("! ")), None)
         scope = {"panel": "0", "power": "AC", None: None}[tool["scope"]]
         for opt in tool["options"]:
@@ -224,7 +231,7 @@ def main():
                     level, note = try_option(tool, opt, scope)
                 except RuntimeError as e:
                     note = str(e)
-                    unavailable = any(s in note for s in ("isn't available", "needs Plasma", "Needs", "don't have", "isn't on", "added in", "removed in", "isn't installed"))
+                    unavailable = any(s in note for s in ("isn't available", "needs Plasma", "Needs", "You don't have this", "don't have", "isn't on", "added in", "removed in", "isn't installed"))
                     level = "skipped" if unavailable else "failed"
             results[name] = {"level": level, "note": note[:400]}
             if level == "failed":

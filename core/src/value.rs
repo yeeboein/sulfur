@@ -69,6 +69,7 @@ fn matches(pattern: &str, value: &str) -> bool {
             value == "auto" || value.split_once('x').is_some_and(|(w, h)| [w, h].iter().all(|p| p.parse::<u16>().is_ok()))
         }
         "kernel" => value.chars().all(|c| c.is_ascii_alphanumeric() || " ._-=,:/".contains(c)),
+        "number" => all(|c| c.is_ascii_digit()),
         "username" => all(|c| c.is_ascii_alphanumeric() || "._-".contains(c)) && !value.starts_with('-'),
         "file" => value.starts_with('/') && !value.contains("..") && all(|c| c.is_alphanumeric() || " ._-/+".contains(c)),
         "icon" => all(|c| c.is_alphanumeric() || " ._-/+".contains(c)),

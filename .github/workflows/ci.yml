@@ -59,10 +59,7 @@ jobs:
   distro:
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
-    container:
-      image: ${{ matrix.image }}
-      options: --security-opt seccomp=unconfined --cap-add SYS_NICE
-    timeout-minutes: 60
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -73,61 +70,38 @@ jobs:
             image: fedora:latest
           - name: Debian
             image: debian:trixie
-    env:
-      CARGO_TERM_COLOR: never
     steps:
-      - name: Install Plasma and build tools
-        run: |
-          case "${{ matrix.name }}" in
-          Arch) pacman -Syu --noconfirm --needed git base-devel python plasma-workspace plasma-desktop kwin breeze spectacle konsole dolphin \
-                  xorg-xwayland imagemagick zsh fish ttf-dejavu ttf-hack mesa glib2 papirus-icon-theme gsettings-desktop-schemas adwaita-cursors plasma-integration ;;
-          Fedora) dnf -y install --setopt=install_weak_deps=False git rpm-build python3 plasma-workspace plasma-desktop kwin plasma-breeze spectacle konsole dolphin \
-                  xorg-x11-server-Xwayland ImageMagick zsh fish dejavu-sans-fonts dejavu-sans-mono-fonts mesa-dri-drivers glib2 papirus-icon-theme \
-                  gsettings-desktop-schemas adwaita-cursor-theme plasma-integration kf6-kconfig util-linux dbus-daemon procps-ng ;;
-          Debian) apt-get update; DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates build-essential debhelper devscripts python3 plasma-workspace \
-                  plasma-desktop kwin-wayland kwin-x11 kwin-style-breeze breeze kde-spectacle konsole dolphin xvfb xwayland imagemagick zsh fish fonts-dejavu fonts-hack \
-                  libgl1-mesa-dri libglib2.0-bin papirus-icon-theme gsettings-desktop-schemas adwaita-icon-theme plasma-integration libkf6config-bin dbus-x11 dbus-daemon ;;
-          esac
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Install Sulfur's own dependencies
+      - name: Create a virtual graphics card # KWin refuses to run without one
         run: |
-          git config --global --add safe.directory '*'
-          deps=$(sh packaging/deps.sh)
-          case "${{ matrix.name }}" in
-          Arch) pacman -S --noconfirm --needed $deps ;;
-          Fedora) dnf -y install $deps ;;
-          Debian) DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $deps ;;
-          esac
-          useradd -m tester
-          chown -R tester .
+          sudo apt-get update
+          sudo apt-get install -y "linux-modules-extra-$(uname -r)"
+          sudo modprobe vgem
+          sudo chmod 666 /dev/dri/*
+          ls -l /dev/dri
       - uses: actions/cache@v4
         with:
-          path: /home/tester/.cargo/registry
+          path: ~/box-cargo
           key: cargo-${{ matrix.name }}-${{ hashFiles('Cargo.lock') }}
-      - name: Build the package
+      - name: Install Plasma and build tools
         run: |
-          chown -R tester /home/tester
-          runuser -u tester -- git config --global --add safe.directory '*'
-          runuser -u tester -- env HOME=/home/tester CARGO_HOME=/home/tester/.cargo sh packaging/build.sh
-      - name: Install the package
+          mkdir -p ~/box-cargo
+          docker run -d --name box --security-opt seccomp=unconfined --cap-add SYS_NICE --device /dev/dri --shm-size 1g \
+            -v "$PWD:/work" -v ~/box-cargo:/home/tester/.cargo -w /work -e CARGO_TERM_COLOR=never ${{ matrix.image }} sleep infinity
+          docker exec box sh tests/container.sh setup
+      - name: Build and install the package
         id: install
-        run: |
-          case "${{ matrix.name }}" in
-          Arch) pacman -U --noconfirm dist/*.pkg.tar.zst ;;
-          Fedora) dnf -y install dist/*.rpm ;;
-          Debian) apt-get install -y ./dist/*.deb ;;
-          esac
-          sulfur-cli --version
+        run: docker exec box sh tests/container.sh package
       - name: Plasma on Wayland
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: runuser -u tester -- env HOME=/home/tester bash tests/session.sh wayland results/wayland
+        run: docker exec box sh tests/container.sh session wayland
       - name: Plasma on X11 # Plasma 6.8 dropped its X11 session, so only older releases have one
         if: ${{ !cancelled() && steps.install.outcome == 'success' && matrix.name == 'Debian' }}
-        run: |
-          mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix
-          runuser -u tester -- env HOME=/home/tester bash tests/session.sh x11 results/x11
+        run: docker exec box sh tests/container.sh session x11
+      - name: Let the runner read the results
+        if: ${{ !cancelled() }}
+        run: sudo chown -R "$USER" . ~/box-cargo
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
