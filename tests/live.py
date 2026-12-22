@@ -8,6 +8,7 @@ sees, undo, and check the old value is back. Usage: live.py wayland|x11|system r
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -153,7 +154,7 @@ def observe(opt, scope):
     if opt["target"] == "program:ntp":
         return "live", run("timedatectl", "show", "-p", "NTP")[1]
     if opt["target"] == "program:plymouth-theme":
-        return "live", run("plymouth-set-default-theme")[1]
+        return "live", os.path.realpath("/usr/share/plymouth/themes/default.plymouth") if shutil.which("update-alternatives") else run("plymouth-set-default-theme")[1]
     if opt["target"] == "program:power-profile":
         return "live", run("powerprofilesctl", "get")[1]
     return "self", None

@@ -329,6 +329,7 @@ impl Target {
             Target::Sys { format: Format::Ini, path, group, key } => {
                 edit_ini(&ctx.system(path), group, key, value, path.contains(OWN_FILE))?;
             }
+            Target::Sys { format: Format::Sysctl, path, key, .. } => write_sysctl(ctx, &ctx.system(path), key, value)?,
             Target::Sys { format, path, key, .. } => edit_kv(&ctx.system(path), *format, key, value)?,
             Target::Unit { name, user } => {
                 let mut args = vec![if or_fallback == "true" { "enable" } else { "disable" }, "--now", name];
@@ -400,6 +401,31 @@ fn read_kv(text: &str, format: Format, key: &str) -> Option<String> {
         }
     }
     Some(value.to_owned())
+}
+
+/// The kernel only forgets a setting when it restarts, so the value it had before Sulfur's first
+/// change is kept as a comment next to ours, and handed back when ours goes.
+fn write_sysctl(ctx: &Context, path: &std::path::Path, key: &str, value: Option<&str>) -> Result<()> {
+    let running = ctx.system(&format!("/proc/sys/{}", key.replace('.', "/")));
+    let note = format!("# before: {key}");
+    let text = read_text(path)?;
+    if value.is_some() {
+        if read_kv(&text, Format::Sysctl, key).is_none() {
+            if let Ok(before) = std::fs::read_to_string(&running) {
+                edit_kv(path, Format::Sysctl, &note, Some(before.trim()))?;
+            }
+        }
+        return edit_kv(path, Format::Sysctl, key, value);
+    }
+    edit_kv(path, Format::Sysctl, key, None)?;
+    if let Some(before) = read_kv(&text, Format::Sysctl, &note) {
+        edit_kv(path, Format::Sysctl, &note, None)?;
+        if running.exists() {
+            // Some settings can't be relaxed while running. Those change back at the next start.
+            let _ = std::fs::write(&running, before);
+        }
+    }
+    Ok(())
 }
 
 fn edit_kv(path: &std::path::Path, format: Format, key: &str, value: Option<&str>) -> Result<()> {

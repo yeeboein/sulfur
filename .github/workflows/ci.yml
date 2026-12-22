@@ -29,7 +29,7 @@ jobs:
       - name: Install things to configure
         run: |
           sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends sddm plymouth plymouth-themes bluez cups modemmanager avahi-daemon \
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends sddm sddm-theme-breeze plymouth plymouth-themes bluez cups modemmanager avahi-daemon \
             network-manager systemd-zram-generator systemd-coredump systemd-resolved polkitd pkexec
       - name: Install the command line and helper
         run: |

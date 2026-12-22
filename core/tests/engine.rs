@@ -147,6 +147,21 @@ fn every_system_file_option_applies_and_undoes() {
 }
 
 #[test]
+fn undoing_a_kernel_setting_reaches_the_running_kernel() {
+    let (_dir, ctx) = sandbox();
+    let running = ctx.system("/proc/sys/vm/swappiness");
+    fs::create_dir_all(running.parent().unwrap()).unwrap();
+    fs::write(&running, "60\n").unwrap();
+    let target = Target::parse("sys:sysctl:/etc/sysctl.d/99-sulfur.conf#vm.swappiness").unwrap();
+    target.write(&ctx, None, Some("10"), "").unwrap();
+    fs::write(&running, "10\n").unwrap(); // what `sysctl -p` does
+    target.write(&ctx, None, Some("20"), "").unwrap();
+    target.write(&ctx, None, None, "").unwrap();
+    assert_eq!(fs::read_to_string(&running).unwrap(), "60");
+    assert!(!ctx.system("/etc/sysctl.d/99-sulfur.conf").exists());
+}
+
+#[test]
 fn helper_refuses_anything_outside_the_catalogue() {
     let (_dir, ctx) = sandbox();
     let engine = Engine::new(&ctx);

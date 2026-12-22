@@ -139,7 +139,7 @@ pub fn read(ctx: &Context, name: &str) -> Result<Option<String>> {
         "power-profile" => ctx.run("powerprofilesctl", &["get"]).map(Some),
         "hostname" => Ok(fs::read_to_string(ctx.system("/etc/hostname")).ok().map(|t| t.trim().to_owned())),
         "ntp" => Ok(Some((ctx.run("timedatectl", &["show", "-p", "NTP", "--value"])? == "yes").to_string())),
-        "plymouth-theme" => ctx.run(&plymouth(ctx)?, &[]).map(Some),
+        "plymouth-theme" => read_plymouth(ctx),
         "charge-limit" => {
             let text = fs::read_to_string(ctx.system(CHARGE_RULE)).unwrap_or_default();
             Ok(text.split_whitespace().last().map(str::to_owned))
@@ -155,9 +155,17 @@ pub fn read(ctx: &Context, name: &str) -> Result<Option<String>> {
     }
 }
 
-fn plymouth(ctx: &Context) -> Result<String> {
-    let path = ctx.find_program("plymouth-set-default-theme").context("Plymouth isn't installed")?;
-    Ok(path.display().to_string())
+const SPLASHES: &str = "/usr/share/plymouth/themes";
+/// Every distro but Ubuntu has this. Ubuntu picks the theme with update-alternatives.
+const SPLASH_TOOL: &str = "plymouth-set-default-theme";
+
+fn read_plymouth(ctx: &Context) -> Result<Option<String>> {
+    if let Some(tool) = ctx.find_program(SPLASH_TOOL) {
+        return ctx.run(&tool.display().to_string(), &[]).map(Some);
+    }
+    let link = ctx.system(SPLASHES).join("default.plymouth");
+    let theme = fs::canonicalize(link).context("Plymouth isn't installed")?;
+    Ok(theme.file_stem().map(|s| s.to_string_lossy().into_owned()))
 }
 
 pub fn write(ctx: &Context, name: &str, value: Option<&str>, fallback: &str) -> Result<()> {
@@ -241,10 +249,17 @@ pub fn write(ctx: &Context, name: &str, value: Option<&str>, fallback: &str) -> 
         }
         "ntp" => ctx.run("timedatectl", &["set-ntp", v])?,
         "plymouth-theme" => {
-            let tool = plymouth(ctx)?;
-            let known = ctx.run(&tool, &["--list"])?;
-            ensure!(known.lines().any(|l| l.trim() == v), "There's no boot splash called \"{v}\"");
-            ctx.run(&tool, &["-R", v])?
+            let file = format!("{SPLASHES}/{v}/{v}.plymouth");
+            ensure!(!v.contains('/') && ctx.system(&file).exists(), "There's no boot splash called \"{v}\"");
+            match ctx.find_program(SPLASH_TOOL) {
+                Some(tool) => ctx.run(&tool.display().to_string(), &["-R", v])?,
+                None => {
+                    let link = format!("{SPLASHES}/default.plymouth");
+                    ctx.run("update-alternatives", &["--install", &link, "default.plymouth", &file, "10"])?;
+                    ctx.run("update-alternatives", &["--set", "default.plymouth", &file])?;
+                    ctx.run("update-initramfs", &["-u"])?
+                }
+            }
         }
         "charge-limit" => return write_charge_limit(ctx, value),
         // Empty clears it, so the time in loader.conf counts again.
@@ -352,7 +367,11 @@ pub fn run_system_hook(ctx: &Context, hook: &str) -> Result<()> {
             let own = "/etc/sysctl.d/99-sulfur.conf";
             if ctx.system(own).exists() { ctx.run("sysctl", &["-p", own]).map(drop) } else { Ok(()) }
         }
-        "journald" => ctx.run("systemctl", &["restart", "systemd-journald"]).map(drop),
+        "journald" => {
+            // systemd refuses a service that restarts too often, which a few quick changes would hit.
+            let _ = ctx.run("systemctl", &["reset-failed", "systemd-journald.service", "systemd-journald.socket", "systemd-journald-dev-log.socket"]);
+            ctx.run("systemctl", &["restart", "systemd-journald"]).map(drop)
+        }
         // Restarting logind would end the session; reloading is safe.
         "logind" => ctx.run("systemctl", &["reload", "systemd-logind"]).map(drop),
         "resolved" => ctx.run("systemctl", &["try-restart", "systemd-resolved"]).map(drop),
