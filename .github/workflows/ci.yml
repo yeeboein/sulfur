@@ -5,6 +5,9 @@ on:
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 
@@ -22,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: ${{ matrix.image }}
-      options: --security-opt seccomp=unconfined
+      options: --security-opt seccomp=unconfined --cap-add SYS_NICE
     timeout-minutes: 60
     strategy:
       fail-fast: false

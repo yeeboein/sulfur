@@ -21,7 +21,7 @@ wait_for() { # name on the session bus
         sleep 0.5
     done
     echo "$1 never started" >&2
-    tail -40 "$out"/{kwin,plasmashell}.log >&2
+    for log in kwin plasmashell; do echo "-- $log"; tail -n 40 "$out/$log.log"; done >&2
     exit 1
 }
 
