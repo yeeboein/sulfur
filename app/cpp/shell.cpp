@@ -6,8 +6,6 @@
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
-#include <QTimer>
-#include <QQuickWindow>
 
 static KColorSchemeManager *schemes = nullptr;
 
