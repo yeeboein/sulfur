@@ -76,6 +76,7 @@ jobs:
           runuser -u tester -- git config --global --add safe.directory '*'
           runuser -u tester -- env HOME=/home/tester CARGO_HOME=/home/tester/.cargo sh packaging/build.sh
       - name: Install the package
+        id: install
         run: |
           case "${{ matrix.name }}" in
           Arch) pacman -U --noconfirm dist/*.pkg.tar.zst ;;
@@ -84,15 +85,15 @@ jobs:
           esac
           sulfur-cli --version
       - name: Plasma on Wayland
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: runuser -u tester -- env HOME=/home/tester bash tests/session.sh wayland results/wayland
       - name: Plasma on X11 # Plasma 6.8 dropped its X11 session, so only older releases have one
-        if: ${{ !cancelled() && matrix.name == 'Debian' }}
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && matrix.name == 'Debian' }}
         run: |
           mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix
           runuser -u tester -- env HOME=/home/tester bash tests/session.sh x11 results/x11
       - name: System settings
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: mkdir -p results/system && python3 tests/live.py system results/system/results.json
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}

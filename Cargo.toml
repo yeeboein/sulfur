@@ -1,5 +1,5 @@
 [workspace]
-resolver = "2"
+resolver = "3"
 members = ["core", "app"]
 # The app needs Qt 6 and KDE Frameworks; the core builds and tests anywhere.
 default-members = ["core", "app"]
