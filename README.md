@@ -6,7 +6,10 @@ Sulfur has 142 tools with 567 options, covering things Plasma spreads over dozen
 
 It's named after the element that takes more forms than any other.
 
-<!-- screenshots -->
+| | |
+| --- | --- |
+| ![Home page with suggested tools](docs/screenshots/home.png) | ![The Looks category in dark mode](docs/screenshots/looks-dark.png) |
+| ![Title bar settings with a live preview](docs/screenshots/title-bar-dark.png) | ![Reviewing a change before applying it](docs/screenshots/review.png) |
 
 ## What you can change
 
@@ -23,6 +26,7 @@ It's named after the element that takes more forms than any other.
 [See every tool, and how each was tested](docs/TOOLS.md).
 
 - **Search** everything, browse by category, and keep favourites
+- **Keyboard**: Ctrl+F searches, Ctrl+Enter reviews and applies, Ctrl+Z undoes
 - **Profiles** save your setup, switch between setups, and share them as a file
 
 ## Staying safe

@@ -111,7 +111,7 @@ def observe(opt, scope):
             if ({json.dumps(plugins.split(','))}.indexOf(w.type)>=0) {{ w.currentConfigGroup=[{json.dumps(group)}]; r=w.readConfig({json.dumps(key)},'<unset>'); }} }}) }}); print(r)"""
         if "systemtray" in plugins:
             js = f"""var r='<none>'; panels().forEach(function(p){{ p.widgets('org.kde.plasma.systemtray').forEach(function(w){{
-                w.currentConfigGroup=[]; var t=desktopById(w.readConfig('SystrayContainmentId')); t.currentConfigGroup=[{json.dumps(group)}];
+                w.currentConfigGroup=[]; var i=w.readConfig('SystrayContainmentId'); var t=i && desktopById(i) || w; t.currentConfigGroup=[{json.dumps(group)}];
                 r=t.readConfig({json.dumps(key)},'<unset>'); }}) }}); print(r)"""
         return "live", script(js)
     if kind in ("desktop", "wallpaper"):

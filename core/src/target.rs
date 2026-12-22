@@ -498,14 +498,16 @@ fn write_js(key: &str) -> String {
     format!("w.writeConfig({},v); w.reloadConfig();", js(key))
 }
 
-/// Calls `visit` for every widget of the given types, including the system tray's insides.
+/// Calls `visit` for every widget of the given types, including the system tray's insides,
+/// which were a hidden desktop of their own until Plasma 6.8.
 fn applets(plugins: &[String], group: &str) -> String {
     format!(
         "var want={0}; function found(w){{ w.currentConfigGroup=[{1}]; visit(w); }} \
          panels().concat(desktops()).forEach(function(box){{ box.widgets().forEach(function(w){{ \
            if(want.indexOf(w.type)>=0) found(w); \
            if(w.type==='org.kde.plasma.systemtray' && want.indexOf('org.kde.plasma.private.systemtray')>=0){{ \
-             w.currentConfigGroup=[]; var tray=desktopById(w.readConfig('SystrayContainmentId')); if(tray) found(tray); }} \
+             w.currentConfigGroup=[]; var id=w.readConfig('SystrayContainmentId'); \
+             found(id && desktopById(id) || w); }} \
          }}); }});",
         serde_json::to_string(plugins).expect("strings always serialise"),
         js(group)
