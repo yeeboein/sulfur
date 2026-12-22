@@ -157,13 +157,14 @@ pub fn run_hook(ctx: &crate::Context, hook: &str) -> Result<()> {
         "keyboard" => keyboard_changed(),
         "kaccess" => ctx.run("systemctl", &["--user", "try-restart", "plasma-kaccess.service"]).map(drop),
         "baloo" => {
-            let on = crate::target::Target::parse("kconfig:baloofilerc#Basic Settings#Indexing-Enabled")?
-                .read(ctx, None)?
-                .is_none_or(|v| v == "true");
+            let setting = crate::target::Target::parse("kconfig:baloofilerc#Basic Settings#Indexing-Enabled")?;
+            let value = setting.read(ctx, None)?;
+            let on = value.as_deref().is_none_or(|v| v == "true");
             // Not `ctx.run`: the indexer it starts would keep the output pipe open for ever.
             let null = std::process::Stdio::null;
             std::process::Command::new("balooctl6").arg(if on { "enable" } else { "disable" }).stdin(null()).stdout(null()).stderr(null()).status()?;
-            Ok(())
+            // It writes the setting out even when it's at its default.
+            if value.is_none() { setting.write(ctx, None, None, "") } else { Ok(()) }
         }
         other => anyhow::bail!("unknown hook {other}"),
     }

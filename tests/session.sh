@@ -20,6 +20,8 @@ if [ -z "${3:-}" ]; then
 fi
 part=${3%/*}
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-$(mktemp -d)}" XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6
+# Without a real graphics card KWin turns animations off, unless told otherwise.
+export KWIN_EFFECTS_FORCE_ANIMATIONS=1
 export XDG_SESSION_TYPE=$kind KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1 LANG=C.UTF-8 QT_FORCE_STDERR_LOGGING=1
 chmod 700 "$XDG_RUNTIME_DIR"
 if [ -z "${SULFUR_INNER:-}" ]; then
