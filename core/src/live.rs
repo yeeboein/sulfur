@@ -115,6 +115,9 @@ pub fn hooks_for(file: &str, group: &str, key: &str) -> Vec<String> {
             if let Some(effect) = group.strip_prefix("Effect-") {
                 hooks.push(format!("effect:{effect}"));
             }
+            if let Some(effect) = key.strip_suffix("Enabled").filter(|_| file == "kwinrc" && group == "Plugins") {
+                hooks.push(format!("load:{effect}"));
+            }
             if file == "breezerc" {
                 hooks.push("style".into());
             }
@@ -140,6 +143,17 @@ pub fn hooks_for(file: &str, group: &str, key: &str) -> Vec<String> {
 pub fn run_hook(ctx: &crate::Context, hook: &str) -> Result<()> {
     if let Some(effect) = hook.strip_prefix("effect:") {
         return call_str("org.kde.KWin", "/Effects", "org.kde.kwin.Effects", "reconfigureEffect", effect);
+    }
+    // KWin loads effects that were switched on by itself, but keeps ones that were switched off.
+    if let Some(effect) = hook.strip_prefix("load:") {
+        let wanted = crate::ini::Ini::load(&ctx.config.join("kwinrc"))?.get("Plugins", &format!("{effect}Enabled"));
+        let load = |method| call_str("org.kde.KWin", "/Effects", "org.kde.kwin.Effects", method, effect);
+        return match wanted.as_deref() {
+            Some("true") => load("loadEffect"),
+            Some(_) => load("unloadEffect"),
+            // Back to the default, which only KWin knows: it loads it again if it should be on.
+            None => load("unloadEffect").and_then(|()| run_hook(ctx, "kwin")),
+        };
     }
     match hook {
         "kwin" => call("org.kde.KWin", "/KWin", "org.kde.KWin", "reconfigure"),

@@ -240,9 +240,12 @@ def try_option(tool, opt, scope):
                 level = "live"
             elif key.endswith("enabled") and "#Plugins#" in opt["target"]:
                 effect = opt["target"].split("#")[-1][:-7]
+                time.sleep(0.5)
                 loaded = "true" in gdbus("org.kde.KWin", "/Effects", "org.kde.kwin.Effects.isEffectLoaded", effect)
                 if loaded == (raw(opt, value) == "true"):
                     level = "live"
+                elif loaded:
+                    return "failed", "KWin still runs the effect after it was switched off"
     finally:
         cli("undo")
     again = cli("get", *where, *tail)

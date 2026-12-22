@@ -61,7 +61,8 @@ pub fn describe(name: &str) -> &'static str {
     find(name).map_or("", |s| s.label)
 }
 pub fn hooks(name: &str) -> Vec<String> {
-    find(name).map(|s| s.hooks.iter().map(|h| h.to_string()).collect()).unwrap_or_default()
+    let own = find(name).map(|s| s.hooks).unwrap_or_default().iter().map(|h| h.to_string());
+    own.chain(effect_group(name).unwrap_or_default().iter().map(|e| format!("load:{e}"))).collect()
 }
 
 fn config(ctx: &Context, file: &str, group: &str, key: &str) -> Result<Option<String>> {
