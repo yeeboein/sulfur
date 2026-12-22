@@ -59,14 +59,14 @@ QQC2.Control {
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
             Layout.maximumWidth: row.width * 0.6
             sourceComponent: ({
-                bool: toggle, int: number, float: number, enum: choice, color: color, font: font,
-                text: text, path: path, dynamic: dynamic, keys: keys, action: action
+                bool: toggleEditor, int: numberEditor, float: numberEditor, enum: choiceEditor, color: colorEditor, font: fontEditor,
+                text: textEditor, path: pathEditor, dynamic: dynamicEditor, keys: keysEditor, action: actionEditor
             })[row.option.kind]
         }
     }
 
     Component {
-        id: toggle
+        id: toggleEditor
         QQC2.Switch {
             checked: row.value === "true"
             Accessible.name: row.option.label
@@ -75,7 +75,7 @@ QQC2.Control {
     }
 
     Component {
-        id: number
+        id: numberEditor
         RowLayout {
             id: numberRow
             readonly property real step: row.option.step ?? (row.option.kind === "int" ? 1 : 0.1)
@@ -124,7 +124,7 @@ QQC2.Control {
     }
 
     Component {
-        id: choice
+        id: choiceEditor
         ChoiceField {
             choices: row.option.choices
             value: row.value
@@ -134,7 +134,7 @@ QQC2.Control {
     }
 
     Component {
-        id: dynamic
+        id: dynamicEditor
         ChoiceField {
             id: dynamicField
             value: row.value
@@ -145,7 +145,7 @@ QQC2.Control {
     }
 
     Component {
-        id: color
+        id: colorEditor
         QQC2.Button {
             id: colorButton
             text: row.value
@@ -175,7 +175,7 @@ QQC2.Control {
     }
 
     Component {
-        id: font
+        id: fontEditor
         FontField {
             value: row.value
             source: row.option.source
@@ -184,7 +184,7 @@ QQC2.Control {
     }
 
     Component {
-        id: text
+        id: textEditor
         QQC2.TextField {
             id: textField
             implicitWidth: Kirigami.Units.gridUnit * 14
@@ -195,7 +195,7 @@ QQC2.Control {
     }
 
     Component {
-        id: path
+        id: pathEditor
         RowLayout {
             QQC2.TextField {
                 id: pathField
@@ -223,7 +223,7 @@ QQC2.Control {
     }
 
     Component {
-        id: keys
+        id: keysEditor
         KeysField {
             value: row.value
             onChosen: value => row.chosen(value)
@@ -231,7 +231,7 @@ QQC2.Control {
     }
 
     Component {
-        id: action
+        id: actionEditor
         QQC2.Button {
             text: "Run"
             icon.name: "system-run"
