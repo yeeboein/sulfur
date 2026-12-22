@@ -7,7 +7,7 @@ License:        GPL-3.0-only
 URL:            https://github.com/yeeboein/sulfur
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-BuildRequires:  cargo rust gcc-c++ qt6-qtbase-devel qt6-qtdeclarative-devel
+BuildRequires:  cargo rust gcc-c++ lld qt6-qtbase-devel qt6-qtdeclarative-devel
 BuildRequires:  kf6-kcolorscheme-devel kf6-kconfig-devel kf6-kguiaddons-devel
 Requires:       plasma-workspace kf6-kirigami kf6-kdeclarative kf6-qqc2-desktop-style polkit
 

@@ -47,7 +47,7 @@ This installs what Sulfur needs from your distro, builds it and installs it. To 
 
 To build a proper package for your distro instead, run `sh packaging/build.sh` and install the file it puts in `dist`. That needs your distro's packaging tools: `base-devel` on Arch, `rpm-build` on Fedora, or `build-essential debhelper` on Debian.
 
-On other distros, install Rust, a C++ compiler, Qt 6 (Base and Declarative), KColorScheme, KConfig, KGuiAddons, Kirigami, KDeclarative and qqc2-desktop-style, then run `cargo build --release --workspace` and `sudo sh packaging/install-files.sh`.
+On other distros, install Rust, a C++ compiler, LLD, Qt 6 (Base and Declarative), KColorScheme, KConfig, KGuiAddons, Kirigami, KDeclarative and qqc2-desktop-style, then run `cargo build --release --workspace` and `sudo sh packaging/install-files.sh`.
 
 ## Command line
 

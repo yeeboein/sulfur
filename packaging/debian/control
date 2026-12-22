@@ -2,7 +2,7 @@ Source: sulfur
 Section: kde
 Priority: optional
 Maintainer: yeeboein <293673435+yeeboein@users.noreply.github.com>
-Build-Depends: debhelper-compat (= 13), cargo, rustc (>= 1.85), qt6-base-dev, qt6-declarative-dev, libkf6colorscheme-dev, libkf6config-dev, libkf6guiaddons-dev
+Build-Depends: debhelper-compat (= 13), cargo, rustc (>= 1.85), lld, qt6-base-dev, qt6-declarative-dev, libkf6colorscheme-dev, libkf6config-dev, libkf6guiaddons-dev
 Standards-Version: 4.7.2
 Homepage: https://github.com/yeeboein/sulfur
 Rules-Requires-Root: no

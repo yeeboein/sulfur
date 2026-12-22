@@ -4,6 +4,7 @@
 #include <KColorSchemeManager>
 #include <QApplication>
 #include <QIcon>
+#include <QModelIndex>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
 
@@ -33,7 +34,7 @@ extern "C" int sulfur_run(int argc, char **argv)
     if (qEnvironmentVariableIsEmpty("QT_QUICK_CONTROLS_STYLE")) {
         QQuickStyle::setStyle(QStringLiteral("org.kde.desktop"));
     }
-    schemes = new KColorSchemeManager(&app);
+    schemes = KColorSchemeManager::instance();
     schemes->setAutosaveChanges(false); // Sulfur remembers the choice itself
 
     QQmlApplicationEngine engine;
